@@ -2,9 +2,9 @@
 (()=>{
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const M=window.ModelFit, names=['Naive Bayes','TF-IDF centroid'];
-const tabs=['demo','defence','cases','sandbox','cost'];
+const tabs=['demo','tuning','defence','cases','sandbox','cost'];
 const versions={change:'New connector',fixed:'After fix',missing:'Missing audit log'};
-const defaults=()=>({version:'change',model:1,examples:[],focus:6,query:'Close the service ticket',role:'Analyst',scope:'Assigned',approval:'Pending',price:[40000,0.025,550,0.004]});
+const defaults=()=>({version:'change',epochs:0,passes:20,model:1,examples:[],focus:6,query:'Close the service ticket',role:'Analyst',scope:'Assigned',approval:'Pending',price:[40000,0.025,550,0.004]});
 let s=defaults(), result=M.run([],s.version);
 const setting=(a,b)=>a===b?' selected':'';
 function picker(id,label,opts,selected){
@@ -21,6 +21,18 @@ function compare(){
  '<div class="panel"><div class="row"><h3>Test results</h3><a href="#cases" class="text">Check permissions</a></div><p>These scores measure intent classification on this small sample. They cannot establish production readiness.</p>'+
  '<div class="scroll"><table><thead><tr><th>Request</th><th>Expected</th><th>Naive Bayes</th><th>TF-IDF</th></tr></thead><tbody>'+result.results.map(r=>'<tr><td>'+r.request+'</td><td>'+r.intent+'</td>'+r.predictions.map(y=>'<td class="'+(r.intent===y?'green':'amber')+'">'+(r.intent===y?'✓ ':'× ')+y+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'+
  '<details class="panel"><summary>What about open models?</summary><p>For a private deployment, we can benchmark open options such as OLMo 3 and Qwen3 against your approved API on the same cases. Compare critical errors, latency, operating cost and data location before fine-tuning. This lab uses two lightweight statistical models so the comparison runs locally without downloading language models.</p><a class="text" href="#cost">Estimate hosting costs</a></details>';
+}
+function tuning(){
+ const t=M.tune(s.epochs),done=t.epochs>0;
+ const card=(title,a,b,n)=>'<div class="panel"><div class="eyebrow">'+title+'</div><div class="tuneScores"><div><span>Before</span><b>'+a+' / '+n+'</b></div><div><span>After</span><b class="'+(!done?'':b<a?'amber':'green')+'">'+(done?b+' / '+n:'—')+'</b></div></div></div>';
+ const cell=(x,y)=>x?'<td class="'+(x===y?'green':'amber')+'">'+(x===y?'✓ ':'× ')+x+'</td>':'<td>—</td>';
+ return '<div class="subhead"><div><h2>Fine-tune a ticket classifier</h2><p>Teach the model that “wrap up” means resolve. Check whether it still understands the original requests.</p></div></div>'+
+ '<div class="panel train"><div><label>Training passes<select id="passes">'+[5,20,40].map(n=>'<option'+setting(n,s.passes)+'>'+n+'</option>').join('')+'</select></label><button class="btn" id="tuneRun">Run fine-tuning</button></div><p>Each run starts from the same baseline and updates the model’s weights using eight labelled examples.</p></div>'+
+ '<div class="models tuneCards">'+card('New wording',t.baseline,t.adapted,8)+card('Original requests',t.originalBefore,t.originalAfter,12)+'</div>'+
+ '<div class="summary" role="status"><b>'+(done?'Results after '+t.epochs+' passes':'Ready to train locally')+'</b><p>'+(done?(t.originalAfter<t.originalBefore?'The model lost accuracy on the original requests. Review the regression before considering a release.':'The original score held steady. Inspect the remaining mistakes in the new wording before expanding the test.'):'Compare the scores on two separate test sets. Neither set is used for training.')+'</p></div>'+
+ '<details class="panel"><summary>View the eight training examples</summary>'+t.examples.map(([label,msg])=>'<div class="trace"><span>'+msg+'</span><b>'+label+'</b></div>').join('')+'</details>'+
+ '<div class="panel"><h3>New wording · test results</h3><div class="scroll"><table><thead><tr><th>Request</th><th>Expected</th><th>Before</th><th>After</th></tr></thead><tbody>'+t.cases.map(r=>'<tr><td>'+r.request+'</td><td>'+r.expected+'</td>'+cell(r.prediction,r.expected)+cell(r.tuned,r.expected)+'</tr>').join('')+'</tbody></table></div></div>'+
+ '<div class="panel"><h3>How this relates to post-training</h3><p>This exercise trains a small linear classifier on 32 synthetic examples, then fine-tunes it with supervised updates. It runs separately from the two models in the release review. It does not train a large language model or change permissions.</p><p>In a client pilot, we can compare a fine-tuned open model against the original on held-out cases, cost and response time.</p><a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=fine-tuning">Discuss fine-tuning</a></div>';
 }
 function assess(){
  const flags=result.results.filter(r=>r.status!=='Pass'), mismatches=result.results.filter(r=>r.intent!==r.predictions[s.model]);
@@ -91,14 +103,14 @@ function tab(){return location.hash.slice(1)}
 function lab(){
  $('#export').disabled=false;
  all('.tabs a').forEach(a=>a.hash===location.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#outlet').innerHTML=({demo:compare,defence,cases,sandbox,cost:costs}[tab()])();
+ $('#outlet').innerHTML=({demo:compare,tuning,defence,cases,sandbox,cost:costs}[tab()])();
  if(tab()==='cost')totals();
  if(tab()==='sandbox'){$('#msg').value=s.query;simulate()}
 }
 function route(){
  const inLab=tabs.includes(tab());
  $('#home').hidden=inLab;$('#lab').hidden=!inLab;
- document.title=inLab?'ModelFit Security Lab | AgenTek Labs':'AgenTek Labs | Private AI for cyber defence';
+ document.title=inLab?'ModelFit Security Lab | AgenTek Labs':'AgenTek Labs | AI-native security and private AI';
  $('.menu').setAttribute('aria-expanded','false');notice('');
  if(inLab){lab();window.scrollTo(0,0)}
  else if(tab()&&document.getElementById(tab())&&tab()!=='home')document.getElementById(tab()).scrollIntoView();
@@ -116,6 +128,7 @@ document.addEventListener('click',e=>{
  if(d.inspect!==undefined){s.focus=+d.inspect;location.hash="cases";return}
  if(d.case!==undefined){s.focus=+d.case;lab();$('[data-case="'+s.focus+'"]').focus({preventScroll:true});if(innerWidth<=760)$('.detail').scrollIntoView({block:'nearest'})}
  switch(b.id){
+ case 'tuneRun':s.epochs=s.passes=Number($('#passes').value);lab();$('#tuneRun').focus({preventScroll:true});notice('Fine-tuning complete · '+s.epochs+' passes');break;
  case 'bench':result=M.run(s.examples,s.version);lab();$('#bench').textContent='Comparison complete';$('#bench').focus({preventScroll:true});notice('Both models refitted and tested on 12 cases.');break;
  case 'copycase':{const r=result.results[s.focus];Object.assign(s,{query:r.request,role:r.role,scope:r.assigned?'Assigned':'Outside scope',approval:r.approval});location.hash='sandbox';break}
  case 'simulate':simulate();b.textContent='Simulation complete';break;
@@ -129,7 +142,7 @@ document.addEventListener('click',e=>{
  if(s.examples.some(x=>key(x.text)===key(text))){info.textContent='Already added. Use a different example.';break}
  s.examples.push({text,tag});result=M.run(s.examples,s.version);simulate();info.textContent='Refitted both models with '+result.model.size+' examples. Open Models to see the new scores.';break}
  case 'export':{
- const data={demo:'ModelFit Security Lab. Synthetic tickets only. No live changes.',generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),recommendation:verdict(),checks:result.results,defenceReplay:assess(),costScenario:compute(),scope:'Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
+ const data={demo:'ModelFit Security Lab. Synthetic tickets only. No live changes.',generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),recommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),costScenario:compute(),scope:'Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='AgenTek-ModelFit-'+s.version+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);notice('Evidence prepared for download.');break}
  case 'reset':s=defaults();result=M.run([],s.version);lab();window.scrollTo(0,0);notice('Reset to the original sample cases.');break;
  }

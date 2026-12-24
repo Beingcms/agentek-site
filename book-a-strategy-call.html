@@ -167,7 +167,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 @media (max-width:860px){.contact{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
 .mt14{margin-top:14px}
 </style>
-<script defer src="/modelfit.js"></script>
+<script defer src="/modelfit.js?v=contact2"></script>
 </head><body>
 <div class="wrap">
 <header class="top">
@@ -185,7 +185,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
     <ul class="points"><li>No cost to talk. Every evaluation is scoped with you first.</li><li>Your data rules decide where each model runs.</li><li>Leave customer records out of this form.</li></ul>
   </div>
   <form class="contact-form" method="post" action="/api/book-strategy-call" id="strategy-call-form" data-enquiry-form="a workflow evaluation">
-    <noscript><p class="form-note">The form needs JavaScript. Please enable it, or call <a href="tel:+447534524985">+44 7534 524985</a>.</p></noscript>
+    <noscript><p class="form-note">The form needs JavaScript. Please enable it, or email us using the link below.</p></noscript>
     <div class="form-grid">
       <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" required maxlength="150"></div>
       <div class="field"><label for="contact-email">Work email</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
@@ -201,7 +201,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 </main>
 <footer>
   <span>© 2026 Agentek Labs Limited. Company No. 17041966.</span>
-  <a href="/">agentek.co.uk</a>
+  <a href="mailto:hello@agentek.co.uk">hello@agentek.co.uk</a>
 </footer>
 </div>
 <script>
@@ -209,6 +209,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 (function(){
   var topic=new URLSearchParams(location.search).get("topic");
   var routes={
+    "fine-tuning":["Explore a fine-tuning pilot.","Tell us where your model struggles. We’ll discuss the examples you can use, your data controls and how to measure whether tuning helps.","Fine-tuning pilot: ","Which decisions would you like the model to improve?"],
     "security-review":["Review an AI workflow.","Tell us what your agent can access or change. In a 30-minute call we’ll discuss the controls, model options and evidence your team needs.","AI security review: ","Which workflow would you like to review?"],
     "workflow-evaluation":["Bring one workflow.","In 30 minutes we'll talk through the models, the cases to test and whether an evaluation is worth doing.","Workflow evaluation: ","What should AI help with?"],
     "inference-hosting":["Find a home for your inference workload.","Tell us about the model, expected usage and UK or EU data requirements. We'll discuss suitable hosting routes and the checks needed.","Inference hosting: ","What are your inference requirements?"],
@@ -221,7 +222,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
   var input=document.getElementById("contact-workflow");
   if(!input.value.trim())input.value=route[2];
   if(topic!=="workflow-evaluation")input.placeholder="Please leave out customer records and confidential information.";
-  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="security-review"?"an AI security review":topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
+  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="fine-tuning"?"a fine-tuning pilot":topic==="security-review"?"an AI security review":topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
 })();
 </script>
 </body></html>

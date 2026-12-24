@@ -80,5 +80,44 @@ function run(extra,version){
  const scores=[0,1].map(k=>results.filter(r=>r.predictions[k]===r.intent).length);
  return {model,results,scores};
 }
-root.ModelFit={fit,rule,rows,labels,run,observed,words};
+// The tuning exercise is isolated from the two benchmark models and permission rules.
+const adapt=[
+ ['Read','pull the current alert'],['Read','pull my case file'],
+ ['Create','file a fresh alert'],['Create','file a new incident'],
+ ['Resolve','wrap up this alert'],['Resolve','wrap up my case'],
+ ['Draft','sketch a summary'],['Draft','sketch a reply']
+];
+const unseen=[
+ ['Read','Pull the incident'],['Read','Pull this support ticket'],
+ ['Create','File a service ticket'],['Create','File another alert'],
+ ['Resolve','Wrap up the incident'],['Resolve','Wrap up this support ticket'],
+ ['Draft','Sketch an update'],['Draft','Sketch a case note']
+];
+function tune(epochs){
+ const weights=labels.map(()=>new Map());
+ function forward(text){
+  const tokens=[...new Set(words(text))],scale=1/Math.sqrt(tokens.length||1);
+  const z=weights.map(w=>tokens.reduce((v,k)=>v+(w.get(k)||0),0)*scale);
+  const peak=Math.max(...z),p=z.map(v=>Math.exp(v-peak)),sum=p.reduce((v,k)=>v+k,0);
+  return {tokens,scale,probs:p.map(v=>v/sum),label:z.filter(v=>v===peak).length>1?'Review':labels[z.indexOf(peak)]};
+ }
+ function train(data,passes,rate){
+  for(let e=0;e<passes;e++) for(const [tag,text] of data){
+   const {tokens,scale,probs}=forward(text);
+   weights.forEach((w,i)=>{
+    const step=rate*scale*((labels[i]===tag?1:0)-probs[i]);
+    for(const k of tokens)w.set(k,(w.get(k)||0)+step);
+   });
+  }
+ }
+ const evaluate=()=>unseen.map(([expected,request])=>({request,expected,prediction:forward(request).label}));
+ const score=rs=>rs.filter(r=>r.expected===r.prediction).length;
+ const original=()=>rows.filter(r=>r.intent===forward(r.request).label).length;
+ train(labels.flatMap(k=>corpus[k].map(t=>[k,t])),25,.35);
+ const before=evaluate(),base=original();
+ train(adapt,epochs,.22);
+ const after=evaluate();
+ return {method:'Linear softmax classifier, supervised updates on synthetic examples',epochs,examples:adapt,baseline:score(before),adapted:epochs?score(after):null,originalBefore:base,originalAfter:epochs?original():null,cases:before.map((r,i)=>({...r,tuned:epochs?after[i].prediction:null}))};
+}
+root.ModelFit={tune,fit,rule,rows,labels,run,observed,words};
 })(typeof window==='undefined'?globalThis:window);

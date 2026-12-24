@@ -98,18 +98,15 @@ document.querySelectorAll('[data-enquiry-form]').forEach((form) => {
     } catch {
       status.className = 'form-status is-error';
       status.textContent = 'We could not confirm delivery. Your details are still here. You can try again, or ';
-      const fallback = document.createElement('a');
       const message = [
         `Hello AgenTek, I would like to discuss ${form.dataset.enquiryForm || 'a model pilot'}.`,
         `Name: ${payload.name}`, `Email: ${payload.email}`,
         `Phone: ${payload.phone || 'Not provided'}`, `Company: ${payload.company || 'Not provided'}`, `Work to discuss: ${payload.workflow || 'Not provided'}`, ...(request ? [`Reference: ${request.id}`] : []),
       ].join('\n');
-      fallback.href = `sms:+447534524985?body=${encodeURIComponent(message)}`;
-      fallback.textContent = 'open a text message draft';
       const mail = document.createElement('a');
-      mail.href = `mailto:chandra@agentek.co.uk?subject=${encodeURIComponent('AgenTek enquiry: ' + (form.dataset.enquiryForm || 'a model pilot'))}&body=${encodeURIComponent(message)}`;
+      mail.href = `mailto:hello@agentek.co.uk?subject=${encodeURIComponent('AgenTek enquiry: ' + (form.dataset.enquiryForm || 'a model pilot'))}&body=${encodeURIComponent(message)}`;
       mail.textContent = 'open an email draft';
-      status.append(fallback, ' or ', mail, '. You choose whether to send it.');
+      status.append(mail, '. You choose whether to send it.');
     } finally {
       sending = false;
       controls.forEach(({element, disabled}) => { element.disabled = disabled; });

@@ -154,3 +154,14 @@ select{appearance:none;padding-right:2rem;background:#0d0a15 url("data:image/svg
 .team{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr);margin-block:1.3rem 1rem}.team .panel{margin:0}.team h3{margin-top:1.25rem}.panel p+.switches:not(:empty){margin-top:1rem}.panel+.fine{margin-top:1.3rem}.services .text{font-size:.96rem}
 @media(max-width:800px){.team{grid-template-columns:1fr}.team h3{margin-top:.65rem}}
 @media(max-width:600px){.tabs{display:flex;justify-content:flex-start;gap:0 1rem}.tabs a{font-size:.9rem}}
+.hero h1{font-size:clamp(2.85rem,5.29vw,4.85rem)}
+#how{border-top:1px solid var(--edge)}
+.train>div,.train label,.tuneScores{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.train select{width:auto;min-width:6rem}.train p{margin-top:1rem}
+.tuneCards{margin-top:1rem}
+.tuneScores{gap:1.5rem}.tuneScores>div{flex:1}
+.tuneScores span,.tuneScores b{display:block}.tuneScores span{font-size:.92rem;color:var(--dim)}
+.tuneScores b{font-size:clamp(1.5rem,3.3vw,2.6rem);letter-spacing:-.045em}
+#lab .panel .text{margin-top:1rem}
+@media(max-width:850px){.hero h1{font-size:min(10vw,4.8rem)}}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem .4rem}.tabs a{text-align:center;font-size:clamp(.75rem,3.3vw,.94rem)}.train .btn{width:100%}.tuneCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.tuneCards .panel{padding:.8rem}.tuneCards .eyebrow{font-size:.74rem;min-height:2.8em}.tuneScores{display:grid;gap:.5rem}.tuneScores b{font-size:1.38rem}}
