@@ -148,6 +148,7 @@ function brief(){
  trials.map(o=>{
   const t=state.exercises[o.id],r=current(t);
   return '<h3>'+escape(o.name)+' · configuration v'+t.release+'</h3><p>'+guidance(o)+'</p><p>Checks passed by run · '+t.runs.map(x=>'#'+x.number+' '+x.passed+'/12').join(' → ')+'</p>'+
+   (r?'<p>Illustrative risk · '+root.Assurance.score(r)+'/14 points · '+(r.failed.length?'Hold release':'Human review required')+'</p>':'')+
    (r?r.checks.filter(x=>!x.passed).map(x=>'<p><b>'+x.id+' · '+x.owner+'</b> · '+x.fix+'</p>').join(''):'');
  }).join('')+
  '<p class="fine">AgenTek Labs · '+new Date().toISOString().slice(0,10)+' · Illustrative options and user estimates only. Results come from local simulations. Confirm pricing, controls and accuracy with independent pilot evidence.</p>';
@@ -172,7 +173,7 @@ function ranking(){
  const next=lead?'<div class="mf-leadline"><div><div class="eyebrow">First choice for a pilot</div><h3>'+title+'</h3></div><div class="mf-ring" style="--fit:'+lead.score+'%"><b>'+lead.score+'</b></div></div>'+
  '<p>'+gbp(lead.cost)+' in year one · '+lead.weeks+' weeks to deploy</p><p>Adds '+setList(lead.newCaps).toLowerCase()+'. '+(lead.gaps.length?'Still missing '+setList(lead.gaps).toLowerCase()+'.':guidance(lead))+'</p>'+
  button('test-'+lead.id,'Test this option →','btn'):'<h3>'+title+'</h3><p>'+(s.owned.length===6?'All six capabilities are covered. Check how well your current controls work before buying more.':'Check the exclusions below. Adjust the assumptions or evaluate another option before committing.')+'</p>';
- return '<div class="panel mf-lead">'+next+'<div class="mf-shortcuts">'+button('brief','Compare side by side','text')+button('requirements','Edit requirements','text mf-mobile')+'</div></div><div class="mf-list"><div class="row"><b>Fit score</b><span>Illustrative data · editable</span></div>'+
+ return '<div class="panel mf-lead">'+next+'<div class="mf-shortcuts">'+button('brief','Compare side by side','text')+'<a class="text" href="#agents">Agent swarm</a>'+button('requirements','Edit requirements','text mf-mobile')+'</div></div><div class="mf-list"><div class="row"><b>Fit score</b><span>Illustrative data · editable</span></div>'+
  table.map(o=>'<button data-mf="view-'+o.id+'" class="mf-option '+(o.reasons.length?'excluded':'')+'"><div class="row"><strong>'+escape(o.name)+'</strong><b>'+(o.reasons.length?'Excluded':o.score+' / 100')+'</b></div><div class="mf-track"><i style="width:'+o.score+'%"></i></div><div class="row"><span>'+o.path+' · '+gbp(o.cost)+'</span><span>'+(o.reasons.join(' · ')||runLabel(state.exercises[o.id]))+'</span></div></button>').join('')+'</div>';
 }
 function details(){
@@ -207,6 +208,7 @@ function purple(){
  '<div class="panel mf-lead mf-verdict" role="status"><div class="row"><div><div class="eyebrow">Configuration v'+trial.release+' · '+(last?'Run '+last.number:'Ready to run')+'</div><h3>'+label+'</h3></div><b class="mf-count">'+(now?n:'—')+' <small>/ 12 passed</small></b></div>'+
  '<div class="marks">'+Array.from({length:total},(_,i)=>'<i class="'+(now?(now.checks[i].passed?'ok':'miss'):'')+'"></i>').join('')+'</div><p>'+note+'</p>'+
  '<div class="mf-actions">'+(now&&pending.length?button('fix','Apply fixes &amp; retest','btn'):'')+button('run',last?'Run checks again':'Run baseline',now&&pending.length?'btn line':'btn')+(now&&trial.enabled.some(Boolean)?button('drift','Simulate a release change','text'):'')+'</div></div>'+
+ '<div class="secure-links"><a href="#agents">Inspect agent decisions →</a><a href="#coverage">Review framework coverage →</a></div>'+
  (now&&pending.length?'<div class="panel mf-remedy"><div class="eyebrow">Suggested changes · '+pending.length+'</div>'+pending.map(i=>'<div><b>'+controls[i][3]+'</b> · '+controls[i][2]+'</div>').join('')+'</div>':'')+
  '<div class="mf-head mf-spaced"><h3>Exercise and response</h3><p>The red team supplies fictional events. The blue team controls the rules. Expand any row to compare expected and observed results.</p></div>'+
  '<div class="panel mf-controls">'+controls.map(([title,area,fix,owner],i)=>{
@@ -287,5 +289,10 @@ document.addEventListener('click',e=>{
  }
  paint();document.querySelector('.mf-verdict').scrollIntoView({block:'nearest'});
 });
-root.ModelFitAdvisor={advisor,purple,export:()=>report(state),reset:()=>{state=initial()}};
+function context(){
+ const id=state.selected??winner(state)?.id??0;
+ state.selected=id;
+ return {option:state.options[id],trial:getTrial(state,id),controls,escape};
+}
+root.ModelFitAdvisor={context,advisor,purple,export:()=>report(state),reset:()=>{state=initial()}};
 })(typeof window==='undefined'?globalThis:window);

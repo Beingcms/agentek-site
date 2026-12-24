@@ -1,0 +1,73 @@
+.solution-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem;margin-top:3rem}
+.solution-list article{border-top:1px solid var(--edge);padding-top:1.2rem}
+.solution-list article>span{font:1rem var(--mono);color:var(--lilac);display:block;margin-bottom:.8rem}
+.solution-list p{font-size:1rem;line-height:1.65;margin-top:.65rem}
+.solution-list .text{font-size:.97rem;margin-top:1rem}
+.flow-role,.secure-links,.sec-refs,.subengine{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem}
+.flow-role{justify-content:space-between;padding:.74rem 0;gap:.3rem .8rem}
+.flow-role span,.sec-log span{color:var(--dim)}
+.flow-role b:before{content:'';display:inline-block;width:.48rem;height:.48rem;margin-right:.75rem;border-radius:50%;background:var(--lilac)}
+.compact-eng details{padding:2rem 0;border-bottom:1px solid var(--edge)}
+.compact-eng p{margin-top:1rem;max-width:84ch}
+.compact-eng summary{color:var(--lilac)}
+.secure-links,.subengine{margin:1.5rem 0}
+.secure-links a,.sec-refs a,.sec-method summary{color:var(--lilac);font-size:.95rem}
+.secure-links a:hover,.sec-refs a:hover,.subengine a[aria-current]{color:var(--lime)}
+.subengine a[aria-current]{text-decoration:underline;text-underline-offset:.4rem}
+#lab .sec-head .text{margin-top:.45rem;font-size:.95rem}
+.sec-head h3,.sec-metrics b{overflow-wrap:anywhere}
+.sec-head>div{min-width:0}
+.sec-graph{text-align:center;background:radial-gradient(ellipse at center,#2c1b43,#100d19 90%)}
+.sec-source,.sec-gate{display:table;margin:auto;border:1px solid #5b4879;background:#1e162f;border-radius:12px;padding:.7rem 1.6rem}
+.sec-source{font:.85rem var(--mono);color:var(--lilac)}
+.sec-wire{display:block;width:100%;height:32px;stroke:#9c78d3;fill:none;stroke-width:1.5}
+.sec-nodes+.sec-wire{transform:scaleY(-1)}
+.sec-nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.sec-nodes button{display:grid;justify-items:center;align-content:center;gap:.5rem;border:1px solid #5b4879;background:#181320;padding:.9rem .3rem;border-radius:12px}
+.sec-nodes button:hover,.sec-nodes button[aria-pressed=true]{border-color:var(--lime);background:#232427}
+.sec-gate span,.sec-row small{display:block;font-size:.9rem;color:var(--dim);font-weight:400}
+#lab .sec-graph p,#lab .sec-board p{font-size:.9rem;margin-top:1rem}
+.sec-metrics,.sec-log{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}
+.sec-metrics div{color:var(--dim);font-size:.92rem}
+.sec-metrics b{display:block;color:var(--ink);font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:-.03em}
+.sec-metrics div:first-child b{color:var(--lilac)}
+.sec-method{margin-top:1rem}
+.sec-row,.sec-log{border-top:1px solid var(--edge);margin-top:1rem;padding-top:1rem}
+.sec-row summary{display:flex;align-items:center;gap:.9rem;font-size:1.03rem}
+.sec-row summary>span:first-child{flex:1}
+.sec-row summary:after{content:'+';color:var(--lilac);font:1.5rem var(--mono)}
+.sec-row[open] summary:after{content:'−'}
+.sec-detail{padding:.3rem 0 .65rem}
+.sec-refs{gap:.4rem 1rem;margin-top:1rem}
+.sec-refs a{text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
+.sec-detail button{margin-top:1.1rem}
+#sec-filter{margin:.35rem 0;width:100%}
+@media(max-width:990px){.solution-list{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .sec-nodes{grid-template-columns:repeat(2,1fr);gap:.5rem;margin:1rem 0}
+ .sec-nodes button{font-size:.91rem}
+ .sec-wire{display:none}
+ .sec-metrics{grid-template-columns:1fr 1fr}
+ .sec-metrics div:first-child{grid-column:1/-1}
+ .sec-log{grid-template-columns:1fr;gap:.2rem}
+ .sec-row summary{gap:.4rem;font-size:.96rem}
+ .sec-row small{font-size:.81rem}
+ .sec-row .status{font-size:.78rem}
+ .sec-gate{padding:.65rem}
+ .subengine{font-size:.9rem;gap:.5rem 1rem}
+ .flow-role{font-size:.92rem}
+}
+@media(max-width:620px){
+ .solution-list{grid-template-columns:1fr;gap:1.5rem;margin-top:1.8rem}
+ .solution-list article{display:flex;gap:.95rem}
+ .solution-list article>span{padding-top:.24rem}
+ .solution-list h3{font-size:1.25rem}
+ .tabs a{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+ #lab h1{font-size:8.8vw}
+ #lab .labTitle .eyebrow{font-size:3.25vw}
+ .tabs{grid-template-columns:1fr 1fr 1fr 1.15fr}
+ .tabs a{font-size:clamp(.75rem,3.45vw,.875rem);overflow-wrap:normal}
+}
+@media(max-width:340px){.tabs{grid-template-columns:repeat(2,1fr)}}
