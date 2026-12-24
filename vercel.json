@@ -23,12 +23,12 @@
     },
     {
       "source": "/demo",
-      "destination": "/",
+      "destination": "/#demo",
       "permanent": false
     },
     {
       "source": "/demo.html",
-      "destination": "/",
+      "destination": "/#demo",
       "permanent": false
     },
     {

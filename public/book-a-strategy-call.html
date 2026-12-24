@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Talk to us | AgenTek Labs</title><meta name="description" content="Bring one workflow. In 30 minutes we will talk through which mix of models could do it, and whether it is worth testing.">
+<title>Talk to us | AgenTek Labs</title><meta name="description" content="Discuss AI security, model selection and private deployment with AgenTek Labs.">
 <link rel="canonical" href="https://www.agentek.co.uk/book-a-strategy-call.html"><meta name="theme-color" content="#0d0a14">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,8 +180,8 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 <main id="main" class="contact">
   <div>
     <span class="eyebrow">Talk to us</span>
-    <h1 id="enquiry-title">Bring one workflow.</h1>
-    <p id="enquiry-intro" class="lead mt14">In 30 minutes we'll talk through which mix of models could do it, and whether it is worth testing.</p>
+    <h1 id="enquiry-title">Discuss your AI workflow.</h1>
+    <p id="enquiry-intro" class="lead mt14">In 30 minutes we’ll discuss the risks, data boundaries and model choices for your use case.</p>
     <ul class="points"><li>No cost to talk. Every evaluation is scoped with you first.</li><li>Your data rules decide where each model runs.</li><li>Leave customer records out of this form.</li></ul>
   </div>
   <form class="contact-form" method="post" action="/api/book-strategy-call" id="strategy-call-form" data-enquiry-form="a workflow evaluation">
@@ -209,9 +209,10 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 (function(){
   var topic=new URLSearchParams(location.search).get("topic");
   var routes={
+    "security-review":["Review an AI workflow.","Tell us what your agent can access or change. In a 30-minute call we’ll discuss the controls, model options and evidence your team needs.","AI security review: ","Which workflow would you like to review?"],
     "workflow-evaluation":["Bring one workflow.","In 30 minutes we'll talk through the models, the cases to test and whether an evaluation is worth doing.","Workflow evaluation: ","What should AI help with?"],
     "inference-hosting":["Find a home for your inference workload.","Tell us about the model, expected usage and UK or EU data requirements. We'll discuss suitable hosting routes and the checks needed.","Inference hosting: ","What are your inference requirements?"],
-    "partnership":["Let's discuss a partnership.","For inference and cloud providers: tell us where you operate, which workloads you support and how you would like to work together.","Partnership: ","What partnership would you like to explore?"]
+    "partnership":["Let's discuss a partnership.","Tell us about your security, AI delivery or infrastructure practice and how you would like to work together.","Partnership: ","What partnership would you like to explore?"]
   };
   var route=routes[topic]; if(!route)return;
   document.getElementById("enquiry-title").textContent=route[0];
@@ -220,7 +221,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
   var input=document.getElementById("contact-workflow");
   if(!input.value.trim())input.value=route[2];
   if(topic!=="workflow-evaluation")input.placeholder="Please leave out customer records and confidential information.";
-  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
+  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="security-review"?"an AI security review":topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
 })();
 </script>
 </body></html>

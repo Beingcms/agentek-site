@@ -1,423 +1,81 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgenTek Labs | Private AI evaluation and UK/EU inference advice</title><meta name="description" content="Senior-led AI evaluation, integration and UK/EU inference advice. Compare models on your own cases and choose hosting that fits your data rules.">
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgenTek Labs | Private AI for cyber defence</title>
+<meta name="description" content="Design, build and test AI agents for enterprise security. Compare open models with ModelFit and verify what each agent can read, change and send.">
+<meta name="theme-color" content="#0b0912">
 <link rel="canonical" href="https://www.agentek.co.uk/">
-<meta property="og:title" content="AgenTek Labs | Private AI evaluation and UK/EU inference advice"><meta property="og:description" content="Senior-led AI evaluation, integration and UK/EU inference advice. Compare models on your own cases and choose hosting that fits your data rules."><meta property="og:type" content="website"><meta property="og:url" content="https://www.agentek.co.uk/"><meta property="og:image" content="https://www.agentek.co.uk/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AgenTek Labs | Private AI evaluation and UK/EU inference advice"><meta name="twitter:description" content="Senior-led AI evaluation, integration and UK/EU inference advice. Compare models on your own cases and choose hosting that fits your data rules."><meta name="twitter:image" content="https://www.agentek.co.uk/og-image.png">
-<meta name="theme-color" content="#0d0a14">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
-<style>
-:root{
-  --ink:#211a31; --purple:#6638df; --purple-2:#b08cff; --lime:#d6fb68; --paper:#0d0a14;
-  --ground:#0d0a14; --text:#f4f1fa; --card:#17121f; --muted:#a79fb8; --line:#2a2238; --soft:#221a31; --chip:#261e36;
-  --good:#6fd39f; --warn:#f0b35a; --bad:#ff7b72; --accent:var(--purple-2);
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
-/* The brand is dark-first: the same palette in light and dark system settings. */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#0d0a14}}
-:root[data-theme="dark"]{--ground:#0d0a14}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding-inline:clamp(16px,4vw,40px)}
-h1,h2,h3,p{margin:0}
-h1,h2{letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(2.5rem,5vw,4.1rem);font-weight:800}
-h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:780}
-h3{font-size:1.05rem;letter-spacing:-.01em;font-weight:700}
-a{color:inherit}
-.wrap{max-width:1160px;margin-inline:auto}
-.eyebrow{font:600 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
-.lead{font-size:1.15rem;color:var(--muted);max-width:34em}
-.btn{display:inline-flex;align-items:center;gap:.5em;padding:.85em 1.35em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--text)}
-.btn-primary{background:var(--lime);color:#211a31;border-color:#211a31}
-.btn-ghost{background:transparent}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:1.15rem}
-.brand small{display:block;font:600 .55rem/1 var(--mono);letter-spacing:.2em;color:var(--muted)}
-nav.links{display:flex;gap:22px;font-weight:600;font-size:.95rem}
-nav.links a{text-decoration:none;color:var(--muted)}
-nav.links a:hover{color:var(--text)}
-section{padding-block:clamp(56px,9vw,104px);border-top:1px solid var(--line)}
-section.hero{border-top:0;padding-block:clamp(24px,5vw,64px) clamp(48px,8vw,96px)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
-.hero-copy{display:grid;gap:22px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.fine{font:500 .8rem/1.5 var(--mono);color:var(--muted)}
-figure{margin:0}
-figcaption{font-size:.88rem;color:var(--muted);margin-top:12px;max-width:44em}
-svg{max-width:100%;height:auto;display:block}
-.svg-text{font-family:var(--sans);fill:currentColor}
-.svg-mono{font-family:var(--mono);fill:currentColor}
-.card-fill{fill:var(--card);stroke:var(--line)}
-.soft-fill{fill:var(--soft)}
-.chip-fill{fill:var(--chip)}
-.muted-text{fill:var(--muted)}
-.lime-fill{fill:var(--lime)}
-.ink-text{fill:#211a31}
-.purple-stroke{stroke:var(--purple)}
-.flow{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-28}}
-@media (prefers-reduced-motion: reduce){.flow{animation:none}}
-.head{display:grid;gap:14px;margin-bottom:clamp(28px,5vw,48px);max-width:44em}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:12px;align-content:start}
-.step p{color:var(--muted);font-size:.95rem}
-.step .n{font:600 .75rem/1 var(--mono);color:var(--muted)}
-.proof{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,56px);align-items:center}
-.report{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);display:grid;gap:18px}
-.report-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:.45em;padding:.35em .8em;border-radius:999px;font:600 .75rem/1.2 var(--mono)}
-.pill-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
-.scores{display:flex;gap:26px;align-items:baseline;flex-wrap:wrap}
-.score b{display:block;font-size:2.6rem;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.score span{font-size:.82rem;color:var(--muted)}
-.score.after b{color:var(--accent)}
-.bars{display:grid;gap:9px}
-.bar-row{display:grid;grid-template-columns:9.5em 1fr 3.4em;gap:12px;align-items:center;font-size:.9rem}
-.bar{height:10px;border-radius:10px;background:var(--chip);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:10px;background:var(--accent)}
-.bar-row.weak .bar i{background:var(--warn)}
-.bar-row .v{text-align:right;font:600 .85rem/1 var(--mono);font-variant-numeric:tabular-nums}
-.w100{width:100%}.w95{width:95%}.w92{width:92.5%}.w62{width:62.5%}.w55{width:55%}
-.proof-points{display:grid;gap:18px}
-.proof-points li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
-.proof-points ul{padding:0;margin:0;display:grid;gap:16px}
-.tick{width:28px;height:28px;border-radius:50%;background:var(--lime);color:#211a31;display:grid;place-items:center;font-weight:800;font-size:.85rem}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.control{border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;background:var(--card)}
-.control svg{width:40px;height:40px}
-.control p{color:var(--muted);font-size:.93rem}
-.band{background:#211a31;color:#f1edf8;border-radius:28px;padding:clamp(32px,6vw,72px) clamp(20px,5vw,56px);border:0}
-.on-dark{color:#f1edf8}
-.band .eyebrow{color:var(--lime)!important}
-.band p{color:#cfc6e0}
-.band a.src{color:#cfc6e0;font-size:.85rem}
-.band .btn{border-color:var(--lime)}
-.band-wrap{border-top:0;padding-top:0}
-footer{padding-block:36px 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
-.preview-note{font:600 .72rem/1.4 var(--mono);background:var(--lime);color:#211a31;border-radius:10px;padding:8px 12px;margin-top:14px;text-align:center}
-@media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .controls{grid-template-columns:1fr 1fr}
-  nav.links{display:none}
-}
-@media (max-width:560px){
-  .steps,.controls{grid-template-columns:1fr}
-  .bar-row{grid-template-columns:7.6em 1fr 3em;gap:8px;font-size:.85rem}
-}
-
-.mt8{margin-top:8px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;display:grid;gap:14px;align-content:start}
-.tile h3{font-size:1.1rem}
-.tile .n{font:600 .75rem/1 var(--mono);color:var(--lime)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;padding:0;list-style:none}
-.chips li{display:inline-flex;align-items:center;gap:8px;padding:.5em 1em;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 .8rem/1.2 var(--mono)}
-.chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px #211a31}
-.proof-one{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,56px);align-items:center}
-.band-cta{display:grid;gap:18px;justify-items:center;text-align:center}
-.band-cta p{max-width:30em}
-@media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}.proof-one{grid-template-columns:1fr}}
-@media (max-width:560px){.tiles{gap:10px}.tile{padding:12px;gap:8px}.tile h3{font-size:.95rem}}
-
-body{background:var(--ground);background-image:radial-gradient(900px 520px at 78% -8%,rgba(102,56,223,.34),transparent 70%),radial-gradient(700px 420px at -10% 30%,rgba(214,251,104,.07),transparent 70%);background-repeat:no-repeat}
-.band{background:var(--lime);color:#211a31}
-.band .eyebrow{color:#4a3a78!important}
-.band p{color:#3a3050}
-.band a.src{color:#211a31}
-.band .btn-primary{background:#211a31;color:var(--lime);border-color:#211a31}
-.on-dark{color:#211a31}
-.shot{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 80px -30px rgba(102,56,223,.55)}
-.shot .chrome{display:flex;gap:6px;padding:10px 12px;background:#ece8f3}
-.shot .chrome i{width:10px;height:10px;border-radius:50%;background:#cfc7dc}
-.shot img{display:block;width:100%;height:auto}
-.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,56px);align-items:center}
-@media (max-width:900px){.split{grid-template-columns:1fr}}
-.no-go{stroke:var(--bad)}
-.models{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 14px;margin-top:28px}
-.model-chip{display:inline-flex;align-items:baseline;gap:10px;padding:.6em 1.1em;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
-.model-chip b{font-weight:700;font-size:.95rem}.model-chip small{font:600 .72rem/1 var(--mono);color:var(--lime)}
-
-/* 28 Sep 2026: workflow positioning */
-.nav-right{display:flex;align-items:center;gap:22px}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.role{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start}
-.role.us{border-color:var(--lime)}
-.role ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.role li{display:grid;grid-template-columns:14px 1fr;gap:10px;color:var(--muted);font-size:.95rem}
-.role li::before{content:"";width:8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--lime)}
-.role .who{font:600 .72rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.strip{margin-top:22px;border:1px dashed var(--line);border-radius:16px;padding:14px 18px;color:var(--muted);text-align:center}
-.strip b{color:var(--text)}
-.tile p{color:var(--muted);font-size:.93rem}
-.tile .icon{width:44px;height:44px}
-.get{margin-top:22px;color:var(--muted);max-width:52em}
-.get b{color:var(--text)}
-.qa{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.qa .control h3{font-size:1.05rem}
-.position{margin-top:26px;font-size:1.1rem;max-width:40em}
-.position b{color:var(--lime);font-weight:700}
-.demo-link{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:6px}
-@media (max-width:900px){.roles{grid-template-columns:1fr}.qa{grid-template-columns:1fr}}
-</style>
-</head><body>
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="/" aria-label="AgenTek Labs home">
-    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg>
-    <span>AgenTek<small>LABS</small></span>
-  </a>
-  <div class="nav-right">
-    <nav class="links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#control">Control</a>
-      <a href="#inference">Inference advice</a>
-      <a href="#partners">Partners</a>
-    </nav>
-    <a class="btn btn-ghost" href="/book-a-strategy-call.html?topic=workflow-evaluation">Talk to us</a>
-  </div>
-</header>
-
-<main id="top">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow">AgenTek Labs</span>
-      <h1 id="hero-title">Would a small model you own beat the API you pay for?</h1>
-      <p class="lead">We test it on your own past cases before a production build. If it meets your quality, cost and data requirements, we build it into your workflow. If it does not, you have the evidence to keep your current approach.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/book-a-strategy-call.html?topic=workflow-evaluation">Ask for a test on your cases</a>
-        <a class="btn btn-ghost" href="#how">How it works</a>
-      </div>
-    </div>
-    <figure>
-      <svg viewBox="0 0 560 420" role="img" aria-label="Example workflow: your data rules determine which information can reach each model.">
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6638df"/></marker>
-        </defs>
-        <g>
-          <rect x="6" y="150" width="150" height="120" rx="16" class="card-fill"/>
-          <text x="22" y="176" class="svg-mono muted-text" font-size="10">INCOMING TASK</text>
-          <text x="22" y="202" class="svg-text" font-size="12.5">Claim email with</text>
-          <text x="22" y="220" class="svg-text" font-size="12.5">policy details and</text>
-          <text x="22" y="238" class="svg-text" font-size="12.5">a reply to draft</text>
-        </g>
-        <path class="flow" d="M156 210 L 186 210" marker-end="url(#ah)"/>
-        <g>
-          <rect x="192" y="140" width="138" height="140" rx="20" class="soft-fill"/>
-          <rect x="192" y="140" width="138" height="140" rx="20" fill="none" stroke="#b08cff" stroke-width="2"/>
-          <text x="261" y="176" text-anchor="middle" class="svg-text" font-size="14" font-weight="800">Your rules</text>
-          <text x="261" y="202" text-anchor="middle" class="svg-mono muted-text" font-size="10">which data</text>
-          <text x="261" y="220" text-anchor="middle" class="svg-mono muted-text" font-size="10">which model</text>
-          <text x="261" y="238" text-anchor="middle" class="svg-mono muted-text" font-size="10">what it costs</text>
-          <text x="261" y="256" text-anchor="middle" class="svg-mono muted-text" font-size="10">when to switch</text>
-        </g>
-        <path class="flow" d="M330 180 C 350 180, 350 96, 368 96" marker-end="url(#ah)"/>
-        <path class="flow" d="M330 240 C 350 240, 350 324, 368 324" marker-end="url(#ah)"/>
-        <g>
-          <rect x="374" y="40" width="180" height="112" rx="20" fill="#211a31"/>
-          <rect x="374" y="40" width="180" height="112" rx="20" fill="none" stroke="#d6fb68" stroke-width="6"/>
-          <text x="464" y="80" text-anchor="middle" class="svg-text" font-size="14" font-weight="800" style="fill:#f1edf8">Open model</text>
-          <text x="464" y="100" text-anchor="middle" class="svg-mono" font-size="10" style="fill:#cfc6e0">in your cloud</text>
-          <text x="464" y="126" text-anchor="middle" class="svg-mono" font-size="10" style="fill:#d6fb68">gets the customer data</text>
-        </g>
-        <g>
-          <rect x="374" y="268" width="180" height="112" rx="20" class="card-fill"/>
-          <text x="464" y="308" text-anchor="middle" class="svg-text" font-size="14" font-weight="800">Frontier model</text>
-          <text x="464" y="328" text-anchor="middle" class="svg-mono muted-text" font-size="10">by API</text>
-          <text x="464" y="354" text-anchor="middle" class="svg-mono" font-size="10" style="fill:#b08cff">approved data only</text>
-        </g>
-        <text x="280" y="412" text-anchor="middle" class="svg-mono muted-text" font-size="10">each route tested on your own cases before it goes live</text>
-      </svg>
-    </figure>
-  </div>
-</section>
-
-<section aria-labelledby="who-title">
-  <div class="head">
-    <span class="eyebrow">Who does what</span>
-    <h2 id="who-title">Models are the easy part. The workflow around them is the work.</h2>
-  </div>
-  <div class="roles">
-    <article class="role us">
-      <span class="who">AgenTek</span>
-      <h3>Designs, builds and tests the workflow</h3>
-      <ul>
-        <li>Designs the workflow with your team</li>
-        <li>Connects your data and the models</li>
-        <li>Sets who can send which data to which model, and when to switch models</li>
-        <li>Tests results on your own cases</li>
-        <li>Helps you run and monitor it</li>
-      </ul>
-    </article>
-    <article class="role">
-      <span class="who">Your inference provider or your own cloud</span>
-      <h3>Serves the models</h3>
-      <ul>
-        <li>GPUs, scaling and uptime</li>
-        <li>The model endpoints the workflow calls</li>
-        <li>You choose the provider and hold the account and the bill</li>
-      </ul>
-    </article>
-    <article class="role">
-      <span class="who">Your team</span>
-      <h3>Owns the outcome</h3>
-      <ul>
-        <li>The workflow and the data</li>
-        <li>What counts as a good answer, and which failures are unacceptable</li>
-        <li>The final decision to go live</li>
-      </ul>
-    </article>
-  </div>
-  <p class="strip"><b>Works with the inference provider you choose, a frontier API, or your own cloud.</b> You hold the accounts and the bills.</p>
-</section>
-
-<section id="how" aria-labelledby="how-title">
-  <div class="head">
-    <span class="eyebrow">Start with one workflow</span>
-    <h2 id="how-title">One workflow, tested properly, before anything is scaled.</h2>
-  </div>
-  <div class="tiles">
-    <article class="tile">
-      <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="4" width="32" height="36" rx="7" fill="none" stroke="#d6fb68" stroke-width="3"/><path d="M13 15h18M13 22h18M13 29h11" stroke="#b08cff" stroke-width="3" stroke-linecap="round"/></svg>
-      <span class="n">1</span>
-      <h3>Describe the job and the answer you need</h3>
-      <p>Agree what good looks like and which failures are unacceptable.</p>
-    </article>
-    <article class="tile">
-      <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36V22M22 36V10M36 36V16" stroke="#d6fb68" stroke-width="5" stroke-linecap="round"/><path d="M4 40h36" stroke="#b08cff" stroke-width="3" stroke-linecap="round"/></svg>
-      <span class="n">2</span>
-      <h3>Compare the options</h3>
-      <p>Your current frontier model, an open model as it is, and a tuned model only where the numbers justify it.</p>
-    </article>
-    <article class="tile">
-      <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><circle cx="11" cy="22" r="6" fill="none" stroke="#d6fb68" stroke-width="3"/><circle cx="33" cy="12" r="6" fill="none" stroke="#b08cff" stroke-width="3"/><circle cx="33" cy="32" r="6" fill="none" stroke="#b08cff" stroke-width="3"/><path d="M17 20l10-5M17 24l10 5" stroke="#f4f1fa" stroke-width="2.5"/></svg>
-      <span class="n">3</span>
-      <h3>Build a limited integration</h3>
-      <p>Connect the real data sources and the chosen models for that one workflow.</p>
-    </article>
-    <article class="tile">
-      <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="4" width="32" height="36" rx="7" fill="none" stroke="#b08cff" stroke-width="3"/><path d="M14 23l6 6 11-12" fill="none" stroke="#d6fb68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="n">4</span>
-      <h3>Report and decide</h3>
-      <p>Quality, cost per 1,000 cases, speed and critical failures for each option, with a recommendation: scale it, change it or stop.</p>
-    </article>
-  </div>
-  <p class="get"><b>What you get:</b> a written report, the tested set of cases, the working limited integration, and a signed passport for any model we recommend. Scope is agreed with you up front.</p>
-</section>
-
-<section aria-labelledby="build-title">
-  <div class="head">
-    <span class="eyebrow">What we can build</span>
-    <h2 id="build-title">Fine-tuning is one tool. The workflow needs the rest.</h2>
-  </div>
-  <ul class="chips" aria-label="What we can build">
-    <li>Model comparison on your own cases</li><li>Retrieval and context design</li><li>Routing and fallback rules between models</li><li>Fine-tuning where it pays</li><li>Access and data rules</li><li>Monitoring, cost tracking and change checks</li><li>A signed passport for each model version</li>
-  </ul>
-</section>
-
-<section id="control" aria-labelledby="control-title">
-  <div class="head">
-    <span class="eyebrow">Control, in plain words</span>
-    <h2 id="control-title">Four questions your risk team will ask. You will have the answers.</h2>
-  </div>
-  <div class="qa">
-    <article class="control">
-      <h3>Who can send which data to which model?</h3>
-      <p>Rules by role and by type of data. For example, customer records go only to models inside your cloud.</p>
-    </article>
-    <article class="control">
-      <h3>Where does each model run?</h3>
-      <p>In your cloud, with a UK or EU provider on GPUs or specialised inference hardware, or through a frontier API. We check residency, contractual controls and model support for the chosen route.</p>
-    </article>
-    <article class="control">
-      <h3>What does it cost?</h3>
-      <p>Cost per 1,000 cases for each model, measured in testing and tracked once it runs.</p>
-    </article>
-    <article class="control">
-      <h3>How do you know when a model fails or changes?</h3>
-      <p>We re-run your locked test set whenever a model or its version changes, and each approved version carries a signed passport.</p>
-    </article>
-  </div>
-  <p class="position">Routing tools pick a model for each request. <b>We give you the tested rules and the evidence behind them, across the whole workflow.</b></p>
-  <p class="fine mt8">In a pilot: your own sign-in, four roles, an audit trail, signed jobs, a locked test set, and containers that run in your cloud.</p>
-</section>
-
-<section id="inference" aria-labelledby="inference-title">
-  <div class="head">
-    <span class="eyebrow">UK and EU inference advice</span>
-    <h2 id="inference-title">Find the right home for your AI workload.</h2>
-    <p class="lead">Bring your model, expected usage and data rules. We help you compare hosting routes, then connect the chosen service to your workflow.</p>
-  </div>
-  <div class="roles">
-    <article class="role"><h3>Define the requirements</h3><p>Model and licence, data location, throughput, response time, security and support. UK or EU hosting is assessed alongside the contract and operational controls.</p></article>
-    <article class="role"><h3>Compare viable providers</h3><p>Check GPU or specialised inference hardware, support for your model weights, capacity and total operating cost. Availability and compatibility are confirmed with the provider.</p></article>
-    <article class="role"><h3>Keep control of the service</h3><p>You choose the provider and contract with them directly. You hold the account and the hosting bill; AgenTek scopes its advice and integration separately.</p></article>
-  </div>
-  <p class="fine mt8">If a provider pays AgenTek a referral fee, we disclose it before you decide.</p>
-  <div class="actions mt8"><a class="btn btn-primary" href="/book-a-strategy-call.html?topic=inference-hosting">Discuss your inference requirements</a></div>
-</section>
-
-<section aria-labelledby="lead-title">
-  <div class="head">
-    <span class="eyebrow">Who you will work with</span>
-    <h2 id="lead-title">Chandra leads your engagement.</h2>
-    <p class="lead">AgenTek is a senior-led UK consultancy. Chandra brings architecture experience across AI, data platforms, cloud and identity, including work in regulated sectors.</p>
-    <p>He works with your team on the business case, evaluation, integration and handover. Specialist delivery support is agreed with you as part of the scope.</p>
-  </div>
-</section>
-
-<section id="partners" aria-labelledby="partners-title">
-  <div class="head">
-    <span class="eyebrow">For inference and cloud providers</span>
-    <h2 id="partners-title">You provide the infrastructure. We help the customer put it to work.</h2>
-    <p class="lead">We are looking for referral and co-sell relationships with providers serving UK and EU customers.</p>
-  </div>
-  <div class="roles">
-    <article class="role us"><h3>What AgenTek brings</h3><ul><li>Client-side discovery and the business case</li><li>Model evaluation on the customer's own cases</li><li>Data, workflow integration and handover</li><li>Support for UK teams with residency and governance requirements</li></ul></article>
-    <article class="role"><h3>Workloads to qualify together</h3><ul><li>Task-specific open models, often in the 1B to 8B range</li><li>Document extraction, triage and drafting</li><li>Deployment on one GPU or specialised inference hardware, where compatible</li><li>UK or EU hosting, subject to the customer's requirements</li></ul></article>
-    <article class="role"><h3>A clear working relationship</h3><ul><li>The customer holds the provider account and bill</li><li>We agree responsibilities before an introduction</li><li>We seek deal registration for referred opportunities</li><li>Joint activity and customer references are agreed case by case</li></ul></article>
-  </div>
-  <div class="actions mt8"><a class="btn btn-primary" href="/book-a-strategy-call.html?topic=partnership">Talk to us about partnering</a></div>
-</section>
-
-<section aria-labelledby="test-title">
-  <div class="split">
-    <div class="head">
-      <span class="eyebrow">How we test: ModelFit</span>
-      <h2 id="test-title">Every option sits the same exam.</h2>
-      <p class="lead">ModelFit is the tool we use to test each option on cases it has never seen. The test set is locked before any model is tried, and each approved model gets a signed passport your risk team can check.</p>
-      <div class="demo-link">
-        <a class="btn btn-ghost" href="/login">Try the Studio demo</a>
-        <span class="fine">Runs in your browser with sample data. It shows the testing steps; it does not train models.</span>
-      </div>
-    </div>
-    <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="/studio-check.webp" loading="lazy" decoding="async" width="1100" height="606" alt="The ModelFit Studio after reading 400 sample support tickets: the answers it will learn, such as category, priority and whether a refund was requested.">
-    </figure>
-  </div>
-</section>
-
-<section class="band-wrap" aria-labelledby="own-title">
-  <div class="band band-cta">
-    <span class="eyebrow">Own the capability, not the vendor's roadmap</span>
-    <h2 id="own-title" class="on-dark">Plan your model migration before the deadline.</h2>
-    <p>OpenAI ends new self-serve fine-tuning jobs for active existing customers on 6 January 2027. Listed GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini snapshots, including their fine-tunes, retire on 14 January 2027. <a class="src" href="https://developers.openai.com/api/docs/deprecations">Check the affected models and dates</a>. We can test a replacement API or an open model against your own cases before you switch.</p>
-    <div class="actions"><a class="btn btn-primary" href="/book-a-strategy-call.html?topic=workflow-evaluation">Ask for a test on your cases</a></div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <span>© 2026 Agentek Labs Limited. Company No. 17041966.</span>
-  <a href="/book-a-strategy-call.html?topic=workflow-evaluation">Talk to us</a>
-</footer>
+<meta property="og:title" content="AgenTek Labs | Private AI for cyber defence">
+<meta property="og:description" content="Try ModelFit on a service desk workflow. Compare models, check approvals and inspect the evidence before release.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.agentek.co.uk/">
+<link rel="icon" type="image/png" href="https://www.agentek.co.uk/favicon-32.png">
+<link rel="stylesheet" href="/shield.css">
+<script defer src="/modelfit-engine.js"></script>
+<script defer src="/platform.js"></script>
+<script defer src="/swarm.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#home" class="brand" aria-label="AgenTek Labs home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg><span>AgenTek<small>LABS</small></span></a>
+<nav id="links" aria-label="Site"><a href="#modelfit">ModelFit</a><a href="#services">Services</a><a href="#about">About</a><a href="#demo">Platform demo</a></nav>
+<a class="btn line" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review">Talk to us</a>
+<button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg width="23" height="22" viewBox="0 0 23 22" stroke="currentColor" stroke-width="1.8"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
+</div></header>
+<main id="home">
+<section class="hero">
+<div class="wrap heroInner">
+<div class="heroText">
+<div class="kicker"><i></i> Powered by ModelFit</div>
+<h1>Private AI for<br><em>cyber defence.</em></h1>
+<p>We design and build AI agents for security teams. ModelFit helps you choose the right model, control where data goes and verify every action you test.</p>
+<div class="actions"><a class="btn" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.7Q3 .7 4 .9l10 6.2q1 .9 0 1.8L4 15q-1 .4-1-.8Z"/></svg>Try ModelFit</a><a class="btn line" href="#services">Explore services</a></div>
 </div>
-
+<div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
+</div>
+</section>
+<section id="modelfit" class="wrap section">
+<div class="pair"><div><div class="eyebrow">ModelFit</div>
+<h2>Which model earns a place in your workflow?</h2>
+<p>Bring a task and the mistakes you cannot afford. We compare your current model with open-source and open-weight alternatives on the same cases, then show what each option costs to run and which checks it failed.</p>
+<p>Keep sensitive workloads in your environment. Use an approved external model only where your data policy allows it.</p>
+<a class="text" href="#demo">Compare models in the demo</a></div>
+<div class="mini">
+<div class="miniHead"><span><b>ModelFit</b> / Release review</span><small>Sample</small></div>
+<div class="label">IT SERVICE DESK</div><h3>Can the agent close this ticket?</h3>
+<div class="trace"><span>Requester</span><b>Service analyst</b></div>
+<div class="trace"><span>Approval</span><b class="amber">Pending</b></div>
+<div class="trace"><span>Recorded outcome</span><b>Ticket closed</b></div>
+<div class="alert"><span class="status fail">Hold release</span><span>Approval required</span></div>
+<a href="#cases" class="text">Inspect all 12 test cases</a>
+</div></div></section>
+<section class="tint" id="services"><div class="wrap section">
+<div class="eyebrow">Architecture &amp; engineering</div><h2>From design to release</h2>
+<div class="services">
+<article id="control"><svg viewBox="0 0 36 36"><path d="m2 11 16-8 16 8-16 8Z M2 18l16 8 16-8M2 25l16 8 16-8"/></svg><h3>AI security architecture</h3><p>Map the identities, tools and data behind your agents. Define who can delegate work, what each agent can change and when a person must approve it.</p></article>
+<article id="inference"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="6"/><path d="M18 2v9m0 14v9M2 18h9m14 0h9M6 6l7 7m10 10 7 7M6 30l7-7m10-10 7-7"/></svg><h3>Private AI engineering</h3><p>Connect specialist agents for triage, evidence review and reporting. We adapt open models to your workflow and integrate them with your access controls.</p><a class="text" href="#defence">Replay a coordinated defence</a></article>
+<article><svg viewBox="0 0 36 36"><path d="M18 3 4 9v8q0 10 14 16 14-6 14-16V9Z M11 17l5 5 9-10"/></svg><h3>Agent release reviews</h3><p>Test an authorised workflow with synthetic records. Compare the action requested with the change recorded, then rerun the checks after a release.</p></article>
+</div>
+</div></section>
+<section class="section wrap pair" id="how"><div><div class="eyebrow">Inside a pilot</div><h2>Start with one agent and one decision.</h2><p>A service desk assistant can read a ticket. Now it needs to close one. What evidence would your team want before giving it that permission?</p><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review" class="btn">Discuss a pilot</a></div>
+<div class="steps">
+<div><strong>Agree the rules</strong><p>Choose two roles, the permitted actions and the approval record that should accompany each change.</p></div>
+<div><strong>Run a controlled exercise</strong><p>In a purple team session, your security and engineering teams review simulated events together. We compare agent activity with the system of record.</p></div>
+<div><strong>Take away repeatable checks</strong><p>Receive a permissions map, a test pack, a release recommendation and a focused retest. Your team owns the final decision.</p></div></div></section>
+<section id="about" class="tint"><div class="wrap section pair"><div><div class="eyebrow">About AgenTek Labs</div><h2>Work directly with the architect.</h2></div>
+<div><p>Chandra Sharma leads our UK consultancy. He brings hands-on experience in regulated banking, enterprise identity, multi-cloud architecture and agentic AI.</p>
+<p id="partners">We also work with delivery teams to scope private deployments and evaluate UK and EU hosting options. You hold the provider account. We disclose any referral fee before you decide.</p>
+<a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=partnership">Discuss a partnership</a></div></div></section>
+</main>
+<main id="lab" class="wrap" hidden>
+<div class="labTitle"><div><div class="eyebrow">AgenTek Labs &nbsp; / &nbsp; Interactive demo</div><h1>ModelFit <em>Security Lab</em></h1></div><button class="btn line" id="export">Download evidence</button></div>
+<p class="intro">Test a service desk assistant on synthetic tickets. Two small classifiers run in your browser. All ticket changes are simulated. No external model or live system is connected.</p>
+<nav class="tabs" aria-label="Demo sections"><a href="#demo">Models</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#cost">Costs</a></nav>
+<div id="outlet"></div><div id="notice" role="status" aria-live="polite"></div>
+<div class="labfooter"><a href="#home" class="text">Back to AgenTek</a><button class="text" id="reset">Reset demo</button></div>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Agentek Labs Limited. Company No. 17041966.</span>
+<a href="https://www.agentek.co.uk/login">ModelFit Studio</a><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=inference-hosting">UK &amp; EU hosting</a><a href="mailto:chandra@agentek.co.uk">chandra@agentek.co.uk</a></div></footer>
+<noscript>Please enable JavaScript for the interactive ModelFit demo.</noscript>
 </body></html>
