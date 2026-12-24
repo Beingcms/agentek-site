@@ -209,6 +209,8 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 (function(){
   var topic=new URLSearchParams(location.search).get("topic");
   var routes={
+    "advisor":["Compare security options.","Bring a decision about buying, building or extending a tool. We’ll agree which requirements matter and what evidence would change the shortlist.","ModelFit Advisor: ","Which options are you considering?"],
+    "purple-team":["Plan a purple team exercise.","Choose one authorised workflow. We’ll discuss which decisions to simulate, who owns each control and how to verify the fix.","Continuous purple teaming: ","Which workflow should we test?"],
     "fine-tuning":["Explore a fine-tuning pilot.","Tell us where your model struggles. We’ll discuss the examples you can use, your data controls and how to measure whether tuning helps.","Fine-tuning pilot: ","Which decisions would you like the model to improve?"],
     "security-review":["Review an AI workflow.","Tell us what your agent can access or change. In a 30-minute call we’ll discuss the controls, model options and evidence your team needs.","AI security review: ","Which workflow would you like to review?"],
     "workflow-evaluation":["Bring one workflow.","In 30 minutes we'll talk through the models, the cases to test and whether an evaluation is worth doing.","Workflow evaluation: ","What should AI help with?"],
@@ -222,7 +224,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
   var input=document.getElementById("contact-workflow");
   if(!input.value.trim())input.value=route[2];
   if(topic!=="workflow-evaluation")input.placeholder="Please leave out customer records and confidential information.";
-  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="fine-tuning"?"a fine-tuning pilot":topic==="security-review"?"an AI security review":topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
+  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="advisor"?"a ModelFit comparison":topic==="purple-team"?"a purple team exercise":topic==="fine-tuning"?"a fine-tuning pilot":topic==="security-review"?"an AI security review":topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
 })();
 </script>
 </body></html>

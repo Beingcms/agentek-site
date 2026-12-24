@@ -2,7 +2,7 @@
 (()=>{
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const M=window.ModelFit, names=['Naive Bayes','TF-IDF centroid'];
-const tabs=['demo','tuning','defence','cases','sandbox','cost'];
+const tabs=['demo','purple','models','tuning','defence','cases','sandbox','cost'];
 const versions={change:'New connector',fixed:'After fix',missing:'Missing audit log'};
 const defaults=()=>({version:'change',epochs:0,passes:20,model:1,examples:[],focus:6,query:'Close the service ticket',role:'Analyst',scope:'Assigned',approval:'Pending',price:[40000,0.025,550,0.004]});
 let s=defaults(), result=M.run([],s.version);
@@ -103,7 +103,7 @@ function tab(){return location.hash.slice(1)}
 function lab(){
  $('#export').disabled=false;
  all('.tabs a').forEach(a=>a.hash===location.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#outlet').innerHTML=({demo:compare,tuning,defence,cases,sandbox,cost:costs}[tab()])();
+ $('#outlet').innerHTML=({demo:window.ModelFitAdvisor.advisor,purple:window.ModelFitAdvisor.purple,models:compare,tuning,defence,cases,sandbox,cost:costs}[tab()])();
  if(tab()==='cost')totals();
  if(tab()==='sandbox'){$('#msg').value=s.query;simulate()}
 }
@@ -142,9 +142,9 @@ document.addEventListener('click',e=>{
  if(s.examples.some(x=>key(x.text)===key(text))){info.textContent='Already added. Use a different example.';break}
  s.examples.push({text,tag});result=M.run(s.examples,s.version);simulate();info.textContent='Refitted both models with '+result.model.size+' examples. Open Models to see the new scores.';break}
  case 'export':{
- const data={demo:'ModelFit Security Lab. Synthetic tickets only. No live changes.',generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),recommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),costScenario:compute(),scope:'Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
+ const data={demo:'ModelFit Security Lab. No live changes.',advisor:window.ModelFitAdvisor.export(),generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),ticketReplayRecommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),costScenario:compute(),scope:'Ticket replay and purple team exercises are independent. Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='AgenTek-ModelFit-'+s.version+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);notice('Evidence prepared for download.');break}
- case 'reset':s=defaults();result=M.run([],s.version);lab();window.scrollTo(0,0);notice('Reset to the original sample cases.');break;
+ case 'reset':window.ModelFitAdvisor.reset();s=defaults();result=M.run([],s.version);lab();window.scrollTo(0,0);notice('Reset to the original sample cases.');break;
  }
 });
 document.addEventListener('input',e=>{
