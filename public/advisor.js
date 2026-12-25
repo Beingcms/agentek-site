@@ -16,6 +16,7 @@ const examples=[
  ['Dedicated agent platform','Buy',78000,5,true,96,[0,1,2,3,4,5]]
 ].map(([name,path,cost,weeks,privateCloud,accuracy,caps],id)=>({id,name,path,cost,weeks,privateCloud,accuracy,caps,source:'Illustrative'}));
 const profiles=[
+ {label:'Retail group',budget:65000,privateOnly:true,priority:'Security coverage',owned:[0,3,5]},
  {label:'Regulated bank',budget:65000,privateOnly:true,priority:'Security coverage',owned:[0,3,5]},
  {label:'Growing SaaS firm',budget:45000,privateOnly:false,priority:'Fast rollout',owned:[1,3]},
  {label:'Lean IT team',budget:30000,privateOnly:false,priority:'Lowest cost',owned:[0,5]}

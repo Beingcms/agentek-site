@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AgenTek Labs | AI-native cyber defence</title>
-<meta name="description" content="Cybersecurity architecture and engineering across the UK and India. Test AI agent permissions, map controls to security frameworks and track fixes with ModelFit.">
+<meta name="description" content="Independent AI security consulting and engineering in the UK and India. Secure agent workflows on Microsoft Foundry, Amazon Bedrock, Google Cloud and private infrastructure.">
 <meta name="theme-color" content="#0b0912">
 <link rel="canonical" href="https://www.agentek.co.uk/">
 <meta property="og:title" content="AgenTek Labs | AI-native cyber defence">
@@ -13,6 +13,8 @@
 <link rel="icon" type="image/png" href="https://www.agentek.co.uk/favicon-32.png">
 <link rel="stylesheet" href="/shield.css">
 <link rel="stylesheet" href="/assurance.css">
+<link rel="stylesheet" href="/architecture.css">
+<script defer src="/architecture.js"></script>
 <script defer src="/modelfit-engine.js"></script>
 <script defer src="/advisor.js"></script>
 <script defer src="/assurance.js"></script>
@@ -22,7 +24,7 @@
 <body>
 <header><div class="wrap nav">
 <a href="#home" class="brand" aria-label="AgenTek Labs home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg><span>AgenTek<small>LABS</small></span></a>
-<nav id="links" aria-label="Site"><a href="#home">Home</a><a href="#services">Solutions</a><a href="#modelfit">ModelFit</a><a href="#frameworks">Frameworks</a><a href="#about">About</a></nav>
+<nav id="links" aria-label="Site"><a href="#services">Solutions</a><a href="#architecture">Architecture</a><a href="#modelfit">ModelFit</a><a href="#frameworks">Frameworks</a><a href="#about">About</a></nav>
 <a class="btn line" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review">Talk to us</a>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg width="23" height="22" viewBox="0 0 23 22" stroke="currentColor" stroke-width="1.8"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
 </div></header>
@@ -30,21 +32,48 @@
 <section class="hero">
 <div class="wrap heroInner">
 <div class="heroText">
-<div class="kicker"><i></i> Powered by ModelFit</div>
+<div class="kicker"><i></i> AI security consulting · UK &amp; India</div>
 <h1>AI-native<br><em>cyber defence.</em></h1>
-<p>We help security teams control what AI agents can access, what they can change and when a person must approve. Use ModelFit to retest those controls after each change.</p>
-<div class="actions"><a class="btn" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.7Q3 .7 4 .9l10 6.2q1 .9 0 1.8L4 15q-1 .4-1-.8Z"/></svg>Try ModelFit</a><a class="btn line" href="#services">Explore solutions</a></div>
+<p>We help you control what AI agents can read, change and share. We build those checks into your cloud or private systems, then test them with your security team.</p>
+<div class="actions"><a class="btn" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.7Q3 .7 4 .9l10 6.2q1 .9 0 1.8L4 15q-1 .4-1-.8Z"/></svg>Try ModelFit</a><a class="btn line" href="#architecture">See architecture</a></div>
 </div>
 <div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
 </div>
 </section>
+<section id="architecture" class="wrap section">
+<div class="eyebrow">Reference architecture · Interactive</div>
+<h2>Follow an agent request.</h2>
+<p class="arch-intro">Switch between Microsoft Foundry, Amazon Bedrock, Google Cloud and a private stack. Choose a workflow to see how we would check permissions and record the outcome.</p>
+<div class="arch-box">
+<div class="arch-tools">
+<div class="arch-switch" role="group" aria-label="Deployment platform">
+<button type="button" aria-pressed="true">Azure</button><button type="button" aria-pressed="false">AWS</button><button type="button" aria-pressed="false">Google Cloud</button><button type="button" aria-pressed="false">Private</button>
+</div>
+<label for="arch-sector">Workflow</label>
+<select id="arch-sector" aria-label="Workflow">
+<option>Retail · Refund</option><option>Manufacturing · Work order</option><option>Healthcare · Referral</option><option>Logistics · Reroute</option><option>Software · Release</option><option>Financial services · Payment</option>
+</select></div>
+<div class="arch-body">
+<div class="arch-question"><div><div class="arch-tag" id="arch-stack"></div><h3 id="arch-action"></h3></div><span class="arch-sim">Simulation only</span></div>
+<div id="arch-flow" role="group" aria-label="Request path from identity to the business system"></div>
+<div class="arch-rail"><span id="arch-monitor"></span><span>Decision log</span><span>Security team review</span><span>ModelFit retest</span></div>
+<div class="arch-controls">
+<label><input id="arch-authority" type="checkbox" checked>Within delegated scope</label>
+<label><input id="arch-approval" type="checkbox">Valid human approval</label></div>
+<div id="arch-verdict" aria-live="polite" aria-atomic="true"></div>
+</div>
+<div id="arch-method"></div>
+</div>
+<p class="arch-note">These are consulting designs. The diagram runs locally with sample data. Service availability, licensing and supported integrations depend on your environment.</p>
+<noscript>Enable JavaScript to explore the diagram. Each request goes from a verified identity to an agent, through a policy check and into an application that checks the record again.</noscript>
+</section>
 <section id="services" class="wrap section">
-<div class="eyebrow">Security solutions</div><h2>Secure the handoff between agents.</h2>
+<div class="eyebrow">Security solutions</div><h2>What we build with your team.</h2><p class="arch-intro">Start with one workflow. We map the risks, implement the controls with your engineers and leave you with tests you can repeat after every release.</p>
 <div class="solution-list">
-<article id="control"><span>01</span><div><h3>Security architecture</h3><p>Map each agent, tool, data source and owner. Identify unapproved applications and decide what to do with internal tools that no one maintains.</p></div></article>
-<article><span>02</span><div><h3>Agent identity &amp; Zero Trust</h3><p>Give agents distinct identities and the minimum access they need. Check the original user’s authority again whenever an agent delegates a task.</p></div></article>
-<article><span>03</span><div><h3>Security operations engineering</h3><p>Connect specialist agents to your security operations centre (SOC). Separate alert triage, evidence gathering and response so your team controls sensitive actions.</p></div></article>
-<article><span>04</span><div><h3>Continuous purple teaming</h3><p>Run authorised exercises with your security and engineering teams. Replay the same checks after a policy, model or connector changes and flag any regression.</p><a class="text" href="#purple">Run a simulated exercise</a></div></article>
+<article id="control"><span>01</span><div><h3>Security architecture</h3><p>Map agents, tools, models and trust boundaries. Get a threat model, a data flow diagram and a prioritised plan for closing gaps.</p></div></article>
+<article><span>02</span><div><h3>Agent identity &amp; Zero Trust</h3><p>Give every agent its own identity. Enforce least privilege on API and Model Context Protocol (MCP) calls. Check the original user’s rights again at every handoff.</p></div></article>
+<article><span>03</span><div><h3>Security operations engineering</h3><p>Connect agent traces to your security operations centre (SOC). Use AI to group alerts and gather evidence. Give analysts the final say on containment.</p></div></article>
+<article><span>04</span><div><h3>Continuous purple teaming</h3><p>Turn authorised red and blue team exercises into repeatable tests. Run them in CI/CD after a model, policy or connector change and flag regressions.</p><a class="text" href="#purple">Run a simulated exercise</a></div></article>
 <article><span>05</span><div><h3>ModelFit Advisor</h3><p>Compare new security tools with what you already use. Shortlist options by coverage, overlap, deployment constraints and cost.</p><a class="text" href="#demo">Compare security options</a></div></article>
 <article><span>06</span><div><h3>AI governance &amp; assurance</h3><p>Assign each control to a team. Give release owners a record of failed checks, corrective actions and retest results mapped to relevant guidance.</p><a class="text" href="#coverage">Inspect control evidence</a></div></article>
 </div></section>
@@ -69,7 +98,7 @@
 <a class="text" href="#demo">See the decision brief</a></div>
 <div class="mini">
 <div class="miniHead"><span><b>ModelFit</b> / Security shortlist</span><small>Illustration</small></div>
-<div class="label">Regulated bank · £65k budget</div><h3>Private deployment required</h3>
+<div class="label">Retail group · £65k budget</div><h3>Private deployment required</h3>
 <div class="trace"><span>Private open-model stack</span><b class="green">87 / 100</b></div>
 <div class="trace"><span>Extend existing suite</span><b>53 / 100</b></div>
 <div class="trace"><span>Dedicated agent platform</span><b class="amber">Over budget</b></div>
@@ -77,16 +106,34 @@
 <a href="#purple" class="text">Test the shortlisted controls</a>
 </div></div></section>
 
-<section class="tint" id="frameworks"><div class="wrap section pair">
-<div><div class="eyebrow">Security frameworks</div><h2>What does each check prove?</h2><p>Each reference answers a different question. We use them to design exercises and explain the evidence to the teams responsible for the outcome.</p>
-<a class="btn" href="#coverage">View framework coverage</a></div>
-<div class="steps">
-<div><strong>NIST Cybersecurity Framework 2.0</strong><p>Who owns access decisions, and can we trace each change in the logs?</p></div>
-<div><strong>NIST AI Risk Management Framework</strong><p>How do we define the risk, measure failures and decide what to fix?</p></div>
-<div><strong>OWASP Top 10 for Agentic Applications</strong><p>Could an agent misuse a tool or pass on more authority than it received?</p></div>
-<div><strong>MITRE ATLAS</strong><p>Which documented threats to AI systems should inform the next exercise?</p></div>
-<div><strong>Zero Trust architecture</strong><p>Does each request have permission to access this particular resource?</p></div>
-</div></div></section>
+<section class="tint" id="frameworks"><div class="wrap section">
+<div class="eyebrow">Security engineering · Field guide</div><h2>From a threat to a test.</h2>
+<p class="arch-intro">An OWASP category describes a risk. A Common Vulnerabilities and Exposures (CVE) identifier points to a specific vulnerability. We use both to decide what to check and what evidence your team needs.</p>
+<div class="arch-guide">
+<details open><summary><span>01</span>Prompt injection &amp; data exposure</summary>
+<p>A supplier document contains instructions. The agent must treat the document as data. In retrieval-augmented generation (RAG), we filter results by tenant and user permissions before content reaches the model.</p>
+<p><b>Evidence</b> &nbsp; Run a cross-tenant test with synthetic records. Check the retrieval trace and confirm no unauthorised content reached the response or a downstream tool.</p>
+<div><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01 · Prompt injection ↗</a><a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/">LLM08 · Vector and embedding weaknesses ↗</a></div></details>
+<details><summary><span>02</span>Agent identity &amp; tool misuse</summary>
+<p>A read-only agent asks a second agent to update a record. Validate the token issuer, audience and scopes at the MCP endpoint. Restrict tools and parameters, and check the user’s authority at the destination API. Keep approval records outside the model.</p>
+<p><b>Evidence</b> &nbsp; A correlated trace shows both identities, the rejected action and an unchanged record. Test a permitted action as a positive control.</p>
+<div><a href="https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/">OWASP ASI02 · Tool misuse ↗</a><a href="https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/">ASI03 · Identity and privilege abuse ↗</a><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">MCP security ↗</a><a href="https://www.nist.gov/publications/zero-trust-architecture">NIST Zero Trust ↗</a></div></details>
+<details><summary><span>03</span>Software supply chain &amp; CVEs</summary>
+<p>Build a software bill of materials (SBOM) for the agent runtime, MCP servers and dependencies. Match versions to published CVEs. Check supplier advisories, CISA’s Known Exploited Vulnerabilities (KEV) catalogue and whether the component is exposed in this deployment. CVSS measures severity. Business impact and exposure inform remediation priority.</p>
+<p><b>Evidence</b> &nbsp; Record the affected version, owner, decision and supporting Vulnerability Exploitability eXchange (VEX) statement where available. After a patch, verify the installed version and rerun the workflow tests.</p>
+<div><a href="https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/">OWASP ASI04 · Supply chain ↗</a><a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST NVD · CVSS ↗</a><a href="https://github.com/cisagov/kev-data">CISA KEV data ↗</a><a href="https://www.cyclonedx.org/capabilities/vex/">CycloneDX VEX ↗</a></div></details>
+<details><summary><span>04</span>Multi-agent detection &amp; response</summary>
+<p>Map selected MITRE ATLAS threats to authorised exercises. Correlate agent handoffs and tool calls in the security information and event management (SIEM) system. Exclude credentials and raw customer data from traces.</p>
+<p><b>Evidence</b> &nbsp; A simulated out-of-scope action should produce a denial and an alert with the same trace ID. Confirm an analyst can identify the owner and distinguish it from a legitimate request.</p>
+<div><a href="https://atlas.mitre.org/">MITRE ATLAS ↗</a><a href="https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/">OWASP ASI07 · Inter-agent communication ↗</a></div></details>
+<details><summary><span>05</span>Governance &amp; release assurance</summary>
+<p>Use the NIST Cybersecurity Framework (CSF 2.0) to assign accountability and the NIST AI Risk Management Framework (AI RMF) to document the use case, measure risk and decide how to manage it.</p>
+<p><b>Evidence</b> &nbsp; Give the release owner a versioned record of controls, exceptions, residual risks and retest results. A framework mapping alone cannot establish compliance.</p>
+<div><a href="https://doi.org/10.6028/NIST.CSWP.29">NIST CSF 2.0 ↗</a><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI RMF ↗</a></div></details>
+</div>
+<p class="arch-note">ModelFit demonstrates six sample controls with synthetic events. Dependency scanning, cloud enforcement and SIEM integration are scoped separately with your team.</p>
+<a class="btn" href="#coverage">View framework coverage</a>
+</div></section>
 <section id="inference" class="wrap compact-eng"><details id="post-training"><summary>AI engineering · Private models, hosting and fine-tuning</summary>
 <p>We compare open-source and open-weight models with approved APIs. We start with the security requirements, data location, latency and cost. If errors persist, we test fine-tuning on approved examples and check for regressions. Permissions stay outside the model.</p>
 <a class="text" href="#models">Explore AI engineering</a></details></section>
@@ -96,7 +143,7 @@
 <div><strong>Run a controlled exercise</strong><p>In a purple team session, your security and engineering teams review simulated events together. We compare agent activity with the system of record.</p></div>
 <div><strong>Take away repeatable checks</strong><p>Receive a permissions map, a test pack, a release recommendation and a focused retest. Your team owns the final decision.</p><a class="text" href="#cases">Inspect a sample release decision</a></div></div></section>
 <section id="about" class="tint"><div class="wrap section pair"><div><div class="eyebrow">AgenTek Labs · UK &amp; India</div><h2>Hands-on architecture and engineering.</h2></div>
-<div><p>AgenTek Labs is a cybersecurity architecture and engineering consultancy working across the UK and India. We bring experience in regulated banking, identity management and cloud architecture to your team, from design through deployment and ongoing evaluation.</p>
+<div><p>AgenTek Labs is a vendor-neutral cybersecurity consultancy working across the UK and India. We work with your architects, developers and security teams across industries. We can start with one workflow on Microsoft Foundry, Amazon Bedrock, Google Cloud or your own infrastructure. You keep control of your systems and credentials.</p>
 <p id="partners">We also work with delivery teams to scope private deployments and evaluate UK and EU hosting options. You hold the provider account. We disclose any referral fee before you decide.</p>
 <a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=partnership">Discuss a partnership</a></div></div></section>
 </main>
