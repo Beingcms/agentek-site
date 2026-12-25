@@ -30,10 +30,10 @@ const failed=(run,i)=>pair(run,i).some(x=>!x.passed);
 const score=run=>run?weights.reduce((sum,w,i)=>sum+(failed(run,i)?w:0),0):null;
 const decision=run=>!run?'Run required':run.failed.length?'Hold release':'Human review required';
 let active=0,filter=-1;
-const reset=()=>{active=0;filter=-1};
+const reset=()=>{active=0;filter=-1;root.AgentReview?.reset()};
 function report(){
  const data=root.ModelFitAdvisor.export();
- return {scope:note,method,maximumPoints:14,activeCandidate:data.activeCandidate,
+ return {scope:note,architectureReview:root.AgentReview?.report(),method,maximumPoints:14,activeCandidate:data.activeCandidate,
   sources:refs.map(([name,url,scope])=>({name,url,scope})),
   trials:data.trials.map(t=>{
    const r=engine.current(t);
@@ -76,7 +76,7 @@ function agents(){
  <p>Fixed rules simulate the agents. No live systems are connected. A release owner reviews the result.</p></section>
  <div class="panel" id="sec-findings"><div class="eyebrow">${label} agent</div><h3>${question}</h3>
  ${ids.map(i=>evidence(ctx,r,i,true)).join('')}</div>
- <div class="secure-links"><a href="#coverage">Review framework coverage →</a><a href="#purple">Run continuous purple teaming →</a></div>`;
+ <div class="secure-links"><a href="#coverage">Review framework coverage →</a><a href="#purple">Run continuous purple teaming →</a><a href="#architecture">Test agent suspension →</a></div>`;
 }
 function coverage(){
  const ctx=root.ModelFitAdvisor.context(),t=ctx.trial,r=engine.current(t);
@@ -91,7 +91,7 @@ function coverage(){
  <p>${filter<0?'All sample controls':refs[filter][2]} · ${r?count+' of '+ids.length+' passed':ids.length+' awaiting review'}. Expand a control to see the mapping.</p>
  ${ids.map(i=>evidence(ctx,r,i,filter>=0)).join('')}</div>
  <div class="panel"><h3>Assurance history</h3>${!t.runs.length?'<p>Run a baseline to start the record for this configuration.</p>':t.runs.slice(-5).reverse().map(x=>`<div class="sec-log"><b>Run ${x.number} · v${x.release}</b><span>${x.passed}/12 passed · ${score(x)} risk points</span><span>${x.fixed.length} fixed · ${x.regressed.length} regressed</span></div>`).join('')}
- <p>Choose Download evidence to save the latest 30 runs per option, individual events and control mappings.</p></div>
+ <p>Choose Download evidence to save the latest 30 runs per option, individual events and control mappings. The export also includes up to 20 decisions from the separate <a href="#architecture" class="text">agent suspension simulation</a>.</p></div>
  <div class="secure-links"><a href="#agents">Inspect agent decisions →</a><a href="#purple">Change policies and retest →</a></div>`;
 }
 root.Assurance={agents,coverage,report,score,reset};

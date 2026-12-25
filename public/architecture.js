@@ -21,9 +21,12 @@ const cases=[
  ['Can an agent send a referral?','Care coordinator','Send referral','Referral API','the referral and receiving clinic','a clinician','the recipient is authorised and the referral is current'],
  ['Can an agent redirect a shipment?','Dispatcher','Change destination','Dispatch API','the shipment and new address','a dispatch lead','the shipment is assigned to this depot and still eligible for rerouting'],
  ['Can an agent promote a build?','Release engineer','Promote build','Deployment API','the build digest and environment','a release owner','the signed build matches the release record and target environment'],
- ['Can an agent submit a payment?','Payments analyst','Submit payment','Payments API','the payee and payment amount','a second approver','the account, limit and separation of duties checks pass']
+ ['Can an agent submit a payment?','Payments analyst','Submit payment','Payments API','the payee and payment amount','a second approver','the account, limit and separation of duties checks pass'],
+ ['Can an agent schedule a network change?','Service coordinator','Schedule change','Service management API','the change ticket and time window','a change manager','the ticket is current and the maintenance window is still open']
 ];
-function decide(scope,approval){
+function decide(scope,approval,verified=true,suspended=false){
+ if(suspended)return 'Suspended';
+ if(!verified)return 'Denied';
  return !scope?'Denied':!approval?'On hold':'Eligible';
 }
 if(typeof document==='undefined'){module.exports={stacks,cases,decide};return}
@@ -35,26 +38,66 @@ const paths=[
  '<path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z"/><path d="m8 12 3 3 5-6"/>',
  '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>'
 ];
-let index=0;
-function update(){
+let index=0,suspended=false,sequence=0;
+const log=[];
+function update(event){
  const s=stacks[index], [title,role,action,target,object,owner,condition]=cases[get('sector').selectedIndex];
  const scope=get('authority').checked,approval=get('approval').checked;
- const status=decide(scope,approval),eligible=status==='Eligible';
+ const verified=get('verified').checked;
+ const status=decide(scope,approval,verified,suspended),eligible=status==='Eligible';
+ get('suspend').textContent=suspended?'Restore agent':'Suspend agent';
+ get('suspend').classList.toggle('restore',suspended);
+ get('approval').disabled=suspended;
+ get('sector').disabled=suspended;
+ buttons.forEach(button=>{button.disabled=suspended});
+ get('verified').disabled=suspended;
+ get('authority').disabled=suspended;
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
  get('stack').textContent=s.name;
  get('action').textContent=title;
  get('monitor').textContent=s.trace;
- const gates=[['Identity',s.identity,role],['Agent',s.runtime,action],['Policy check',s.policy,!scope?'Outside scope':!approval?'Approval missing':'Scope + approval valid'],['Business system',target,eligible?'Recheck record rights':'No write attempted']];
+ const gates=[['Identity',s.identity,verified?role:'Unverified identity'],['Agent',s.runtime,action],['Policy check',s.policy,suspended?'Access suspended':!verified?'Identity rejected':!scope?'Outside scope':!approval?'Approval missing':'Scope + approval valid'],['Business system',target,eligible?'Recheck record rights':'No write attempted']];
  get('flow').innerHTML=gates.map(([stage,name,detail],i)=>`<div class="arch-node ${i===2?'arch-gate':i===3&&!eligible?'arch-closed':''}">
  <div><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[i]}</svg><span>0${i+1} / ${stage}</span></div>
  <b>${name}</b><small>${detail}</small></div>`).join('');
  get('flow').dataset.state=status;
- const reason=!scope?`The agent cannot exceed the ${role.toLowerCase()}’s permissions. Human approval cannot grant missing access.`:!approval?`Wait for ${owner} to approve ${object}. A change to either requires fresh approval.`:`The ${target} must still confirm that ${condition}. A failed check blocks the change.`;
- get('verdict').innerHTML=`<b class="status ${eligible?'pass':scope?'warn':'fail'}">${status}</b><span>${reason}</span>`;
+ const reason=suspended?'The next call is blocked. Previous approval is invalid. Restoring the agent will require fresh approval.':!verified?'The request stops here because the agent’s identity could not be verified.':!scope?`The agent cannot exceed the ${role.toLowerCase()}’s permissions. Human approval cannot grant missing access.`:!approval?`Wait for ${owner} to approve ${object}. A change to either requires fresh approval.`:`The ${target} must still confirm that ${condition}. A failed check blocks the change.`;
+ get('verdict').innerHTML=`<b class="status ${eligible?'pass':status==='On hold'?'warn':'fail'}">${status}</b><span>${reason}</span>`;
+ if(event){
+  log.unshift({sequence:++sequence,time:new Date().toISOString(),event,platform:s.name,role,agent:'agent-'+(index+1)+'-'+(get('sector').selectedIndex+1),action,target,verified,scope,approval,suspended,status,reason});
+  log.length=Math.min(20,log.length);
+ }
+ get('count').textContent=log.length?'· '+log.length:'';
+ get('history').innerHTML=log.map(d=>`<div><b>#${d.sequence} · ${d.event}</b><span>${d.agent} · ${d.action}</span><strong>${d.status}</strong></div>`).join('')||'<p>Change a control to start the log.</p>';
  get('method').innerHTML=`<h3>How we integrate with ${['Azure','AWS','Google Cloud','your infrastructure'][index]}</h3><p>${s.work}</p><div>${s.docs.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join('')}</div>`;
 }
-buttons.forEach((button,i)=>button.addEventListener('click',()=>{index=i;update()}));
-get('sector').addEventListener('change',()=>{get('approval').checked=false;update()});
-for(const id of ['authority','approval'])get(id).addEventListener('change',update);
-update();
+function selectDesign(event){
+ get('approval').checked=false;
+ update(event);
+}
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ if(index===i)return;
+ index=i;
+ selectDesign('Platform changed');
+}));
+get('sector').addEventListener('change',()=>selectDesign('Workflow changed'));
+for(const id of ['authority','approval','verified'])get(id).addEventListener('change',()=>{
+ const label={authority:['Scope withdrawn','Scope granted'],approval:['Approval withdrawn','Approval given'],verified:['Identity unverified','Identity verified']};
+ if(id!=='approval')get('approval').checked=false;
+ update(label[id][Number(get(id).checked)]);
+});
+get('suspend').addEventListener('click',()=>{
+ suspended=!suspended;
+ get('approval').checked=false;
+ update(suspended?'Agent suspended':'Agent restored');
+});
+function reset(){
+ sequence=0;log.length=0;index=0;suspended=false;
+ get('sector').selectedIndex=0;
+ get('verified').checked=get('authority').checked=true;
+ get('approval').checked=get('log').open=false;
+ update();
+}
+window.AgentReview={reset,report:()=>({scope:'Separate local architecture simulation. No requests sent to business systems. Latest 20 decisions, newest first.',decisions:log.slice()})};
+reset();
 })();

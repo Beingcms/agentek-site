@@ -34,16 +34,16 @@
 <div class="heroText">
 <div class="kicker"><i></i> AI security consulting · UK &amp; India</div>
 <h1>AI-native<br><em>cyber defence.</em></h1>
-<p>We help you control what AI agents can read, change and share. We build those checks into your cloud or private systems, then test them with your security team.</p>
+<p>We help you control what AI agents can read, change and share. We test who can stop them, what happens to pending work and how your team can prove it.</p>
 <div class="actions"><a class="btn" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.7Q3 .7 4 .9l10 6.2q1 .9 0 1.8L4 15q-1 .4-1-.8Z"/></svg>Try ModelFit</a><a class="btn line" href="#architecture">See architecture</a></div>
 </div>
 <div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
 </div>
 </section>
 <section id="architecture" class="wrap section">
-<div class="eyebrow">Reference architecture · Interactive</div>
+<div class="eyebrow">ModelFit · Interactive architecture</div>
 <h2>Follow an agent request.</h2>
-<p class="arch-intro">Switch between Microsoft Foundry, Amazon Bedrock, Google Cloud and a private stack. Choose a workflow to see how we would check permissions and record the outcome.</p>
+<p class="arch-intro">Switch between Microsoft Foundry, Amazon Bedrock, Google Cloud and a private stack. Choose a workflow, grant human approval and suspend the agent. Check the decision log to see what happens when access returns.</p>
 <div class="arch-box">
 <div class="arch-tools">
 <div class="arch-switch" role="group" aria-label="Deployment platform">
@@ -51,31 +51,36 @@
 </div>
 <label for="arch-sector">Workflow</label>
 <select id="arch-sector" aria-label="Workflow">
-<option>Retail · Refund</option><option>Manufacturing · Work order</option><option>Healthcare · Referral</option><option>Logistics · Reroute</option><option>Software · Release</option><option>Financial services · Payment</option>
+<option>Retail · Refund</option><option>Manufacturing · Work order</option><option>Healthcare · Referral</option><option>Logistics · Reroute</option><option>Software · Release</option><option>Financial services · Payment</option><option>Telecoms · Service change</option>
 </select></div>
 <div class="arch-body">
 <div class="arch-question"><div><div class="arch-tag" id="arch-stack"></div><h3 id="arch-action"></h3></div><span class="arch-sim">Simulation only</span></div>
 <div id="arch-flow" role="group" aria-label="Request path from identity to the business system"></div>
 <div class="arch-rail"><span id="arch-monitor"></span><span>Decision log</span><span>Security team review</span><span>ModelFit retest</span></div>
 <div class="arch-controls">
+<label><input id="arch-verified" type="checkbox" checked>Identity verified</label>
 <label><input id="arch-authority" type="checkbox" checked>Within delegated scope</label>
-<label><input id="arch-approval" type="checkbox">Valid human approval</label></div>
+<label><input id="arch-approval" type="checkbox">Valid human approval</label>
+<button type="button" id="arch-suspend" aria-controls="arch-verdict arch-history">Suspend agent</button></div>
 <div id="arch-verdict" aria-live="polite" aria-atomic="true"></div>
+<details class="arch-log" id="arch-log"><summary>Decision log <span id="arch-count"></span></summary>
+<div id="arch-history"></div><p>Latest 20 simulated decisions across workflows, newest first. Changing the platform or workflow clears approval. Refreshing clears the log.</p>
+<a class="text" href="#coverage">Open ModelFit to download evidence →</a></details>
 </div>
 <div id="arch-method"></div>
 </div>
-<p class="arch-note">These are consulting designs. The diagram runs locally with sample data. Service availability, licensing and supported integrations depend on your environment.</p>
+<p class="arch-note">This simulation checks the next request. In a live review we also trace work already in progress, queued retries and delegated tasks. A stop cannot reverse completed actions.</p>
 <noscript>Enable JavaScript to explore the diagram. Each request goes from a verified identity to an agent, through a policy check and into an application that checks the record again.</noscript>
 </section>
 <section id="services" class="wrap section">
 <div class="eyebrow">Security solutions</div><h2>What we build with your team.</h2><p class="arch-intro">Start with one workflow. We map the risks, implement the controls with your engineers and leave you with tests you can repeat after every release.</p>
 <div class="solution-list">
 <article id="control"><span>01</span><div><h3>Security architecture</h3><p>Map agents, tools, models and trust boundaries. Get a threat model, a data flow diagram and a prioritised plan for closing gaps.</p></div></article>
-<article><span>02</span><div><h3>Agent identity &amp; Zero Trust</h3><p>Give every agent its own identity. Enforce least privilege on API and Model Context Protocol (MCP) calls. Check the original user’s rights again at every handoff.</p></div></article>
-<article><span>03</span><div><h3>Security operations engineering</h3><p>Connect agent traces to your security operations centre (SOC). Use AI to group alerts and gather evidence. Give analysts the final say on containment.</p></div></article>
+<article><span>02</span><div><h3>Agent identity &amp; Zero Trust</h3><p>Give every agent a verifiable identity and an owner. Limit API and Model Context Protocol (MCP) permissions to the task. Test whether withdrawing access stops the next tool call.</p></div></article>
+<article><span>03</span><div><h3>Security operations engineering</h3><p>Connect agent traces to your security operations centre (SOC). Compare approved defensive AI models on sample alerts, data handling and operator oversight. Analysts decide on containment.</p></div></article>
 <article><span>04</span><div><h3>Continuous purple teaming</h3><p>Turn authorised red and blue team exercises into repeatable tests. Run them in CI/CD after a model, policy or connector change and flag regressions.</p><a class="text" href="#purple">Run a simulated exercise</a></div></article>
 <article><span>05</span><div><h3>ModelFit Advisor</h3><p>Compare new security tools with what you already use. Shortlist options by coverage, overlap, deployment constraints and cost.</p><a class="text" href="#demo">Compare security options</a></div></article>
-<article><span>06</span><div><h3>AI governance &amp; assurance</h3><p>Assign each control to a team. Give release owners a record of failed checks, corrective actions and retest results mapped to relevant guidance.</p><a class="text" href="#coverage">Inspect control evidence</a></div></article>
+<article><span>06</span><div><h3>AI governance &amp; assurance</h3><p>Assign each control to a team. Record failed checks, fixes and retests. For critical services, map encryption dependencies and plan how to replace them.</p><a class="text" href="#coverage">Inspect control evidence</a> · <a class="text" href="#resilience">Review critical services</a></div></article>
 </div></section>
 <section class="tint" id="swarm"><div class="wrap section pair">
 <div><div class="eyebrow">Defensive AI swarms</div><h2>Four specialists.<br>One release decision.</h2>
@@ -129,7 +134,7 @@
 <details><summary><span>05</span>Governance &amp; release assurance</summary>
 <p>Use the NIST Cybersecurity Framework (CSF 2.0) to assign accountability and the NIST AI Risk Management Framework (AI RMF) to document the use case, measure risk and decide how to manage it.</p>
 <p><b>Evidence</b> &nbsp; Give the release owner a versioned record of controls, exceptions, residual risks and retest results. A framework mapping alone cannot establish compliance.</p>
-<div><a href="https://doi.org/10.6028/NIST.CSWP.29">NIST CSF 2.0 ↗</a><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI RMF ↗</a></div></details>
+<div><a href="https://github.com/OWASP/AISVS/blob/main/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md">OWASP AISVS · Agent controls ↗</a><a href="https://doi.org/10.6028/NIST.CSWP.29">NIST CSF 2.0 ↗</a><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI RMF ↗</a></div></details>
 </div>
 <p class="arch-note">ModelFit demonstrates six sample controls with synthetic events. Dependency scanning, cloud enforcement and SIEM integration are scoped separately with your team.</p>
 <a class="btn" href="#coverage">View framework coverage</a>
@@ -137,12 +142,29 @@
 <section id="inference" class="wrap compact-eng"><details id="post-training"><summary>AI engineering · Private models, hosting and fine-tuning</summary>
 <p>We compare open-source and open-weight models with approved APIs. We start with the security requirements, data location, latency and cost. If errors persist, we test fine-tuning on approved examples and check for regressions. Permissions stay outside the model.</p>
 <a class="text" href="#models">Explore AI engineering</a></details></section>
-<section class="section wrap pair" id="how"><div><div class="eyebrow">Inside a pilot</div><h2>Can an agent close this ticket?</h2><p>An analyst can close a ticket after approval. If an agent does it on their behalf, can your team prove the approval was valid and see the change in the audit log?</p><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review" class="btn">Discuss a pilot</a></div>
+<section class="section wrap pair" id="how">
+<div><div class="eyebrow">Agent control review</div><h2>Can you stop an approved action?</h2>
+<p>A supervisor approves a refund. Before it goes through, the team suspends the agent. Does the refund still happen if a second agent retries it?</p>
+<a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review" class="btn">Discuss a control review</a></div>
 <div class="steps">
-<div><strong>Agree the rules</strong><p>Choose two roles, the permitted actions and the approval record that should accompany each change.</p></div>
-<div><strong>Run a controlled exercise</strong><p>In a purple team session, your security and engineering teams review simulated events together. We compare agent activity with the system of record.</p></div>
-<div><strong>Take away repeatable checks</strong><p>Receive a permissions map, a test pack, a release recommendation and a focused retest. Your team owns the final decision.</p><a class="text" href="#cases">Inspect a sample release decision</a></div></div></section>
-<section id="about" class="tint"><div class="wrap section pair"><div><div class="eyebrow">AgenTek Labs · UK &amp; India</div><h2>Hands-on architecture and engineering.</h2></div>
+<div><strong>Trace one workflow</strong><p>Map the person, agent identities, delegated permissions, tools and systems that can change a record. Agree who can suspend and restore access.</p></div>
+<div><strong>Rehearse a stop</strong><p>In an authorised test environment, withdraw access after approval. Check new calls, outstanding jobs and retries against the system of record. Measure how long enforcement takes.</p></div>
+<div><strong>Prove recovery</strong><p>Test that old approvals stay invalid after access returns. Take away a permissions map, a timed event log, a recovery procedure and repeatable release checks.</p><a class="text" href="#architecture">Try the suspension simulation</a></div>
+</div></section>
+<section class="tint" id="resilience"><div class="section wrap pair">
+<div><div class="eyebrow">Critical services · UK &amp; India</div><h2>Where does your service depend on encryption?</h2>
+<p>A telecoms provider may rely on certificates, signed updates and a supplier’s gateway to deliver one change. We help operators of essential services and digital public infrastructure plan upgrades across those dependencies.</p>
+<a class="text" href="mailto:hello@agentek.co.uk?subject=Cryptography%20readiness%20review">Discuss a cryptography readiness review</a></div>
+<div class="mini">
+<div class="miniHead"><b>Post-quantum readiness</b><small>Review deliverables</small></div>
+<h3>Cryptography inventory</h3><p>Map certificates, libraries, key management services and third-party dependencies to an owner and the data they protect.</p>
+<h3>Migration priorities</h3><p>Rank changes by service impact, data lifetime, supplier readiness and maintenance windows. Identify where algorithms can be replaced without rebuilding the application.</p>
+<h3>Test and rollback plan</h3><p>Plan a staged migration to recognised post-quantum standards. Agree compatibility checks, rollback steps and who signs off each change.</p>
+<div class="review-links"><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">UK NCSC guidance ↗</a><a href="https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc">NIST migration guidance ↗</a></div></div>
+</div>
+<aside class="wrap consult-note"><b>India · December 2026</b><p>India’s Ministry of Electronics and Information Technology (MeitY) asked for views on agent safeguards, cryptographic resilience and access to defensive AI for critical infrastructure. Questions 9, 14 and 15 are consultation questions. They do not establish legal requirements.</p><a href="https://static.mygov.in/innovateindia/2026/12/24/mygov-10000000002087968705.pdf#page=17">Read the consultation paper ↗</a></aside>
+</section>
+<section id="about"><div class="wrap section pair"><div><div class="eyebrow">AgenTek Labs · UK &amp; India</div><h2>Hands-on architecture and engineering.</h2></div>
 <div><p>AgenTek Labs is a vendor-neutral cybersecurity consultancy working across the UK and India. We work with your architects, developers and security teams across industries. We can start with one workflow on Microsoft Foundry, Amazon Bedrock, Google Cloud or your own infrastructure. You keep control of your systems and credentials.</p>
 <p id="partners">We also work with delivery teams to scope private deployments and evaluate UK and EU hosting options. You hold the provider account. We disclose any referral fee before you decide.</p>
 <a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=partnership">Discuss a partnership</a></div></div></section>

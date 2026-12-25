@@ -106,3 +106,36 @@
  .arch-question{gap:.45rem}
  .arch-tag{font-size:.73rem}
 }
+#arch-suspend{margin-left:auto;font-size:.93rem;font-weight:600;color:#ffb0a8;background:#321e29;border:1px solid #884c56;border-radius:.65rem;padding:.58rem 1.1rem}
+#arch-suspend:hover{background:#51283b}
+#arch-suspend.restore{color:var(--lime);background:#222a1c;border-color:#627242}
+#arch-suspend.restore:hover{background:#374428}
+#arch-flow[data-state=Suspended] .arch-gate{background:#341923;border-color:#ff9a92}
+#arch-flow[data-state=Suspended] .arch-gate :is(svg,span,small){color:#ffb0a8}
+.arch-controls label:has(input:disabled){opacity:.65;cursor:default}
+.arch-log{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--edge)}
+.arch-log summary,.arch-log .text{color:var(--lilac);font-size:.95rem}
+.arch-log summary span{color:var(--dim);font-family:var(--mono)}
+.arch-log .text{margin-top:.65rem}
+#arch-history>div{display:grid;grid-template-columns:1fr 1.2fr auto;gap:1rem;align-items:center;font-size:.94rem;padding:.7rem 0;border-bottom:1px solid var(--edge)}
+#arch-history span,.arch-log p{font-size:.9rem;color:var(--dim)}
+#arch-history strong{font:.92rem var(--mono);color:var(--lilac)}
+#resilience .mini h3{margin:1.3rem 0 .35rem;font-size:1.22rem}
+#resilience .mini p{margin:0;font-size:1rem}
+.review-links{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-top:1.5rem}
+.review-links a,.consult-note a{font-size:.94rem;color:var(--lilac);text-decoration:underline;text-underline-offset:4px}
+.review-links a:hover,.consult-note a:hover,.arch-log summary:hover{color:var(--lime)}
+.consult-note{border-top:1px solid var(--edge);padding:1.7rem 0 2.5rem;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:1.65rem}
+.consult-note b{color:var(--lilac);font:500 .86rem/1.5 var(--mono);text-transform:uppercase}
+.consult-note p{font-size:.96rem}
+@media(max-width:1000px){
+ .arch-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+ #arch-suspend{margin:0;justify-self:start}
+ .consult-note{grid-template-columns:1fr;gap:.65rem}
+}
+@media(max-width:620px){
+ .arch-controls{grid-template-columns:1fr}
+ #arch-suspend{width:100%;padding:.76rem}
+ #arch-history>div{grid-template-columns:1fr auto;gap:.35rem}
+ #arch-history span{grid-column:1/-1;grid-row:2}
+}
