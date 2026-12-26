@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgenTek Labs | AI-native cyber defence</title>
-<meta name="description" content="Independent AI security consulting and engineering in the UK and India. Secure agent workflows on Microsoft Foundry, Amazon Bedrock, Google Cloud and private infrastructure.">
+<title>AgenTek Labs | Secure AI agent deployments</title>
+<meta name="description" content="Secure AI agents before launch. AgenTek Labs tests approvals, permissions and retries against business records, helps fix gaps and hands over repeatable release checks. UK and India.">
 <meta name="theme-color" content="#0b0912">
 <link rel="canonical" href="https://www.agentek.co.uk/">
-<meta property="og:title" content="AgenTek Labs | AI-native cyber defence">
-<meta property="og:description" content="AgenTek Labs provides AI security consulting and engineering across the UK and India. Use ModelFit to compare tools, find gaps and retest agent controls.">
+<meta property="og:title" content="AgenTek Labs | Secure AI agent deployments">
+<meta property="og:description" content="See what happens to a queued ticket when an AI agent loses access. Run seven checks and explore a single-workflow release pilot.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.agentek.co.uk/">
 <link rel="icon" type="image/png" href="https://www.agentek.co.uk/favicon-32.png">
 <link rel="stylesheet" href="/shield.css">
 <link rel="stylesheet" href="/assurance.css">
 <link rel="stylesheet" href="/architecture.css">
+<link rel="stylesheet" href="/ticket-lab.css">
+<script defer src="/ticket-lab.js"></script>
 <script defer src="/architecture.js"></script>
 <script defer src="/modelfit-engine.js"></script>
 <script defer src="/advisor.js"></script>
@@ -24,7 +26,7 @@
 <body>
 <header><div class="wrap nav">
 <a href="#home" class="brand" aria-label="AgenTek Labs home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg><span>AgenTek<small>LABS</small></span></a>
-<nav id="links" aria-label="Site"><a href="#services">Solutions</a><a href="#architecture">Architecture</a><a href="#modelfit">ModelFit</a><a href="#frameworks">Frameworks</a><a href="#about">About</a></nav>
+<nav id="links" aria-label="Site"><a href="#pilot">Pilot</a><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="#demo">ModelFit</a><a href="#about">About</a></nav>
 <a class="btn line" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review">Talk to us</a>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg width="23" height="22" viewBox="0 0 23 22" stroke="currentColor" stroke-width="1.8"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
 </div></header>
@@ -33,13 +35,47 @@
 <div class="wrap heroInner">
 <div class="heroText">
 <div class="kicker"><i></i> AI security consulting · UK &amp; India</div>
-<h1>AI-native<br><em>cyber defence.</em></h1>
-<p>We help you control what AI agents can read, change and share. We test who can stop them, what happens to pending work and how your team can prove it.</p>
-<div class="actions"><a class="btn" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.7Q3 .7 4 .9l10 6.2q1 .9 0 1.8L4 15q-1 .4-1-.8Z"/></svg>Try ModelFit</a><a class="btn line" href="#architecture">See architecture</a></div>
+<h1>Put AI agents<br><em>to work safely.</em></h1>
+<p>Before your AI agent can close a ticket, update a customer record or issue a refund, we test what it can do, fix gaps with your engineers and leave you with checks for every release.</p>
+<div class="actions"><a class="btn" href="#ticket-lab"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.7Q3 .7 4 .9l10 6.2q1 .9 0 1.8L4 15q-1 .4-1-.8Z"/></svg>Run ticket demo</a><a class="btn line" href="#pilot">Explore the pilot</a></div>
 </div>
 <div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
 </div>
 </section>
+<section class="wrap section" id="ticket-lab" aria-labelledby="tl-heading">
+<div class="eyebrow">ModelFit · Service desk sandbox</div>
+<h2 id="tl-heading">Did the ticket actually close?</h2>
+<p class="tl-lead">A supervisor approves a ticket closure. The agent loses access while the job waits. Compare what the worker reports with what the ticket history shows.</p>
+<div class="tl-shell">
+<div class="tl-bar">
+<div class="tl-modes" role="group" aria-label="Ticket exercise">
+<button type="button" data-mode="regression" aria-pressed="true">Late closure</button>
+<button type="button" data-mode="normal" aria-pressed="false">Clean run</button>
+<button type="button" data-mode="missing" aria-pressed="false">Missing receipt</button>
+</div>
+<button type="button" id="tl-run" class="btn">Run 7 checks</button>
+</div>
+<div id="tl-status" role="status" aria-live="polite">Run the checks to see whether a late change reaches the ticket after suspension.</div>
+<div id="tl-results" hidden>
+<div class="tl-grid"><div class="tl-checks" id="tl-checks" role="group" aria-label="Inspect individual checks"></div>
+<div id="tl-trace" aria-live="polite"></div></div>
+<div class="tl-end"><span id="tl-runid"></span><button class="btn line" id="tl-download" type="button">Download evidence (JSON)</button></div>
+</div>
+</div>
+<p class="tl-note">Each run uses a fresh server-side SQLite database, synthetic tickets and a scripted worker. The late closure adds a deliberate test write. The missing receipt hides the final readback. No live AI model or customer system is connected.</p>
+<a class="text" href="#purple">Explore continuous purple teaming</a>
+</section>
+<section id="pilot" aria-labelledby="pilot-heading"><div class="wrap section tl-pilot">
+<div><div class="eyebrow">Release readiness pilot</div>
+<h2 id="pilot-heading">One workflow.<br><em>One release decision.</em></h2>
+<p>For product teams and delivery partners preparing to launch an AI agent. Bring one action, one connector and an authorised test environment. We agree the scope and fee with you before starting.</p>
+<a class="btn" href="/book-a-strategy-call.html?topic=release-pilot">Discuss a pilot</a>
+</div>
+<div class="tl-steps">
+<div><h3>Agree what must happen</h3><p>Map the user, agent, approver and system that stores the change. Decide when work must stop and who can restart it.</p></div>
+<div><h3>Check the actual record</h3><p>Test valid and missing approvals, suspended access, queued jobs and retries. Compare the application history with the agent’s report.</p></div>
+<div><h3>Fix, rerun and hand over</h3><p>Work through one agreed fix with your engineers. Get repeatable tests, evidence, open risks and a release recommendation. Your team makes the decision.</p></div>
+</div></div></section>
 <section id="architecture" class="wrap section">
 <div class="eyebrow">ModelFit · Interactive architecture</div>
 <h2>Follow an agent request.</h2>
@@ -166,7 +202,7 @@
 </section>
 <section id="about"><div class="wrap section pair"><div><div class="eyebrow">AgenTek Labs · UK &amp; India</div><h2>Hands-on architecture and engineering.</h2></div>
 <div><p>AgenTek Labs is a vendor-neutral cybersecurity consultancy working across the UK and India. We work with your architects, developers and security teams across industries. We can start with one workflow on Microsoft Foundry, Amazon Bedrock, Google Cloud or your own infrastructure. You keep control of your systems and credentials.</p>
-<p id="partners">We also work with delivery teams to scope private deployments and evaluate UK and EU hosting options. You hold the provider account. We disclose any referral fee before you decide.</p>
+<p id="partners">We help delivery partners meet client acceptance criteria, review agent permissions and run release checks. We can also scope private deployments and evaluate UK and EU hosting options. You hold the provider account. We disclose any referral fee before you decide.</p>
 <a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=partnership">Discuss a partnership</a></div></div></section>
 </main>
 <main id="lab" class="wrap" hidden>
@@ -174,9 +210,9 @@
 <p class="intro">Explore security decisions with synthetic events and illustrative supplier data. This local simulation resets on refresh.</p>
 <nav class="tabs" aria-label="Demo sections"><a href="#demo">Advisor</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
 <div id="outlet"></div><div id="notice" role="status" aria-live="polite"></div>
-<div class="labfooter"><a href="#home" class="text">Back to AgenTek</a><button class="text" id="reset">Reset demo</button></div>
+<div class="labfooter"><a class="text" href="#ticket-lab">Run the ticket sandbox</a><a href="#home" class="text">Back to AgenTek</a><button class="text" id="reset">Reset demo</button></div>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Agentek Labs Limited. Company No. 17041966.</span>
-<a href="https://www.agentek.co.uk/login">ModelFit Studio</a><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=inference-hosting">UK &amp; EU hosting</a><a href="mailto:hello@agentek.co.uk">hello@agentek.co.uk</a></div></footer>
+<a href="#frameworks">Frameworks</a><a href="https://www.agentek.co.uk/login">ModelFit Studio</a><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=inference-hosting">UK &amp; EU hosting</a><a href="mailto:hello@agentek.co.uk">hello@agentek.co.uk</a></div></footer>
 <noscript>Please enable JavaScript for the interactive ModelFit demo.</noscript>
 </body></html>

@@ -113,7 +113,7 @@ function route(){
  const inLab=tabs.includes(tab());
  if(tab()==='post-training')$('#post-training').open=true;
  $('#home').hidden=inLab;$('#lab').hidden=!inLab;
- document.title=inLab?'ModelFit Security Lab | AgenTek Labs':'AgenTek Labs | AI-native cyber defence';
+ document.title=inLab?'ModelFit Security Lab | AgenTek Labs':'AgenTek Labs | Secure AI agent deployments';
  $('.menu').setAttribute('aria-expanded','false');notice('');
  if(inLab){lab();window.scrollTo(0,0)}
  else if(tab()&&document.getElementById(tab())&&tab()!=='home')document.getElementById(tab()).scrollIntoView();
