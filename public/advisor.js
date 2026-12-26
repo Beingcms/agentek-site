@@ -1,4 +1,4 @@
-/* ModelFit Advisor. Local, hypothetical procurement inputs and synthetic policy exercises. */
+/* Control Desk Advisor. Local, hypothetical procurement inputs and synthetic policy exercises. */
 (function(root){
 'use strict';
 const features=['Agent inventory','Identity controls','Approval gates','Audit trail','Release tests','Alert triage'];
@@ -139,7 +139,7 @@ function brief(){
  const headline=lead?'Recommended pilot · '+escape(lead.name):p.owned.length===6?'Keep the existing tools':'No eligible option';
  const delta=other?lead.effort-other.effort:0;
  const tradeoff=other?'Compared with “'+escape(other.name)+'”, this option '+(delta?'needs '+days(Math.abs(delta))+(delta<0?' less':' more'):'needs the same effort')+' and '+(lead.score===other.score?'ties on fit.':'scores '+(lead.score-other.score)+' points higher.'):'Only one option meets the current requirements.';
- return '<div class="row"><h2>ModelFit decision brief</h2>'+button('print','Print or save PDF','btn line')+'</div>'+
+ return '<div class="row"><h2>Control Desk decision brief</h2>'+button('print','Print or save PDF','btn line')+'</div>'+
  '<p>'+p.label+' · '+days(p.capacity)+' available · '+(p.privateOnly?'Private only':'Private or hosted')+' · '+p.priority+'</p>'+
  '<h3>'+headline+'</h3><p>'+(lead?tradeoff+' '+guidance(lead):'Review current coverage, team capacity and deployment limits before proceeding.')+'</p>'+
  '<p><b>Already covered</b> · '+setList(p.owned)+'</p>'+
@@ -165,7 +165,7 @@ function advisor(){
  '<fieldset><legend>Already covered by your tools</legend>'+checks('owned',p.owned)+'</fieldset></div>'+
  '<div id="mfRanking" aria-live="polite">'+ranking()+'</div></div>'+
  '<div id="mfDetails">'+details()+'</div>'+
- '<details class="panel"><summary>How ModelFit scores the options</summary><p>These hypothetical options illustrate the method. Replace the assumptions with your own estimates and pilot results. No supplier has been independently rated here.</p><p>We exclude options that exceed team capacity, conflict with the deployment rule or add no missing capability. The fit score is a weighted average of five measures. Lower engineering effort breaks ties.</p><p>Coverage is the share of missing capabilities added. Accuracy is the percentage of correct decisions in a sample pilot. Spare capacity is the percentage of available engineering days left after implementation. Speed is the proportion of a 16-week window left, with a floor of zero. Low overlap measures the share of offered capabilities you do not already have.</p><p>Purple team results are a separate release check. A high fit score cannot cancel a failed control.</p></details>'+
+ '<details class="panel"><summary>How Control Desk scores the options</summary><p>These hypothetical options illustrate the method. Replace the assumptions with your own estimates and pilot results. No supplier has been independently rated here.</p><p>We exclude options that exceed team capacity, conflict with the deployment rule or add no missing capability. The fit score is a weighted average of five measures. Lower engineering effort breaks ties.</p><p>Coverage is the share of missing capabilities added. Accuracy is the percentage of correct decisions in a sample pilot. Spare capacity is the percentage of available engineering days left after implementation. Speed is the proportion of a 16-week window left, with a floor of zero. Low overlap measures the share of offered capabilities you do not already have.</p><p>Purple team results are a separate release check. A high fit score cannot cancel a failed control.</p></details>'+
  '<div class="panel row"><div><h3>Planning a real evaluation?</h3><p>Agree a test set and compare evidence from your own environment.</p></div><a class="btn line" href="'+url+'advisor">Discuss a shortlist</a></div>';
 }
 function ranking(){

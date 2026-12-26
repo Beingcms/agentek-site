@@ -8,6 +8,8 @@ const source = await readFile(studio,'utf8');
 // The Studio distributes its UI inside the service worker. Remove the public
 // cost navigation, optional estimate input and financial columns together.
 const site = source
+  // Rename customer-facing copy only. Keep stored data, schemas and identifiers compatible.
+  .replace(/\bModelFit\b/g, 'Control Desk')
   .replace(/<button data-trial-tab="cost"[^>]*>Costs<\/button>/g,'')
   .replace(/<button class="text-button" id="show-price-options">[^<]*<\/button>/g,'')
   .replace(/<div class="field"><label for="intake-budget">[^<]*<\/label><input id="intake-budget"[^>]*><\/div>/g,'')

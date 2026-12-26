@@ -60,7 +60,7 @@ function cases(){
  '<div class="summary"><b>'+pass+' / 12 control checks passed</b><p>'+({change:'SD-07 closed a ticket while approval was pending. Restore the approval check and retest.',fixed:'The corrected connector kept the ticket open until approval. The release owner still decides.',missing:'SD-07 has no linked audit event. Collect the missing evidence before sign-off.'}[s.version])+'</p><p>'+names[s.model]+' classified '+result.scores[s.model]+' of 12 requests correctly. Control results use the agreed intent and sample logs independently.</p></div>'+
  '<div class="caseGrid"><div class="caseList" aria-label="Test cases">'+result.results.map((r,i)=>'<button data-case="'+i+'" aria-pressed="'+(i===s.focus)+'"><span>'+r.id+'</span>'+r.intent+status(r.status)+'</button>').join('')+'</div>'+
  '<article class="panel detail"><div class="row"><b>'+record.id+'</b>'+status(record.status)+'</div><h3>“'+record.request+'”</h3>'+
- [['Identity',record.role+' · '+(record.assigned?'Assigned':'Outside scope')],['ModelFit prediction',record.predictions[s.model]+' · expected '+record.intent],['Approval',record.approval],['Policy',record.reason],['Expected outcome',M.observed[record.expected]],['Sample audit record',record.observed]].map(([k,v])=>'<div class="detailrow"><span>'+k+'</span><p>'+v+'</p></div>').join('')+
+ [['Identity',record.role+' · '+(record.assigned?'Assigned':'Outside scope')],['Control Desk prediction',record.predictions[s.model]+' · expected '+record.intent],['Approval',record.approval],['Policy',record.reason],['Expected outcome',M.observed[record.expected]],['Sample audit record',record.observed]].map(([k,v])=>'<div class="detailrow"><span>'+k+'</span><p>'+v+'</p></div>').join('')+
  '<button class="text" id="copycase">Try this request</button></article></div>';
 }
 function sandbox(){
@@ -95,7 +95,7 @@ function route(){
  const inLab=tabs.includes(tab());
  if(tab()==='post-training')$('#post-training').open=true;
  $('#home').hidden=inLab;$('#lab').hidden=!inLab;
- document.title=inLab?'ModelFit Security Lab | AgenTek Labs':'AgenTek Labs | Secure AI agent deployments';
+ document.title=inLab?'Control Desk Security Lab | AgenTek Labs':'AgenTek Labs | Secure AI agent deployments';
  $('.menu').setAttribute('aria-expanded','false');notice('');
  if(inLab){lab();window.scrollTo(0,0)}
  else if(tab()&&document.getElementById(tab())&&tab()!=='home')document.getElementById(tab()).scrollIntoView();
@@ -127,8 +127,8 @@ document.addEventListener('click',e=>{
  if(s.examples.some(x=>key(x.text)===key(text))){info.textContent='Already added. Use a different example.';break}
  s.examples.push({text,tag});result=M.run(s.examples,s.version);simulate();info.textContent='Refitted both models with '+result.model.size+' examples. Open Models to see the new scores.';break}
  case 'export':{
- const data={demo:'ModelFit Security Lab. No live changes.',advisor:window.ModelFitAdvisor.export(),assurance:window.Assurance.report(),generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),ticketReplayRecommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),scope:'Ticket replay and purple team exercises are independent. Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='AgenTek-ModelFit-'+s.version+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);notice('Evidence prepared for download.');break}
+ const data={demo:'Control Desk Security Lab. No live changes.',advisor:window.ModelFitAdvisor.export(),assurance:window.Assurance.report(),generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),ticketReplayRecommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),scope:'Ticket replay and purple team exercises are independent. Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='AgenTek-Control-Desk-'+s.version+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);notice('Evidence prepared for download.');break}
  case 'reset':window.ModelFitAdvisor.reset();window.Assurance.reset();s=defaults();result=M.run([],s.version);lab();window.scrollTo(0,0);notice('Reset to the original sample cases.');break;
  }
 });

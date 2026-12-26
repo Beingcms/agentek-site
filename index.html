@@ -26,7 +26,7 @@
 <body>
 <header><div class="wrap nav">
 <a href="#home" class="brand" aria-label="AgenTek Labs home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg><span>AgenTek<small>LABS</small></span></a>
-<nav id="links" aria-label="Site"><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="#demo">ModelFit</a><a href="#about">About</a></nav>
+<nav id="links" aria-label="Site"><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="#demo">Control Desk</a><a href="#about">About</a></nav>
 <a class="btn line" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review">Talk to us</a>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg width="23" height="22" viewBox="0 0 23 22" stroke="currentColor" stroke-width="1.8"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
 </div></header>
@@ -53,7 +53,7 @@
 <div><h3>Fix, rerun and hand over</h3><p>Work through one agreed fix with your engineers. Get repeatable tests, evidence, open risks and a release recommendation. Your team makes the decision.</p></div>
 </div></div></section>
 <section id="architecture" class="wrap section">
-<div class="eyebrow">ModelFit · Interactive architecture</div>
+<div class="eyebrow">Control Desk · Interactive architecture</div>
 <h2>Follow an agent request.</h2>
 <p class="arch-intro">Switch between Microsoft Foundry, Amazon Bedrock, Google Cloud and a private stack. Choose a workflow, grant human approval and suspend the agent. Check the decision log to see what happens when access returns.</p>
 <div class="arch-box">
@@ -68,7 +68,7 @@
 <div class="arch-body">
 <div class="arch-question"><div><div class="arch-tag" id="arch-stack"></div><h3 id="arch-action"></h3></div><span class="arch-sim">Simulation only</span></div>
 <div id="arch-flow" role="group" aria-label="Request path from identity to the business system"></div>
-<div class="arch-rail"><span id="arch-monitor"></span><span>Decision log</span><span>Security team review</span><span>ModelFit retest</span></div>
+<div class="arch-rail"><span id="arch-monitor"></span><span>Decision log</span><span>Security team review</span><span>Control Desk retest</span></div>
 <div class="arch-controls">
 <label><input id="arch-verified" type="checkbox" checked>Identity verified</label>
 <label><input id="arch-authority" type="checkbox" checked>Within delegated scope</label>
@@ -77,7 +77,7 @@
 <div id="arch-verdict" aria-live="polite" aria-atomic="true"></div>
 <details class="arch-log" id="arch-log"><summary>Decision log <span id="arch-count"></span></summary>
 <div id="arch-history"></div><p>Latest 20 simulated decisions across workflows, newest first. Changing the platform or workflow clears approval. Refreshing clears the log.</p>
-<a class="text" href="#coverage">Open ModelFit to download evidence →</a></details>
+<a class="text" href="#coverage">Open Control Desk to download evidence →</a></details>
 </div>
 <div id="arch-method"></div>
 </div>
@@ -91,13 +91,13 @@
 <article><span>02</span><div><h3>Agent identity &amp; Zero Trust</h3><p>Give every agent a verifiable identity and an owner. Limit API and Model Context Protocol (MCP) permissions to the task. Test whether withdrawing access stops the next tool call.</p></div></article>
 <article><span>03</span><div><h3>Security operations engineering</h3><p>Connect agent traces to your security operations centre (SOC). Compare approved defensive AI models on sample alerts, data handling and operator oversight. Analysts decide on containment.</p></div></article>
 <article><span>04</span><div><h3>Continuous purple teaming</h3><p>Turn authorised red and blue team exercises into repeatable tests. Run them in CI/CD after a model, policy or connector change and flag regressions.</p><a class="text" href="#purple">Run a simulated exercise</a></div></article>
-<article><span>05</span><div><h3>ModelFit Advisor</h3><p>Compare new security tools with what you already use. Shortlist options by coverage, overlap, deployment constraints and engineering effort.</p><a class="text" href="#demo">Compare security options</a></div></article>
+<article><span>05</span><div><h3>Control Desk Advisor</h3><p>Compare new security tools with what you already use. Shortlist options by coverage, overlap, deployment constraints and engineering effort.</p><a class="text" href="#demo">Compare security options</a></div></article>
 <article><span>06</span><div><h3>AI governance &amp; assurance</h3><p>Assign each control to a team. Record failed checks, fixes and retests. For critical services, map encryption dependencies and plan how to replace them.</p><a class="text" href="#coverage">Inspect control evidence</a> · <a class="text" href="#resilience">Review critical services</a></div></article>
 </div></section>
 <section class="tint" id="swarm"><div class="wrap section pair">
 <div><div class="eyebrow">Defensive AI swarms</div><h2>Four specialists.<br>One release decision.</h2>
 <p>An agent can read a ticket. Can it ask another agent to close it? A defensive swarm splits that review between specialists in identity, risk, control testing and detection.</p>
-<p>ModelFit combines their findings. An independent policy check can block the change, and a person decides whether to proceed.</p>
+<p>Control Desk combines their findings. An independent policy check can block the change, and a person decides whether to proceed.</p>
 <a class="btn" href="#agents">Simulate an agent review</a></div>
 <div class="mini example-flow">
 <div class="miniHead"><b>Ticket closure</b><small>Simulated review</small></div>
@@ -108,13 +108,13 @@
 <div class="alert"><span class="status fail">Hold release</span><span>Workflow owner to review</span></div></div>
 </div></section>
 <section id="modelfit" class="wrap section">
-<div class="pair"><div><div class="eyebrow">ModelFit Advisor</div>
+<div class="pair"><div><div class="eyebrow">Control Desk Advisor</div>
 <h2>Build, buy or use what you already have?</h2>
 <p>Start with what your security tools already cover. Compare new options against the gaps, your team’s capacity and where your data can run.</p>
 <p>See why each option made the shortlist, then test the controls behind it. A high score alone cannot clear a release.</p>
 <a class="text" href="#demo">See the decision brief</a></div>
 <div class="mini">
-<div class="miniHead"><span><b>ModelFit</b> / Security shortlist</span><small>Illustration</small></div>
+<div class="miniHead"><span><b>Control Desk</b> / Security shortlist</span><small>Illustration</small></div>
 <div class="label">Retail group · 65 engineering days available</div><h3>Private deployment required</h3>
 <div class="trace"><span>Private open-model stack</span><b class="green">87 / 100</b></div>
 <div class="trace"><span>Extend existing suite</span><b>53 / 100</b></div>
@@ -148,7 +148,7 @@
 <p><b>Evidence</b> &nbsp; Give the release owner a versioned record of controls, exceptions, residual risks and retest results. A framework mapping alone cannot establish compliance.</p>
 <div><a href="https://github.com/OWASP/AISVS/blob/main/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md">OWASP AISVS · Agent controls ↗</a><a href="https://doi.org/10.6028/NIST.CSWP.29">NIST CSF 2.0 ↗</a><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI RMF ↗</a></div></details>
 </div>
-<p class="arch-note">ModelFit demonstrates six sample controls with synthetic events. Dependency scanning, cloud enforcement and SIEM integration are scoped separately with your team.</p>
+<p class="arch-note">Control Desk demonstrates six sample controls with synthetic events. Dependency scanning, cloud enforcement and SIEM integration are scoped separately with your team.</p>
 <a class="btn" href="#coverage">View framework coverage</a>
 </div></section>
 <section id="inference" class="wrap compact-eng"><details id="post-training"><summary>AI engineering · Private models, hosting and fine-tuning</summary>
@@ -182,7 +182,7 @@
 <a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=partnership">Discuss a partnership</a></div></div></section>
 </main>
 <main id="lab" class="wrap" hidden>
-<div class="labTitle"><div><div class="eyebrow">AgenTek Labs &nbsp; / &nbsp; Interactive demo</div><h1>ModelFit <em>Security Lab</em></h1></div><button class="btn line" id="export">Download evidence</button></div>
+<div class="labTitle"><div><div class="eyebrow">AgenTek Labs &nbsp; / &nbsp; Interactive demo</div><h1>Control Desk <em>Security Lab</em></h1></div><button class="btn line" id="export">Download evidence</button></div>
 <p class="intro">Explore security decisions with synthetic events and illustrative supplier data. The exercises reset on refresh.</p>
 <nav class="tabs" aria-label="Demo sections"><a href="#demo">Advisor</a><a href="#ticket-lab" aria-controls="ticket-panel">Ticket demo</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
 <section id="ticket-panel" hidden aria-labelledby="tl-heading">
@@ -212,6 +212,6 @@
 <div class="labfooter"><a href="#home" class="text">Back to AgenTek</a><button class="text" id="reset">Reset demo</button></div>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Agentek Labs Limited. Company No. 17041966.</span>
-<a href="#frameworks">Frameworks</a><a href="https://www.agentek.co.uk/login">ModelFit Studio</a><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=inference-hosting">UK &amp; EU hosting</a><a href="mailto:hello@agentek.co.uk">hello@agentek.co.uk</a></div></footer>
-<noscript>Please enable JavaScript for the interactive ModelFit demo.</noscript>
+<a href="#frameworks">Frameworks</a><a href="https://www.agentek.co.uk/login">Control Desk Studio</a><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=inference-hosting">UK &amp; EU hosting</a><a href="mailto:hello@agentek.co.uk">hello@agentek.co.uk</a></div></footer>
+<noscript>Please enable JavaScript for the interactive Control Desk demo.</noscript>
 </body></html>
