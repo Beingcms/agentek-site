@@ -34,7 +34,7 @@ header{position:relative;z-index:5;border-bottom:1px solid #ffffff12}
 .kicker,.eyebrow,.label,.miniHead small,.detailrow span{font:500 .84375rem/1.42 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--lilac)}
 .kicker{display:flex;align-items:center;gap:.7rem;margin-bottom:1.55rem;color:#d3c6ef}
 .kicker i{height:7px;width:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #ceff68a1}
-.heroText p{max-width:min(46ch,42vw);font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.58;margin:1.55rem 0 2.05rem}
+.heroText p{max-width:min(46ch,42vw);font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.58;margin:1.55rem 0 0}
 .actions{gap:.85rem;flex-wrap:wrap}
 .art{position:absolute;left:43%;top:0;height:100%;width:67%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 96%,transparent)}
 #field{height:100%;width:100%;display:block}
@@ -140,7 +140,7 @@ select{appearance:none;padding-right:2rem;background:#0d0a15 url("data:image/svg
 @media(max-width:510px){
  .brand{font-size:1.18rem;gap:.33rem}.brand small{font-size:.58rem;margin-left:.32rem}.brand svg{width:30px}
  .nav{gap:.55rem}.nav .btn{font-size:.88rem;padding:.56rem .8rem}
- .heroText{padding-top:46px}.hero h1{font-size:12vw}.heroText p{font-size:1.05rem;line-height:1.5;margin:1.2rem 0 1.5rem}.kicker{font-size:.75rem;margin-bottom:1.15rem}
+ .heroText{padding-top:46px}.hero h1{font-size:12vw}.heroText p{font-size:1.05rem;line-height:1.5;margin:1.2rem 0 0}.kicker{font-size:.75rem;margin-bottom:1.15rem}
  .btn{font-size:.95rem;padding:.8rem 1rem}.actions{gap:.65rem}
  .art{margin:.35rem 0 0;height:84vw}
  .mini,.panel,.choice,.summary{padding:1.08rem}

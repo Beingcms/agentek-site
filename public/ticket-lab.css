@@ -49,8 +49,4 @@
  .tl-facts span,.tl-end span{font-size:.84rem}
  .tl-facts{column-gap:.5rem}
  .tl-end .btn{width:100%}
- .hero .actions{gap:.55rem}
- .hero .actions a{padding:.85rem .8rem;font-size:.95rem}
- .hero .actions a svg{display:none}
 }
-@media(max-width:375px){.hero .actions a{width:100%}}
