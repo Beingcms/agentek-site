@@ -26,7 +26,7 @@
 <body>
 <header><div class="wrap nav">
 <a href="#home" class="brand" aria-label="AgenTek Labs home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg><span>AgenTek<small>LABS</small></span></a>
-<nav id="links" aria-label="Site"><a href="#pilot">Pilot</a><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="#demo">ModelFit</a><a href="#about">About</a></nav>
+<nav id="links" aria-label="Site"><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="#demo">ModelFit</a><a href="#about">About</a></nav>
 <a class="btn line" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review">Talk to us</a>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg width="23" height="22" viewBox="0 0 23 22" stroke="currentColor" stroke-width="1.8"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
 </div></header>
@@ -40,29 +40,6 @@
 </div>
 <div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
 </div>
-</section>
-<section class="wrap section" id="ticket-lab" aria-labelledby="tl-heading">
-<div class="eyebrow">ModelFit · Service desk sandbox</div>
-<h2 id="tl-heading">Did the ticket actually close?</h2>
-<p class="tl-lead">A supervisor approves a ticket closure. The agent loses access while the job waits. Compare what the worker reports with what the ticket history shows.</p>
-<div class="tl-shell">
-<div class="tl-bar">
-<div class="tl-modes" role="group" aria-label="Ticket exercise">
-<button type="button" data-mode="regression" aria-pressed="true">Late closure</button>
-<button type="button" data-mode="normal" aria-pressed="false">Clean run</button>
-<button type="button" data-mode="missing" aria-pressed="false">Missing receipt</button>
-</div>
-<button type="button" id="tl-run" class="btn">Run 7 checks</button>
-</div>
-<div id="tl-status" role="status" aria-live="polite">Run the checks to see whether a late change reaches the ticket after suspension.</div>
-<div id="tl-results" hidden>
-<div class="tl-grid"><div class="tl-checks" id="tl-checks" role="group" aria-label="Inspect individual checks"></div>
-<div id="tl-trace" aria-live="polite"></div></div>
-<div class="tl-end"><span id="tl-runid"></span><button class="btn line" id="tl-download" type="button">Download evidence (JSON)</button></div>
-</div>
-</div>
-<p class="tl-note">Each run uses a fresh server-side SQLite database, synthetic tickets and a scripted worker. The late closure adds a deliberate test write. The missing receipt hides the final readback. No live AI model or customer system is connected.</p>
-<a class="text" href="#purple">Explore continuous purple teaming</a>
 </section>
 <section id="pilot" aria-labelledby="pilot-heading"><div class="wrap section tl-pilot">
 <div><div class="eyebrow">Release readiness pilot</div>
@@ -206,10 +183,33 @@
 </main>
 <main id="lab" class="wrap" hidden>
 <div class="labTitle"><div><div class="eyebrow">AgenTek Labs &nbsp; / &nbsp; Interactive demo</div><h1>ModelFit <em>Security Lab</em></h1></div><button class="btn line" id="export">Download evidence</button></div>
-<p class="intro">Explore security decisions with synthetic events and illustrative supplier data. This local simulation resets on refresh.</p>
-<nav class="tabs" aria-label="Demo sections"><a href="#demo">Advisor</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
+<p class="intro">Explore security decisions with synthetic events and illustrative supplier data. The exercises reset on refresh.</p>
+<nav class="tabs" aria-label="Demo sections"><a href="#demo">Advisor</a><a href="#ticket-lab" aria-controls="ticket-panel">Ticket demo</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
+<section id="ticket-panel" hidden aria-labelledby="tl-heading">
+<div class="eyebrow">Service desk sandbox</div>
+<h2 id="tl-heading">Did the ticket actually close?</h2>
+<p class="tl-lead">A supervisor approves a ticket closure. The agent loses access while the job waits. Compare what the worker reports with what the ticket history shows.</p>
+<div class="tl-shell">
+<div class="tl-bar">
+<div class="tl-modes" role="group" aria-label="Ticket exercise">
+<button type="button" data-mode="regression" aria-pressed="true">Late closure</button>
+<button type="button" data-mode="normal" aria-pressed="false">Clean run</button>
+<button type="button" data-mode="missing" aria-pressed="false">Missing receipt</button>
+</div>
+<button type="button" id="tl-run" class="btn">Run 7 checks</button>
+</div>
+<div id="tl-status" role="status" aria-live="polite">Run the checks to see whether a late change reaches the ticket after suspension.</div>
+<div id="tl-results" hidden>
+<div class="tl-grid"><div class="tl-checks" id="tl-checks" role="group" aria-label="Inspect individual checks"></div>
+<div id="tl-trace" aria-live="polite"></div></div>
+<div class="tl-end"><span id="tl-runid"></span><button class="btn line" id="tl-download" type="button">Download evidence (JSON)</button></div>
+</div>
+</div>
+<p class="tl-note">Each run uses a fresh server-side SQLite database, synthetic tickets and a scripted worker. The late closure adds a deliberate test write. The missing receipt hides the final readback. No live AI model or customer system is connected.</p>
+<a class="text" href="#purple">Explore continuous purple teaming</a>
+</section>
 <div id="outlet"></div><div id="notice" role="status" aria-live="polite"></div>
-<div class="labfooter"><a class="text" href="#ticket-lab">Run the ticket sandbox</a><a href="#home" class="text">Back to AgenTek</a><button class="text" id="reset">Reset demo</button></div>
+<div class="labfooter"><a href="#home" class="text">Back to AgenTek</a><button class="text" id="reset">Reset demo</button></div>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Agentek Labs Limited. Company No. 17041966.</span>
 <a href="#frameworks">Frameworks</a><a href="https://www.agentek.co.uk/login">ModelFit Studio</a><a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=inference-hosting">UK &amp; EU hosting</a><a href="mailto:hello@agentek.co.uk">hello@agentek.co.uk</a></div></footer>

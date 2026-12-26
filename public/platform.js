@@ -2,7 +2,7 @@
 (()=>{
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const M=window.ModelFit, names=['Naive Bayes','TF-IDF centroid'];
-const tabs=['demo','agents','coverage','purple','models','tuning','defence','cases','sandbox'];
+const tabs=['demo','ticket-lab','agents','coverage','purple','models','tuning','defence','cases','sandbox'];
 const versions={change:'New connector',fixed:'After fix',missing:'Missing audit log'};
 const defaults=()=>({version:'change',epochs:0,passes:20,model:1,examples:[],focus:6,query:'Close the service ticket',role:'Analyst',scope:'Assigned',approval:'Pending'});
 let s=defaults(), result=M.run([],s.version);
@@ -80,9 +80,13 @@ function simulate(){
 }
 function tab(){return ['#cost','#costs'].includes(location.hash)?'models':location.hash.slice(1)}
 function lab(){
+ const ticket=tab()==='ticket-lab';
+ $('#ticket-panel').hidden=!ticket;
+ $('#export').hidden=ticket;
  $('#export').disabled=false;
  const eng=['models','tuning'].includes(tab());
  all('.tabs a').forEach(a=>a.hash===(eng?'#models':location.hash)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(ticket){$('#outlet').replaceChildren();return}
  $('#outlet').innerHTML=({agents:window.Assurance.agents,coverage:window.Assurance.coverage,demo:window.ModelFitAdvisor.advisor,purple:window.ModelFitAdvisor.purple,models:compare,tuning,defence,cases,sandbox}[tab()])();
  if(eng)$('#outlet').insertAdjacentHTML('afterbegin','<nav class="subengine" aria-label="AI engineering">'+[['models','Model comparison'],['tuning','Fine-tuning']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>');
  if(tab()==='sandbox'){$('#msg').value=s.query;simulate()}

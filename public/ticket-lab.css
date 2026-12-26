@@ -1,4 +1,4 @@
-#ticket-lab .tl-lead{max-width:68ch}
+#ticket-panel .tl-lead{max-width:68ch;margin-top:.8rem}
 .tl-shell{background:#12101c;border:1px solid #443556;border-radius:18px;overflow:hidden;margin-top:2rem}
 .tl-bar,.tl-modes,.tl-end,.tl-checks button{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .tl-bar,.tl-end{padding:1.2rem 1.5rem;flex-wrap:wrap;gap:1rem}
@@ -28,7 +28,7 @@
 .tl-timeline li:last-child{padding-bottom:0;border-color:transparent}
 .tl-timeline li:before{content:"";height:9px;width:9px;background:var(--lilac);border-radius:50%;position:absolute;left:-5px;top:.42rem}
 .tl-timeline span{color:var(--dim);display:block}
-#ticket-lab .tl-note{font-size:.98rem;max-width:99ch;margin-top:1.2rem}
+#ticket-panel .tl-note{font-size:.98rem;max-width:99ch;margin-top:1.2rem}
 #pilot{background:linear-gradient(112deg,#1b142a,#100e18);border-block:1px solid var(--edge)}
 .tl-pilot{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
 .tl-pilot .btn{margin-top:1.7rem}
@@ -49,4 +49,11 @@
  .tl-facts span,.tl-end span{font-size:.84rem}
  .tl-facts{column-gap:.5rem}
  .tl-end .btn{width:100%}
+}
+
+#ticket-panel>.text{margin-top:1.25rem}
+#lab .tabs{gap:0 .8rem;justify-content:space-between}
+@media(max-width:1120px){
+ #lab .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15rem .35rem}
+ #lab .tabs a{text-align:center;display:grid;place-items:center;line-height:1.25;padding:.6rem .05rem}
 }

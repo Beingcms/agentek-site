@@ -1,12 +1,12 @@
 (() => {
   const get=id=>document.getElementById('tl-'+id);
-  const modes=Array.from(document.querySelectorAll('#ticket-lab [data-mode]'));
+  const modes=Array.from(document.querySelectorAll('#ticket-panel [data-mode]'));
   const prompts={
     regression:'Run the checks to see whether a late change reaches the ticket after suspension.',
     normal:'Run without the added fault. Confirm that approved work completes once and stopped work stays blocked.',
     missing:'Withhold one final ticket receipt. Check whether incomplete evidence holds the release.'
   };
-  let report=null,mode='regression';
+  let report=null,mode='regression',active=null;
   const tag=(name,text,cls)=>{
     const n=document.createElement(name);
     if(cls)n.className=cls;
@@ -62,24 +62,44 @@
     get('run').textContent='Checking…';
     status('Running seven ticket checks and reading the stored history…');
     const controller=new AbortController();
+    active=controller;
     const timer=setTimeout(()=>controller.abort(),15000);
     try {
       const r=await fetch('/api/ticket-lab?mode='+mode,{cache:'no-store',signal:controller.signal});
       if(!r.ok)throw new Error();
       const data=await r.json();
+      if(active!==controller)return;
       if(data.mode!==mode||data.results.length!==7)throw new Error();
       render(data);
       report=data;
     } catch {
+      if(active!==controller)return;
       get('results').hidden=true;
       status('No result available. The sandbox could not complete this run. Please retry.','hold');
     } finally {
       clearTimeout(timer);
-      get('run').disabled=false;
-      get('run').textContent=report?'Run again':'Retry checks';
-      modes.forEach(b=>b.disabled=false);
+      if(active===controller){
+        active=null;
+        get('run').disabled=false;
+        get('run').textContent=report?'Run again':'Retry checks';
+        modes.forEach(b=>b.disabled=false);
+      }
     }
   }
+  document.getElementById('reset').addEventListener('click',()=>{
+    active?.abort();
+    active=null;
+    report=null;
+    mode='regression';
+    get('results').hidden=true;
+    get('run').disabled=false;
+    get('run').textContent='Run 7 checks';
+    modes.forEach(b=>{
+      b.disabled=false;
+      b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    });
+    status(prompts[mode]);
+  });
   get('run').onclick=run;
   for(const b of modes)b.onclick=()=>{
     mode=b.dataset.mode;
