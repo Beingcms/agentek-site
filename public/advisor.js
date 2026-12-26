@@ -5,37 +5,37 @@ const features=['Agent inventory','Identity controls','Approval gates','Audit tr
 const priorities={
  'Balanced':[30,25,20,15,10],
  'Security coverage':[45,35,5,5,10],
- 'Lowest cost':[15,10,60,5,10],
+ 'Least effort':[15,10,60,5,10],
  'Fast rollout':[20,15,10,50,5]
 };
-const factors=['Gap coverage','Pilot accuracy','Affordability','Rollout speed','Low overlap'];
+const factors=['Gap coverage','Pilot accuracy','Spare capacity','Rollout speed','Low overlap'];
 const examples=[
- ['Extend existing suite','Extend',24000,3,true,82,[0,1,3,5]],
- ['Private open-model stack','Build',52000,10,true,94,[1,2,3,4,5]],
- ['Managed security service','Buy',32000,2,false,89,[0,2,4,5]],
- ['Dedicated agent platform','Buy',78000,5,true,96,[0,1,2,3,4,5]]
-].map(([name,path,cost,weeks,privateCloud,accuracy,caps],id)=>({id,name,path,cost,weeks,privateCloud,accuracy,caps,source:'Illustrative'}));
+ ['Extend existing suite','Extend',24,3,true,82,[0,1,3,5]],
+ ['Private open-model stack','Build',52,10,true,94,[1,2,3,4,5]],
+ ['Managed security service','Buy',32,2,false,89,[0,2,4,5]],
+ ['Dedicated agent platform','Buy',78,5,true,96,[0,1,2,3,4,5]]
+].map(([name,path,effort,weeks,privateCloud,accuracy,caps],id)=>({id,name,path,effort,weeks,privateCloud,accuracy,caps,source:'Illustrative'}));
 const profiles=[
- {label:'Retail group',budget:65000,privateOnly:true,priority:'Security coverage',owned:[0,3,5]},
- {label:'Regulated bank',budget:65000,privateOnly:true,priority:'Security coverage',owned:[0,3,5]},
- {label:'Growing SaaS firm',budget:45000,privateOnly:false,priority:'Fast rollout',owned:[1,3]},
- {label:'Lean IT team',budget:30000,privateOnly:false,priority:'Lowest cost',owned:[0,5]}
+ {label:'Retail group',capacity:65,privateOnly:true,priority:'Security coverage',owned:[0,3,5]},
+ {label:'Regulated bank',capacity:65,privateOnly:true,priority:'Security coverage',owned:[0,3,5]},
+ {label:'Growing SaaS firm',capacity:45,privateOnly:false,priority:'Fast rollout',owned:[1,3]},
+ {label:'Lean IT team',capacity:30,privateOnly:false,priority:'Least effort',owned:[0,5]}
 ];
 const initial=()=>({profile:0,settings:{...profiles[0]},options:examples.map(x=>({...x})),selected:null,edit:null,exercises:{}});
 function rank(state){
- const {owned,budget,privateOnly,priority}=state.settings;
+ const {owned,capacity,privateOnly,priority}=state.settings;
  const missing=features.map((x,i)=>i).filter(i=>!owned.includes(i));
  return state.options.map(o=>{
   const gaps=missing.filter(i=>!o.caps.includes(i)),overlap=o.caps.filter(i=>owned.includes(i));
   const reasons=[];
   if(privateOnly&&!o.privateCloud)reasons.push('External hosting');
-  if(o.cost>budget)reasons.push('Over budget by '+gbp(o.cost-budget));
+  if(o.effort>capacity)reasons.push('Exceeds capacity by '+days(o.effort-capacity));
   if(!missing.length)reasons.push('No gaps to fill');
   else if(gaps.length===missing.length)reasons.push('No new capability');
-  const raw=[missing.length?100*(1-gaps.length/missing.length):0,o.accuracy,100*Math.max(0,1-o.cost/budget),100*Math.max(0,1-o.weeks/16),100*(1-overlap.length/Math.max(1,o.caps.length))];
+  const raw=[missing.length?100*(1-gaps.length/missing.length):0,o.accuracy,100*Math.max(0,1-o.effort/capacity),100*Math.max(0,1-o.weeks/16),100*(1-overlap.length/Math.max(1,o.caps.length))];
   const values=raw.map(Math.round),weights=priorities[priority],score=Math.round(values.reduce((t,n,i)=>t+n*weights[i]/100,0));
   return {...o,values,weights,score,gaps,overlap,reasons,newCaps:o.caps.filter(i=>missing.includes(i))};
- }).sort((a,b)=>Number(!!a.reasons.length)-Number(!!b.reasons.length)||b.score-a.score||a.cost-b.cost||a.id-b.id);
+ }).sort((a,b)=>Number(!!a.reasons.length)-Number(!!b.reasons.length)||b.score-a.score||a.effort-b.effort||a.id-b.id);
 }
 function winner(state){return rank(state).find(x=>!x.reasons.length)}
 const controls=[
@@ -69,7 +69,7 @@ function exercise(enabled){
   return {id:'PT-'+String(i*2+j+1).padStart(2,'0'),control,area,event,expected,actual,passed:actual===expected,owner,fix};
  }));
 }
-const gbp=n=>'£'+n.toLocaleString('en-GB');
+const days=n=>n.toLocaleString('en-GB')+(n===1?' engineering day':' engineering days');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setList=ids=>ids.map(i=>features[i]).join(', ')||'None';
 function getTrial(state,id){
@@ -97,7 +97,7 @@ function report(state){
  const table=rank(state),pick=winner(state);
  return {scope:'Local decision aid. Illustrative options or user estimates. No verified vendor ratings. All control exercises are synthetic and separate from ticket replay.',
   requirements:state.settings,capabilities:features,metrics:factors,
-  scoring:'Weighted 0–100. Budget, private hosting and adding a missing capability are mandatory. Lower cost wins a tie.',
+  scoring:'Weighted 0–100. Options must fit team capacity and deployment rules and add a missing capability. Lower effort wins a tie.',
   ranking:table,shortlistLeader:pick?.name||null,activeCandidate:state.options[state.selected??pick?.id]?.name||null,
   trials:Object.entries(state.exercises).map(([id,t])=>({option:state.options[id].name,optionId:+id,...t,decision:!current(t)?'Run required':current(t).failed.length?'Hold':'Review'}))};
 }
@@ -117,7 +117,7 @@ function matrix(){
  const rows=rank(state);
  const entries=[
   ['Deployment',o=>o.privateCloud?'Private':'Hosted'],
-  ['First-year cost',o=>gbp(o.cost)],
+  ['Engineering effort',o=>days(o.effort)],
   ['Rollout',o=>o.weeks+' weeks'],
   ['Pilot accuracy',o=>o.accuracy+'%'],
   ...features.map((f,i)=>[f+(state.settings.owned.includes(i)?' · covered':''),o=>o.caps.includes(i)?state.settings.owned.includes(i)?'Overlap':'Included':'—']),
@@ -137,11 +137,11 @@ function brief(){
  const p=state.settings,lead=winner(state),other=rank(state).find(o=>!o.reasons.length&&o.id!==lead?.id);
  const trials=state.options.filter(o=>state.exercises[o.id]?.runs.length);
  const headline=lead?'Recommended pilot · '+escape(lead.name):p.owned.length===6?'Keep the existing tools':'No eligible option';
- const delta=other?lead.cost-other.cost:0;
- const tradeoff=other?'Compared with “'+escape(other.name)+'”, this option '+(delta?'costs '+gbp(Math.abs(delta))+(delta<0?' less':' more'):'costs the same')+' in year one and '+(lead.score===other.score?'ties on fit.':'scores '+(lead.score-other.score)+' points higher.'):'Only one option meets the current requirements.';
+ const delta=other?lead.effort-other.effort:0;
+ const tradeoff=other?'Compared with “'+escape(other.name)+'”, this option '+(delta?'needs '+days(Math.abs(delta))+(delta<0?' less':' more'):'needs the same effort')+' and '+(lead.score===other.score?'ties on fit.':'scores '+(lead.score-other.score)+' points higher.'):'Only one option meets the current requirements.';
  return '<div class="row"><h2>ModelFit decision brief</h2>'+button('print','Print or save PDF','btn line')+'</div>'+
- '<p>'+p.label+' · '+gbp(p.budget)+' budget · '+(p.privateOnly?'Private only':'Private or hosted')+' · '+p.priority+'</p>'+
- '<h3>'+headline+'</h3><p>'+(lead?tradeoff+' '+guidance(lead):'Review current coverage, budget and deployment limits before proceeding.')+'</p>'+
+ '<p>'+p.label+' · '+days(p.capacity)+' available · '+(p.privateOnly?'Private only':'Private or hosted')+' · '+p.priority+'</p>'+
+ '<h3>'+headline+'</h3><p>'+(lead?tradeoff+' '+guidance(lead):'Review current coverage, team capacity and deployment limits before proceeding.')+'</p>'+
  '<p><b>Already covered</b> · '+setList(p.owned)+'</p>'+
  (lead?'<p><b>New coverage</b> · '+setList(lead.newCaps)+' &nbsp; <b>Remaining gaps</b> · '+setList(lead.gaps)+'.</p>':'')+
  matrix()+
@@ -152,30 +152,30 @@ function brief(){
    (r?'<p>Illustrative risk · '+root.Assurance.score(r)+'/14 points · '+(r.failed.length?'Hold release':'Human review required')+'</p>':'')+
    (r?r.checks.filter(x=>!x.passed).map(x=>'<p><b>'+x.id+' · '+x.owner+'</b> · '+x.fix+'</p>').join(''):'');
  }).join('')+
- '<p class="fine">AgenTek Labs · '+new Date().toISOString().slice(0,10)+' · Illustrative options and user estimates only. Results come from local simulations. Confirm pricing, controls and accuracy with independent pilot evidence.</p>';
+ '<p class="fine">AgenTek Labs · '+new Date().toISOString().slice(0,10)+' · Illustrative options and user estimates only. Results come from local simulations. Confirm effort, controls and accuracy with independent pilot evidence.</p>';
 }
 function advisor(){
  const p=state.settings;
- return '<div class="row mf-head"><div><h2>Which security tools fit?</h2><p>Compare the cost and coverage of building, buying or extending your existing tools.</p></div></div>'+
+ return '<div class="row mf-head"><div><h2>Which security tools fit?</h2><p>Compare security coverage and engineering effort when you build, buy or extend a tool.</p></div></div>'+
  '<div class="mf-grid"><div class="panel mf-form" id="mfRequirements"><div class="eyebrow">Your environment</div>'+
  select('mfProfile','Starting profile',profiles.map((x,i)=>[i,x.label]),state.profile)+
  select('mfPriority','Decision priority',Object.keys(priorities).map(s=>[s,s]),p.priority)+
- '<label>First-year budget <b id="mfBudgetLabel">'+gbp(p.budget)+'</b><input id="mfBudget" type="range" min="10000" max="150000" step="1000" value="'+p.budget+'"></label>'+
+ '<label>Team capacity <b id="mfCapacityLabel">'+days(p.capacity)+'</b><input id="mfCapacity" type="range" min="1" max="150" step="1" value="'+p.capacity+'"></label>'+
  '<label class="mf-toggle"><input type="checkbox" id="mfPrivate" '+(p.privateOnly?'checked':'')+'>Private deployment required</label>'+
  '<fieldset><legend>Already covered by your tools</legend>'+checks('owned',p.owned)+'</fieldset></div>'+
  '<div id="mfRanking" aria-live="polite">'+ranking()+'</div></div>'+
  '<div id="mfDetails">'+details()+'</div>'+
- '<details class="panel"><summary>How ModelFit scores the options</summary><p>These hypothetical options illustrate the method. Replace the assumptions with your own quotes and pilot results. No supplier has been independently rated here.</p><p>We exclude options that exceed the budget, conflict with the deployment rule or add no missing capability. The fit score is a weighted average of five measures. A lower cost breaks ties.</p><p>Coverage is the share of missing capabilities added. Accuracy is the percentage of correct decisions in a sample pilot. Affordability is the percentage of the budget left. Speed is the proportion of a 16-week window left, with a floor of zero. Low overlap measures the share of offered capabilities you do not already have.</p><p>Purple team results are a separate release check. A high fit score cannot cancel a failed control.</p></details>'+
+ '<details class="panel"><summary>How ModelFit scores the options</summary><p>These hypothetical options illustrate the method. Replace the assumptions with your own estimates and pilot results. No supplier has been independently rated here.</p><p>We exclude options that exceed team capacity, conflict with the deployment rule or add no missing capability. The fit score is a weighted average of five measures. Lower engineering effort breaks ties.</p><p>Coverage is the share of missing capabilities added. Accuracy is the percentage of correct decisions in a sample pilot. Spare capacity is the percentage of available engineering days left after implementation. Speed is the proportion of a 16-week window left, with a floor of zero. Low overlap measures the share of offered capabilities you do not already have.</p><p>Purple team results are a separate release check. A high fit score cannot cancel a failed control.</p></details>'+
  '<div class="panel row"><div><h3>Planning a real evaluation?</h3><p>Agree a test set and compare evidence from your own environment.</p></div><a class="btn line" href="'+url+'advisor">Discuss a shortlist</a></div>';
 }
 function ranking(){
  const table=rank(state),lead=winner(state),s=state.settings;
  const title=lead?escape(lead.name):s.owned.length===features.length?'Keep your current tools':'No eligible option';
  const next=lead?'<div class="mf-leadline"><div><div class="eyebrow">First choice for a pilot</div><h3>'+title+'</h3></div><div class="mf-ring" style="--fit:'+lead.score+'%"><b>'+lead.score+'</b></div></div>'+
- '<p>'+gbp(lead.cost)+' in year one · '+lead.weeks+' weeks to deploy</p><p>Adds '+setList(lead.newCaps).toLowerCase()+'. '+(lead.gaps.length?'Still missing '+setList(lead.gaps).toLowerCase()+'.':guidance(lead))+'</p>'+
+ '<p>'+days(lead.effort)+' · '+lead.weeks+' weeks to deploy</p><p>Adds '+setList(lead.newCaps).toLowerCase()+'. '+(lead.gaps.length?'Still missing '+setList(lead.gaps).toLowerCase()+'.':guidance(lead))+'</p>'+
  button('test-'+lead.id,'Test this option →','btn'):'<h3>'+title+'</h3><p>'+(s.owned.length===6?'All six capabilities are covered. Check how well your current controls work before buying more.':'Check the exclusions below. Adjust the assumptions or evaluate another option before committing.')+'</p>';
  return '<div class="panel mf-lead">'+next+'<div class="mf-shortcuts">'+button('brief','Compare side by side','text')+'<a class="text" href="#agents">Agent swarm</a>'+button('requirements','Edit requirements','text mf-mobile')+'</div></div><div class="mf-list"><div class="row"><b>Fit score</b><span>Illustrative data · editable</span></div>'+
- table.map(o=>'<button data-mf="view-'+o.id+'" class="mf-option '+(o.reasons.length?'excluded':'')+'"><div class="row"><strong>'+escape(o.name)+'</strong><b>'+(o.reasons.length?'Excluded':o.score+' / 100')+'</b></div><div class="mf-track"><i style="width:'+o.score+'%"></i></div><div class="row"><span>'+o.path+' · '+gbp(o.cost)+'</span><span>'+(o.reasons.join(' · ')||runLabel(state.exercises[o.id]))+'</span></div></button>').join('')+'</div>';
+ table.map(o=>'<button data-mf="view-'+o.id+'" class="mf-option '+(o.reasons.length?'excluded':'')+'"><div class="row"><strong>'+escape(o.name)+'</strong><b>'+(o.reasons.length?'Excluded':o.score+' / 100')+'</b></div><div class="mf-track"><i style="width:'+o.score+'%"></i></div><div class="row"><span>'+o.path+' · '+days(o.effort)+'</span><span>'+(o.reasons.join(' · ')||runLabel(state.exercises[o.id]))+'</span></div></button>').join('')+'</div>';
 }
 function details(){
  const ranked=rank(state),o=ranked.find(x=>x.id===state.edit)||ranked[0];
@@ -190,7 +190,7 @@ function editor(o){
  return '<form id="mfEditForm"><h3>Enter your own pilot data</h3><p>Use a fictional label. Saved edits clear this option’s previous simulations. All changes last until reset or refresh.</p>'+
  '<div class="mf-inputs"><label>Option label<input id="mfLabel" required maxlength="42" value="'+escape(o.name)+'"></label>'+
  select('mfPath','Approach',['Build','Buy','Extend'].map(x=>[x,x]),o.path)+
- num('mfCost','First-year cost (£)',o.cost,0,99999999)+num('mfWeeks','Rollout (weeks)',o.weeks,1,520)+num('mfAccuracy','Correct pilot decisions (%)',o.accuracy,0,100)+
+ num('mfEffort','Engineering days',o.effort,0,9999)+num('mfWeeks','Rollout (weeks)',o.weeks,1,520)+num('mfAccuracy','Correct pilot decisions (%)',o.accuracy,0,100)+
  select('mfDeploy','Deployment',[[1,'Private'],[0,'Hosted service']],+o.privateCloud)+'</div>'+
  '<fieldset><legend>Included capabilities</legend>'+checks('option',o.caps)+'</fieldset><div class="row"><button class="btn" type="submit">Save option</button>'+button('cancel','Cancel','text')+'</div></form>';
 }
@@ -234,9 +234,9 @@ function paint(focus){
 }
 const selected=group=>Array.from(document.querySelectorAll('[data-group="'+group+'"]:checked'),x=>Number(x.value));
 document.addEventListener('input',e=>{
- if(e.target.id!=='mfBudget')return;
- state.settings.budget=+e.target.value;
- $('mfBudgetLabel').textContent=gbp(state.settings.budget);
+ if(e.target.id!=='mfCapacity')return;
+ state.settings.capacity=+e.target.value;
+ $('mfCapacityLabel').textContent=days(state.settings.capacity);
  refresh();
 });
 document.addEventListener('change',e=>{
@@ -266,7 +266,7 @@ document.addEventListener('submit',e=>{
  if(!name||state.options.some(o=>o.id!==id&&o.name.toLowerCase()===name.toLowerCase())){
   $('mfLabel').setCustomValidity('Enter a unique option label.');$('mfLabel').reportValidity();$('mfLabel').oninput=()=> $('mfLabel').setCustomValidity('');return;
  }
- state.options[id]={id,name,path:$('mfPath').value,cost:+$('mfCost').value,weeks:+$('mfWeeks').value,accuracy:+$('mfAccuracy').value,privateCloud:!!+$('mfDeploy').value,caps:selected('option'),source:'User estimate'};
+ state.options[id]={id,name,path:$('mfPath').value,effort:+$('mfEffort').value,weeks:+$('mfWeeks').value,accuracy:+$('mfAccuracy').value,privateCloud:!!+$('mfDeploy').value,caps:selected('option'),source:'User estimate'};
  delete state.exercises[id];refresh();$('mfRanking').scrollIntoView({block:'nearest'});
 });
 document.addEventListener('click',e=>{

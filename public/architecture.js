@@ -16,7 +16,7 @@ const stacks=[
   docs:[['Open Policy Agent','https://www.openpolicyagent.org/docs/integration'],['OpenTelemetry','https://opentelemetry.io/docs/security/handling-sensitive-data/']]}
 ];
 const cases=[
- ['Can an agent refund a £450 order?','Returns adviser','Refund order','Orders API','the order and refund amount','a supervisor','the order belongs to this store and the amount is refundable'],
+ ['Can an agent refund a customer’s order?','Returns adviser','Refund order','Orders API','the order and refund amount','a supervisor','the order belongs to this store and the amount is refundable'],
  ['Can an agent release a maintenance order?','Site planner','Release work order','Maintenance API','the work order and site','a maintenance lead','the site matches and the work order is ready for release'],
  ['Can an agent send a referral?','Care coordinator','Send referral','Referral API','the referral and receiving clinic','a clinician','the recipient is authorised and the referral is current'],
  ['Can an agent redirect a shipment?','Dispatcher','Change destination','Dispatch API','the shipment and new address','a dispatch lead','the shipment is assigned to this depot and still eligible for rerouting'],

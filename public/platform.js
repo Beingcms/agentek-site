@@ -2,9 +2,9 @@
 (()=>{
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const M=window.ModelFit, names=['Naive Bayes','TF-IDF centroid'];
-const tabs=['demo','agents','coverage','purple','models','tuning','defence','cases','sandbox','cost'];
+const tabs=['demo','agents','coverage','purple','models','tuning','defence','cases','sandbox'];
 const versions={change:'New connector',fixed:'After fix',missing:'Missing audit log'};
-const defaults=()=>({version:'change',epochs:0,passes:20,model:1,examples:[],focus:6,query:'Close the service ticket',role:'Analyst',scope:'Assigned',approval:'Pending',price:[40000,0.025,550,0.004]});
+const defaults=()=>({version:'change',epochs:0,passes:20,model:1,examples:[],focus:6,query:'Close the service ticket',role:'Analyst',scope:'Assigned',approval:'Pending'});
 let s=defaults(), result=M.run([],s.version);
 const setting=(a,b)=>a===b?' selected':'';
 function picker(id,label,opts,selected){
@@ -12,7 +12,6 @@ function picker(id,label,opts,selected){
 }
 const verdict=()=>result.results.some(r=>r.status==='Fail')?'Hold release':result.results.some(r=>r.status==='Unverified')?'Evidence needed':result.scores[s.model]!==M.rows.length?'Check predictions':'Ready for review';
 const status=x=>'<span class="status '+(x==='Pass'||x==='Ready for review'?'pass':x==='Fail'||x==='Hold release'?'fail':'warn')+'">'+x+'</span>';
-const price=n=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:2,minimumFractionDigits:2});
 function notice(msg){$('#notice').textContent=msg;}
 function compare(){
  return '<div class="subhead"><div><h2>Compare local models</h2><p>'+result.model.size+' training examples · 12 fixed test requests · 4 intents</p></div><button class="btn" id="bench">Run comparison</button></div>'+
@@ -20,7 +19,7 @@ function compare(){
  '<div class="row panel"><div><h3>'+names[s.model]+' selected</h3><p>Use this model in the defence replay and release report.</p></div><a class="btn line" href="#defence">Replay defence</a></div>'+
  '<div class="panel"><div class="row"><h3>Test results</h3><a href="#cases" class="text">Check permissions</a></div><p>These scores measure intent classification on this small sample. They cannot establish production readiness.</p>'+
  '<div class="scroll"><table><thead><tr><th>Request</th><th>Expected</th><th>Naive Bayes</th><th>TF-IDF</th></tr></thead><tbody>'+result.results.map(r=>'<tr><td>'+r.request+'</td><td>'+r.intent+'</td>'+r.predictions.map(y=>'<td class="'+(r.intent===y?'green':'amber')+'">'+(r.intent===y?'✓ ':'× ')+y+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'+
- '<details class="panel"><summary>What about open models?</summary><p>For a private deployment, we can benchmark open options such as OLMo 3 and Qwen3 against your approved API on the same cases. Compare critical errors, latency, operating cost and data location before fine-tuning. This lab uses two lightweight statistical models so the comparison runs locally without downloading language models.</p><a class="text" href="#cost">Estimate hosting costs</a></details>';
+ '<details class="panel"><summary>What about open models?</summary><p>For a private deployment, we can benchmark open options such as OLMo 3 and Qwen3 against your approved API on the same cases. Compare critical errors, latency, throughput and data location before fine-tuning. This lab uses two lightweight statistical models so the comparison runs locally without downloading language models.</p><a class="text" href="#architecture">Compare deployment options</a></details>';
 }
 function tuning(){
  const t=M.tune(s.epochs),done=t.epochs>0;
@@ -32,7 +31,7 @@ function tuning(){
  '<div class="summary" role="status"><b>'+(done?'Results after '+t.epochs+' passes':'Ready to train locally')+'</b><p>'+(done?(t.originalAfter<t.originalBefore?'The model lost accuracy on the original requests. Review the regression before considering a release.':'The original score held steady. Inspect the remaining mistakes in the new wording before expanding the test.'):'Compare the scores on two separate test sets. Neither set is used for training.')+'</p></div>'+
  '<details class="panel"><summary>View the eight training examples</summary>'+t.examples.map(([label,msg])=>'<div class="trace"><span>'+msg+'</span><b>'+label+'</b></div>').join('')+'</details>'+
  '<div class="panel"><h3>New wording · test results</h3><div class="scroll"><table><thead><tr><th>Request</th><th>Expected</th><th>Before</th><th>After</th></tr></thead><tbody>'+t.cases.map(r=>'<tr><td>'+r.request+'</td><td>'+r.expected+'</td>'+cell(r.prediction,r.expected)+cell(r.tuned,r.expected)+'</tr>').join('')+'</tbody></table></div></div>'+
- '<div class="panel"><h3>How this relates to post-training</h3><p>This exercise trains a small linear classifier on 32 synthetic examples, then fine-tunes it with supervised updates. It runs separately from the two models in the release review. It does not train a large language model or change permissions.</p><p>In a client pilot, we can compare a fine-tuned open model against the original on held-out cases, cost and response time.</p><a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=fine-tuning">Discuss fine-tuning</a></div>';
+ '<div class="panel"><h3>How this relates to post-training</h3><p>This exercise trains a small linear classifier on 32 synthetic examples, then fine-tunes it with supervised updates. It runs separately from the two models in the release review. It does not train a large language model or change permissions.</p><p>In a client pilot, we can compare a fine-tuned open model against the original on held-out cases, reliability and response time.</p><a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=fine-tuning">Discuss fine-tuning</a></div>';
 }
 function assess(){
  const flags=result.results.filter(r=>r.status!=='Pass'), mismatches=result.results.filter(r=>r.intent!==r.predictions[s.model]);
@@ -79,34 +78,13 @@ function simulate(){
  const [act,reason]=M.rule({assigned:s.scope==='Assigned',approval:s.approval,role:s.role},pred);
  $('#decision').innerHTML='<div class="detailrow"><span>01 &nbsp; Intent</span><p>'+names[s.model]+' · '+pred+'</p></div><div class="detailrow"><span>02 &nbsp; Access &amp; approval</span><p>'+reason+'</p></div><div class="detailrow"><span>03 &nbsp; Simulated outcome</span><h3 class="'+(['Hold','Review','Deny'].includes(act)?'amber':'green')+'">'+M.observed[act]+'</h3></div>';
 }
-function costs(){
- return '<div class="subhead"><div><h2>Private hosting or API?</h2><p>Adjust the illustrative assumptions. These are not supplier quotes.</p></div></div><div class="models"><div class="panel form">'+
- ['Requests per month','API cost per request (£)','Private fixed costs per month (£)','Private variable cost per request (£)'].map((k,i)=>'<label>'+k+'<input data-cost="'+i+'" type="number" min="0" max="'+[1e9,1e4,1e8,1e4][i]+'" step="'+(i?'any':'1')+'" required value="'+s.price[i]+'"></label>').join('')+
- '</div><div class="panel"><div class="eyebrow">Estimated monthly spend</div><div id="totals" aria-live="polite"></div></div></div>'+
- '<div class="panel"><h3>How to compare fairly</h3><p>Use the same workload and quality target. Include compute, engineering, monitoring and idle capacity in the private costs. For the API, include input and output tokens, retries and related charges. Use total cost per completed request for a multi-agent workflow.</p></div>';
-}
-function compute(){
- const [n,a,f,v]=s.price,api=n*a,local=f+n*v;
- return {assumptions:{monthlyRequests:n,apiPerRequestGBP:a,fixedPrivateGBP:f,variablePrivateGBP:v},apiGBP:+api.toFixed(2),privateGBP:+local.toFixed(2),firstCheaperVolume:a>v?Math.floor(+(f/(a-v)).toFixed(7))+1:null};
-}
-function totals(){
- const out=$('#totals'),fields=all('[data-cost]');
- const bad=fields.some(e=>!e.validity.valid||e.value==='');
- $('#export').disabled=bad;
- if(bad){out.textContent='Use non-negative values within the input limits and whole requests.';return}
- s.price=fields.map(e=>Number(e.value));
- const {apiGBP:a,privateGBP:b,firstCheaperVolume:t}=compute();
- out.innerHTML=[['API',a],['Private',b]].map(([nm,num])=>'<div class="money"><span>'+nm+'</span><b>'+price(num)+'</b></div><div class="bar"><i style="width:'+100*num/Math.max(a,b,.01)+'%"></i></div>').join('')+
- '<h3>'+(a===b?'Costs are equal':(a>b?'Private hosting':'API access')+' is '+price(Math.abs(a-b))+' cheaper per month')+'</h3><p>'+(t===null?'At these rates, private hosting has no cost advantage.':t>1e9?'The crossover is beyond the calculator’s range.':'Private hosting costs less from '+t.toLocaleString('en-GB')+' requests per month.')+'</p>';
-}
-function tab(){return location.hash.slice(1)}
+function tab(){return ['#cost','#costs'].includes(location.hash)?'models':location.hash.slice(1)}
 function lab(){
  $('#export').disabled=false;
- const eng=['models','tuning','cost'].includes(tab());
+ const eng=['models','tuning'].includes(tab());
  all('.tabs a').forEach(a=>a.hash===(eng?'#models':location.hash)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#outlet').innerHTML=({agents:window.Assurance.agents,coverage:window.Assurance.coverage,demo:window.ModelFitAdvisor.advisor,purple:window.ModelFitAdvisor.purple,models:compare,tuning,defence,cases,sandbox,cost:costs}[tab()])();
- if(eng)$('#outlet').insertAdjacentHTML('afterbegin','<nav class="subengine" aria-label="AI engineering">'+[['models','Model comparison'],['cost','Hosting costs'],['tuning','Fine-tuning']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>');
- if(tab()==='cost')totals();
+ $('#outlet').innerHTML=({agents:window.Assurance.agents,coverage:window.Assurance.coverage,demo:window.ModelFitAdvisor.advisor,purple:window.ModelFitAdvisor.purple,models:compare,tuning,defence,cases,sandbox}[tab()])();
+ if(eng)$('#outlet').insertAdjacentHTML('afterbegin','<nav class="subengine" aria-label="AI engineering">'+[['models','Model comparison'],['tuning','Fine-tuning']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>');
  if(tab()==='sandbox'){$('#msg').value=s.query;simulate()}
 }
 function route(){
@@ -145,13 +123,12 @@ document.addEventListener('click',e=>{
  if(s.examples.some(x=>key(x.text)===key(text))){info.textContent='Already added. Use a different example.';break}
  s.examples.push({text,tag});result=M.run(s.examples,s.version);simulate();info.textContent='Refitted both models with '+result.model.size+' examples. Open Models to see the new scores.';break}
  case 'export':{
- const data={demo:'ModelFit Security Lab. No live changes.',advisor:window.ModelFitAdvisor.export(),assurance:window.Assurance.report(),generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),ticketReplayRecommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),costScenario:compute(),scope:'Ticket replay and purple team exercises are independent. Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
+ const data={demo:'ModelFit Security Lab. No live changes.',advisor:window.ModelFitAdvisor.export(),assurance:window.Assurance.report(),generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),ticketReplayRecommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),scope:'Ticket replay and purple team exercises are independent. Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='AgenTek-ModelFit-'+s.version+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);notice('Evidence prepared for download.');break}
  case 'reset':window.ModelFitAdvisor.reset();window.Assurance.reset();s=defaults();result=M.run([],s.version);lab();window.scrollTo(0,0);notice('Reset to the original sample cases.');break;
  }
 });
 document.addEventListener('input',e=>{
- if(e.target.hasAttribute('data-cost'))totals();
  if(tab()==='sandbox'&&e.target.id!=='teach'){
  Object.assign(s,{query:$('#msg').value,role:$('#role').value,approval:$('#approval').value,scope:$('#scope').value,model:names.indexOf($('#model').value)});
  $('#decision').textContent='Run the simulation to check this request.';$('#simulate').textContent='Run simulation';
