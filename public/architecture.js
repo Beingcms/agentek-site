@@ -38,7 +38,7 @@ const paths=[
  '<path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z"/><path d="m8 12 3 3 5-6"/>',
  '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>'
 ];
-let index=0,suspended=false,sequence=0;
+let index=3,suspended=false,sequence=0;
 const log=[];
 function update(event){
  const s=stacks[index], [title,role,action,target,object,owner,condition]=cases[get('sector').selectedIndex];
@@ -92,7 +92,7 @@ get('suspend').addEventListener('click',()=>{
  update(suspended?'Agent suspended':'Agent restored');
 });
 function reset(){
- sequence=0;log.length=0;index=0;suspended=false;
+ sequence=0;log.length=0;index=3;suspended=false;
  get('sector').selectedIndex=0;
  get('verified').checked=get('authority').checked=true;
  get('approval').checked=get('log').open=false;

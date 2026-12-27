@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Talk to us | AgenTek Labs</title><meta name="description" content="Talk to AgenTek Labs about an AI workflow review, architecture, engineering or release assurance.">
+<title>Talk to us | AgenTek Labs</title><meta name="description" content="Talk to AgenTek Labs about AI agent cybersecurity, secure architecture, implementation or release assurance.">
 <link rel="canonical" href="https://www.agentek.co.uk/book-a-strategy-call.html"><meta name="theme-color" content="#0d0a14">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +180,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 <main id="main" class="contact">
   <div>
     <span class="eyebrow">Talk to us</span>
-    <h1 id="enquiry-title">Discuss your AI workflow.</h1>
+    <h1 id="enquiry-title">Secure your AI workflow.</h1>
     <p id="enquiry-intro" class="lead mt14">Tell us where work slows down, what AI should do and what needs human approval. We’ll discuss the business case, design and next step.</p>
     <ul class="points"><li>We agree the scope of each evaluation with you first.</li><li>Your data rules decide where each model runs.</li><li>Leave customer records out of this form.</li></ul>
   </div>
@@ -210,17 +210,24 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
   var topic=new URLSearchParams(location.search).get("topic");
   var routes={
     "workflow-review":["Discuss an AI workflow.","Bring one time-consuming task or an existing agent. We’ll discuss the value, the integration and how to check the outcome with Control Desk. Please leave out customer records and credentials.","AI Workflow Review — ","What would you like to improve, build or test?"],
-    "control-desk":["See Control Desk in action.","Estimate the time your team might recover, check a simulated release and see how to rerun the review after a fix.","I would like a guided Control Desk walkthrough. ","Which agent or business process should we focus on?"],
+    "control-desk":["See Control Desk in action.","See how an agent can act after suspension, compare the ticket history with the approval record and retest a fix using synthetic evidence.","I would like a guided Control Desk walkthrough. ","Which agent or business process should we focus on?"],
     "release-pilot":["Scope a release review.","Tell us what the agent should change, where it runs and when you plan to release. We’ll discuss test access, evidence and a fixed scope. Please leave out customer records and credentials.","Release review — ","Which action needs approval before release?"],
     "advisor":["Compare security options.","Bring a decision about buying, building or extending a tool. We’ll agree which requirements matter and what evidence would change the shortlist.","Control Desk Advisor: ","Which options are you considering?"],
     "purple-team":["Plan a purple team exercise.","Choose one authorised workflow. We’ll discuss which decisions to simulate, who owns each control and how to verify the fix.","Continuous purple teaming: ","Which workflow should we test?"],
     "fine-tuning":["Explore a fine-tuning pilot.","Tell us where your model struggles. We’ll discuss the examples you can use, your data controls and how to measure whether tuning helps.","Fine-tuning pilot: ","Which decisions would you like the model to improve?"],
-    "security-review":["Review your agent security posture.","Tell us where your agents run and what they can change. We’ll discuss identity, product delivery, SIEM coverage and the evidence your team needs. Please leave out credentials and customer records.","AI security review: ","Which workflow or security concern should we start with?"],
+    "security-review":["Request an AI Agent Security Review.","Tell us what your agent can read or change. We’ll discuss permissions, human approval, incident response and the evidence you need before release. Leave out credentials and customer records.","AI Agent Security Review — ","Which agent action concerns you most?"],
     "workflow-evaluation":["Bring one workflow.","In 30 minutes we'll talk through the models, the cases to test and whether an evaluation is worth doing.","Workflow evaluation: ","What should AI help with?"],
     "inference-hosting":["Find a home for your inference workload.","Tell us about the model, expected usage and UK or EU data requirements. We'll discuss suitable hosting routes and the checks needed.","Inference hosting: ","What are your inference requirements?"],
     "partnership":["Let's discuss a partnership.","Tell us about your security, AI delivery or infrastructure practice and how you would like to work together.","Partnership: ","What partnership would you like to explore?"]
   };
   var route=routes[topic]; if(!route)return;
+  if(topic==="security-review"){
+    document.title="AI Agent Security Review | AgenTek Labs";
+    document.querySelector(".form-submit").textContent="Request a security review";
+    var points=document.querySelectorAll(".points li");
+    points[0].textContent="Choose one workflow and a security concern.";
+    points[1].textContent="We agree the scope and test environment with you.";
+  }
   if(topic==="control-desk"){
     document.title="Request a Control Desk walkthrough | AgenTek Labs";
     document.querySelector(".form-submit").textContent="Request a walkthrough";
