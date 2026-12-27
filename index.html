@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgenTek Labs | Agentic AI security posture and engineering</title>
-<meta name="description" content="Review agent permissions, verify business outcomes and test incident response with AgenTek Labs. Explore the Control Desk simulation. UK and India.">
+<title>AgenTek Labs | AI consulting, architecture and security</title>
+<meta name="description" content="UK and India AI consultants. Use Control Desk to assess one workflow, compare models, design the integration and test agent permissions before release.">
 <meta name="theme-color" content="#0b0912">
 <link rel="canonical" href="https://www.agentek.co.uk/">
-<meta property="og:title" content="Agentic AI security posture | AgenTek Labs">
-<meta property="og:description" content="Know which agents can act, what they can reach and whether your security team can intervene. Explore the Control Desk simulation.">
+<meta property="og:title" content="AgenTek Labs | AI consulting, architecture and security">
+<meta property="og:description" content="Find where AI can save time. Build a secure workflow with AgenTek Labs and keep the checks to run after every change.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.agentek.co.uk/">
 <link rel="icon" type="image/png" href="https://www.agentek.co.uk/favicon-32.png">
 <link rel="stylesheet" href="/shield.css">
@@ -24,42 +24,64 @@
 <script defer src="/posture.js"></script>
 <script defer src="/platform.js"></script>
 <script defer src="/swarm.js"></script>
+<style>
+.cd-product .eyebrow{margin-bottom:1.5rem}.cd-product .cd-links{align-items:center;gap:1.1rem}.cd-product .cd-links a.btn{color:#100d18;background:#d6fb68}.cd-capacity{margin:1.5rem 0}.cd-capacity strong{font-size:clamp(2.5rem,4vw,4rem);letter-spacing:-.05em;color:#d6fb68;line-height:1}.cd-product .cd-capacity p{margin:.3rem 0 0}.cd-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--edge)}.cd-parts p{font-size:1rem;margin:.8rem 0}.cd-parts h3{font-size:1.45rem}.cd-parts a{font-size:1rem}.cd-product .cd-hold{margin-top:1rem}.cd-product .cd-proof p{font-size:1rem}.cd-product .cd-proof small{font-size:.89rem}@media(max-width:800px){.cd-parts{grid-template-columns:1fr;gap:1.8rem}.cd-product .cd-links{display:flex;flex-wrap:wrap}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a href="#home" class="brand" aria-label="AgenTek Labs home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg><span>AgenTek<small>LABS</small></span></a>
-<nav id="links" aria-label="Site"><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="#demo">Control Desk</a><a href="#about">About</a></nav>
-<a class="btn line" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review">Talk to us</a>
+<nav id="links" aria-label="Site"><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="#control-desk">Control Desk</a><a href="#about">About</a></nav>
+<a class="btn line" href="/book-a-strategy-call.html?topic=workflow-review">Talk to us</a>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links"><svg width="23" height="22" viewBox="0 0 23 22" stroke="currentColor" stroke-width="1.8"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
 </div></header>
 <main id="home">
 <section class="hero">
 <div class="wrap heroInner">
 <div class="heroText">
-<div class="kicker"><i></i> Agentic AI security · UK &amp; India</div>
-<h1>Know what your<br><em>agents can do.</em></h1>
-<p>AgenTek Labs helps you trace who authorised an AI agent, limit what it can change and prove your security team can intervene. We test the controls across your existing identity, cloud and business systems.</p>
+<div class="kicker"><i></i> AI consulting &amp; engineering · UK &amp; India</div>
+<h1>Where can AI<br><em>earn its place?</em></h1>
+<p>We help you choose a workflow worth automating, build it into your systems and test what the AI can do. With Control Desk, your team can check the business case and rerun the tests after each change.</p>
 </div>
 <div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
 </div>
 </section>
 <section id="pilot" aria-labelledby="pilot-heading"><div class="wrap section tl-pilot">
-<div><div class="eyebrow">Agentic AI security posture review</div>
-<h2 id="pilot-heading">Can this agent<br><em>go live?</em></h2>
-<p>Start with one business process. We work with your engineers in an authorised test environment and give the release owner a permissions map, a record of what happened and a prioritised list of fixes.</p>
-<a class="text" href="#services">Explore our services</a>
+<div><div class="eyebrow">AI Workflow Review</div>
+<h2 id="pilot-heading">Bring one<br><em>workflow.</em></h2>
+<p>Should an AI assistant draft a response, or can it close a case? We work with your service owner and engineers to decide where automation makes sense and where a person needs to approve the action.</p>
+<a class="text" href="/book-a-strategy-call.html?topic=workflow-review">Discuss your workflow →</a>
 </div>
 <div class="tl-steps">
-<div><h3>Assess access</h3><p>Trace each handoff from the person who grants access to the agent, its tools and the application it changes. Flag excessive permissions and missing owners.</p></div>
-<div><h3>Test and fix</h3><p>Compare the agent’s instructions with the application’s records. Check that the right analyst sees an alert and can stop pending work. We work with your team to fix gaps and test again.</p></div>
-<div><h3>Retest after changes</h3><p>Keep the checks in your release process. We can rerun them when a model, connector or permission changes and show which risks have returned. You decide whether to release.</p></div>
+<div><h3>Measure the opportunity</h3><p>Start with volume, handling time and rework. Estimate how much time you could recover and what happens if only half the team adopts the change.</p></div>
+<div><h3>Design and build</h3><p>Compare managed and open-weight models on your examples. We design the integration, connect your tools and limit which records the agent can read or change.</p></div>
+<div><h3>Check the outcome</h3><p>Compare approvals with what actually changed. You keep the architecture, test cases and evidence. Your team can rerun the checks, or we can help with fixes and repeat reviews.</p></div>
 </div></div></section>
+<section id="control-desk" class="wrap section cd-product" aria-labelledby="cd-product-title">
+<div class="eyebrow">Control Desk · Working preview</div>
+<div class="pair">
+<div><h2 id="cd-product-title">Would you let AI<br><em>close the case?</em></h2>
+<p>Try a service desk example. Change the workload and review time, then compare two test runs. A ticket that closes after access is suspended puts the release on hold, even when the time savings look good.</p>
+<div class="cd-links"><a class="btn" href="/control-desk-review.html">Open Control Desk →</a><a class="text" href="/book-a-strategy-call.html?topic=control-desk">Request a walkthrough</a></div>
+</div>
+<article class="cd-proof">
+<div class="cd-row"><b>Service desk</b><span>Illustrative figures</span></div>
+<div class="cd-capacity"><strong>60 hours</strong><p>of potential capacity each month</p></div>
+<p>2,400 tickets × 50% assisted × 3 minutes saved per ticket. The estimate includes time for human review.</p>
+<div class="cd-hold"><b>6 of 7 checks passed · Hold release</b><p>The agent reported a stop. The ticket history shows a later closure. Fix the queued action and test again.</p></div>
+<small>Synthetic records only. No live systems are connected.</small>
+</article></div>
+<div class="cd-parts">
+<div><h3>Control Desk</h3><p>Save your review, compare test evidence and reopen it after a change. Keep a copy for offline use.</p><a class="text" href="/control-desk-review.html" download>Save the offline tool ↓</a></div>
+<div><h3>ModelFit</h3><p>Our model selection work weighs task quality, latency, operating cost and data location. Explore the trade-offs with sample data.</p><a class="text" href="#models">Explore model choices →</a></div>
+<div><h3>Protect</h3><p>Our early Linux tool checks a selected MCP configuration file for settings worth reviewing. It runs on demand. Live monitoring and enforcement require separate engineering.</p><a class="text" href="#demo">Explore simulated controls →</a></div>
+</div></section>
 <section class="tint" id="how" aria-labelledby="proof-heading"><div class="wrap section pair">
-<div><div class="eyebrow">Control Desk · Product preview</div>
+<div><div class="eyebrow">Control Desk · Retail example</div>
 <h2 id="proof-heading">The agent stopped.<br><em>Did the refund?</em></h2>
 <p>A supervisor suspends an agent while a refund is waiting. A second agent retries the request. The identity log confirms the suspension, but the order history shows the refund still went through.</p>
 <p>See how Control Desk compares an access decision, a security alert and a business record. In a guided walkthrough, we’ll also show how teams assign a fix, retest it and record a release decision.</p>
-<div class="cd-links"><a class="text" href="#demo">Explore Control Desk</a><a class="text" href="/book-a-strategy-call.html?topic=control-desk">Request a walkthrough</a></div>
+<div class="cd-links"><a class="text" href="#demo">Explore the security lab</a><a class="text" href="/book-a-strategy-call.html?topic=control-desk">Request a walkthrough</a></div>
 </div>
 <article class="cd-proof" aria-label="Illustrative refund review">
 <div class="cd-row"><b>Refund agent</b><span>Sample evidence</span></div>
@@ -74,7 +96,7 @@
 <section id="architecture" class="wrap section">
 <div class="eyebrow">Control Desk · Interactive architecture</div>
 <h2>Follow an agent request.</h2>
-<p class="arch-intro">Switch between Microsoft Foundry, Amazon Bedrock, Google Cloud and a private stack. Choose a workflow, grant human approval and suspend the agent. Check the decision log to see what happens when access returns.</p>
+<p class="arch-intro">Compare Amazon Bedrock, Google Cloud, Microsoft Foundry and a private stack. Choose a workflow, grant human approval and suspend the agent. Check the decision log to see what happens when access returns.</p>
 <div class="arch-box">
 <div class="arch-tools">
 <div class="arch-switch" role="group" aria-label="Deployment platform">
@@ -104,13 +126,13 @@
 <noscript>Enable JavaScript to explore the diagram. Each request goes from a verified identity to an agent, through a policy check and into an application that checks the record again.</noscript>
 </section>
 <section id="services" class="wrap section">
-<div class="eyebrow">Consulting &amp; hands-on engineering</div><h2>From design to incident response.</h2>
-<p class="arch-intro">Bring your architecture, identity, product and security operations teams together around one workflow. Choose a focused assessment, hands-on implementation or ongoing control testing across your agent portfolio.</p>
+<div class="eyebrow">Consulting &amp; hands-on engineering</div><h2>AI architecture, delivery and assurance.</h2>
+<p class="arch-intro">Start with a workflow review, bring us in to build an integration or ask us to test an existing agent. We work with your team on your cloud or private infrastructure.</p>
 <div class="solution-list">
-<article id="control"><span>01</span><div><h3>Agent inventory &amp; architecture</h3><p>Reconcile platform inventories with deployed agents, service accounts and tool connections. Map agent-to-agent delegation, data flows and trust boundaries. Identify missing owners, unapproved tools and paths to sensitive data.</p></div></article>
+<article id="control"><span>01</span><div><h3>Workflow design &amp; AI architecture</h3><p>Compare the current process with a proposed AI workflow. Map owners, agents, tools, data flows and trust boundaries. Leave with a design, a model shortlist and a decision on what to build first.</p></div></article>
 <article><span>02</span><div><h3>Identity &amp; access management</h3><p>Separate user delegation from an agent’s own privileges. Scope API and Model Context Protocol (MCP) access, review credentials and require approval for sensitive actions. Test revocation across queued and delegated work.</p><a class="text" href="#architecture">Trace an agent request</a></div></article>
-<article><span>03</span><div><h3>Secure product development lifecycle (PDLC)</h3><p>Agree misuse cases and risk owners at design. Review code, models, prompts and connector dependencies during build. Add regression tests to CI/CD, record exceptions before release and revoke identities when agents retire.</p><a class="text" href="#frameworks">See how we use OWASP, NIST and CVE data</a></div></article>
-<article><span>04</span><div><h3>SIEM detection &amp; incident response</h3><p>Connect identity events, tool calls and application records in your security information and event management (SIEM) platform. Test whether your SOC can trace a delegated action, contain it and verify recovery. We work with your existing stack, including Microsoft Sentinel or Splunk.</p></div></article>
+<article><span>03</span><div><h3>AI implementation &amp; secure delivery</h3><p>Build the agent, retrieval and API connections with your engineers. Add quality and security checks to the product development lifecycle (PDLC) and CI/CD pipeline. Document rollback and handover.</p><a class="text" href="#frameworks">See how we use OWASP, NIST and CVE data</a></div></article>
+<article><span>04</span><div><h3>SIEM detection &amp; incident response</h3><p>Connect identity events, tool calls and application records in your security information and event management (SIEM) platform. Test whether your SOC can trace a delegated action, contain it and verify recovery. Use the monitoring tools your team already runs.</p></div></article>
 <article><span>05</span><div><h3>Continuous purple teaming</h3><p>Run authorised exercises with product engineers and defenders in a test environment. Capture missed alerts and failed controls, assign fixes and repeat the exercise after each material change.</p><a class="text" href="#purple">Run a simulated exercise</a></div></article>
 <article><span>06</span><div><h3>Release assurance &amp; ongoing governance</h3><p>Use an AI Agent Release Review to check one consequential action before launch. Compare the intended decision with the business record. Track unresolved risks, acceptance owners and retest dates across releases.</p><a class="text" href="#demo">Explore the Control Desk posture review</a></div></article>
 </div></section>
@@ -168,7 +190,7 @@
 <p><b>Evidence</b> &nbsp; Give the release owner a versioned record of controls, exceptions, residual risks and retest results. A framework mapping alone cannot establish compliance.</p>
 <div><a href="https://github.com/OWASP/AISVS/blob/main/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md">OWASP AISVS · Agent controls ↗</a><a href="https://doi.org/10.6028/NIST.CSWP.29">NIST CSF 2.0 ↗</a><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI RMF ↗</a></div></details>
 </div>
-<p class="arch-note">Control Desk demonstrates six sample controls with synthetic events. Dependency scanning, cloud enforcement and SIEM integration are scoped separately with your team.</p>
+<p class="arch-note">The security lab demonstrates six sample controls with synthetic events. Dependency scanning, cloud enforcement and SIEM integration are scoped separately with your team.</p>
 <a class="btn" href="#coverage">View framework coverage</a>
 </div></section>
 <section id="inference" class="wrap compact-eng"><details id="post-training"><summary>AI engineering · Private models, hosting and fine-tuning</summary>
@@ -187,14 +209,14 @@
 </div>
 <aside class="wrap consult-note"><b>India · December 2026</b><p>India’s Ministry of Electronics and Information Technology (MeitY) asked for views on agent safeguards, cryptographic resilience and access to defensive AI for critical infrastructure. Questions 9, 14 and 15 are consultation questions. They do not establish legal requirements.</p><a href="https://static.mygov.in/innovateindia/2026/12/24/mygov-10000000002087968705.pdf#page=17">Read the consultation paper ↗</a></aside>
 </section>
-<section id="about"><div class="wrap section pair"><div><div class="eyebrow">AgenTek Labs · UK &amp; India</div><h2>UK leadership.<br>UK and India delivery.</h2></div>
-<div><p>AgenTek Labs is a UK cybersecurity company specialising in AI agents. We work with security and engineering teams on Microsoft Foundry, Amazon Bedrock, Google Cloud and private infrastructure. We agree where work takes place and what data can be accessed before we begin. You control your systems and credentials.</p>
+<section id="about"><div class="wrap section pair"><div><div class="eyebrow">AgenTek Labs · UK &amp; India</div><h2>UK &amp; India.<br>One delivery team.</h2></div>
+<div><p>AgenTek Labs is a UK AI architecture and security consultancy working across the UK and India. We help operations, product and engineering teams choose, build and test AI workflows. We agree data access and delivery arrangements up front. Your team owns the release decision.</p>
 <p id="partners">We help delivery partners show clients that a workflow meets their acceptance criteria. We can also review a design before a test environment is available, or advise on private deployments and UK and EU hosting. You hold the provider account. We disclose any commercial interest in a referral before you decide.</p>
 <a class="text" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=partnership">Discuss a partnership</a></div></div></section>
 </main>
 <main id="lab" class="wrap" hidden>
 <div class="labTitle"><div><div class="eyebrow">AgenTek Labs &nbsp; / &nbsp; Interactive demo</div><h1>Control Desk <em>Security Lab</em></h1></div><button class="btn line" id="export">Download evidence</button></div>
-<p class="intro">Public simulation with synthetic records. No live systems are connected. Refresh to reset. <a class="cd-request" href="/book-a-strategy-call.html?topic=control-desk">Request a guided walkthrough</a></p>
+<p class="intro"><a class="cd-request" href="/control-desk-review.html">Open the workflow review</a> · Public simulation with synthetic records. No live systems are connected. Refresh to reset. <a class="cd-request" href="/book-a-strategy-call.html?topic=control-desk">Request a guided walkthrough</a></p>
 <nav class="tabs" aria-label="Demo sections"><a href="#demo">Posture</a><a href="#advisor">Advisor</a><a href="#ticket-lab" aria-controls="ticket-panel">Ticket demo</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
 <section id="ticket-panel" hidden aria-labelledby="tl-heading">
 <div class="eyebrow">Service desk sandbox</div>
@@ -218,8 +240,8 @@
 </div>
 <p class="tl-note">Each run uses a fresh server-side SQLite database, synthetic tickets and a scripted worker. The late closure adds a deliberate test write. The missing receipt hides the final readback. No live AI model or customer system is connected.</p>
 <div class="tl-bar tl-shell">
-<div><h3>Did the fix hold?</h3><p>Compare two runs side by side. Use the examples or load two synthetic ticket exports locally.</p></div>
-<a class="btn" href="/control-desk-review.html">Compare runs →</a>
+<div><h3>Did the fix hold?</h3><p>Estimate the time saved and compare seven checks using our examples or two synthetic ticket exports.</p></div>
+<a class="btn" href="/control-desk-review.html">Review both runs →</a>
 <a class="text" href="/control-desk-review.html" download>Save offline tool ↓</a>
 </div>
 <a class="text" href="#purple">Explore continuous purple teaming</a>

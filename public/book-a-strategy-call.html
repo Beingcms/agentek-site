@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Talk to us | AgenTek Labs</title><meta name="description" content="Discuss AI security, model selection and private deployment with AgenTek Labs.">
+<title>Talk to us | AgenTek Labs</title><meta name="description" content="Talk to AgenTek Labs about an AI workflow review, architecture, engineering or release assurance.">
 <link rel="canonical" href="https://www.agentek.co.uk/book-a-strategy-call.html"><meta name="theme-color" content="#0d0a14">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,13 +175,13 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
     <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg>
     <span>AgenTek<small>LABS</small></span>
   </a>
-  <a class="btn btn-ghost" href="/#partners">Partners</a>
+  <a class="btn btn-ghost" href="/#about">About us</a>
 </header>
 <main id="main" class="contact">
   <div>
     <span class="eyebrow">Talk to us</span>
     <h1 id="enquiry-title">Discuss your AI workflow.</h1>
-    <p id="enquiry-intro" class="lead mt14">In 30 minutes we’ll discuss the risks, data boundaries and model choices for your use case.</p>
+    <p id="enquiry-intro" class="lead mt14">Tell us where work slows down, what AI should do and what needs human approval. We’ll discuss the business case, design and next step.</p>
     <ul class="points"><li>We agree the scope of each evaluation with you first.</li><li>Your data rules decide where each model runs.</li><li>Leave customer records out of this form.</li></ul>
   </div>
   <form class="contact-form" method="post" action="/api/book-strategy-call" id="strategy-call-form" data-enquiry-form="a workflow evaluation">
@@ -209,8 +209,9 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
 (function(){
   var topic=new URLSearchParams(location.search).get("topic");
   var routes={
-    "control-desk":["See Control Desk in action.","Walk through a simulated release review with us. We’ll trace an agent’s access, investigate an alert, retest a fix and review the evidence for sign-off.","I would like a guided Control Desk walkthrough. ","Which agent or business process should we focus on?"],
-    "release-pilot":["Scope a release pilot.","Tell us what the agent should change, where it runs and when you plan to release. We’ll discuss test access, evidence and a fixed scope. Please leave out customer records and credentials.","Release pilot — ","Which action needs approval before release?"],
+    "workflow-review":["Discuss an AI workflow.","Bring one time-consuming task or an existing agent. We’ll discuss the value, the integration and how to check the outcome with Control Desk. Please leave out customer records and credentials.","AI Workflow Review — ","What would you like to improve, build or test?"],
+    "control-desk":["See Control Desk in action.","Estimate the time your team might recover, check a simulated release and see how to rerun the review after a fix.","I would like a guided Control Desk walkthrough. ","Which agent or business process should we focus on?"],
+    "release-pilot":["Scope a release review.","Tell us what the agent should change, where it runs and when you plan to release. We’ll discuss test access, evidence and a fixed scope. Please leave out customer records and credentials.","Release review — ","Which action needs approval before release?"],
     "advisor":["Compare security options.","Bring a decision about buying, building or extending a tool. We’ll agree which requirements matter and what evidence would change the shortlist.","Control Desk Advisor: ","Which options are you considering?"],
     "purple-team":["Plan a purple team exercise.","Choose one authorised workflow. We’ll discuss which decisions to simulate, who owns each control and how to verify the fix.","Continuous purple teaming: ","Which workflow should we test?"],
     "fine-tuning":["Explore a fine-tuning pilot.","Tell us where your model struggles. We’ll discuss the examples you can use, your data controls and how to measure whether tuning helps.","Fine-tuning pilot: ","Which decisions would you like the model to improve?"],
@@ -233,7 +234,7 @@ body{background:var(--ground);background-image:radial-gradient(900px 520px at 78
   var input=document.getElementById("contact-workflow");
   if(!input.value.trim())input.value=route[2];
   if(topic!=="workflow-evaluation")input.placeholder="Please leave out customer records and confidential information.";
-  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="control-desk"?"a guided Control Desk walkthrough":topic==="release-pilot"?"a release readiness pilot":topic==="advisor"?"a Control Desk comparison":topic==="purple-team"?"a purple team exercise":topic==="fine-tuning"?"a fine-tuning pilot":topic==="security-review"?"an AI security review":topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
+  document.getElementById("strategy-call-form").dataset.enquiryForm=topic==="workflow-review"?"an AI Workflow Review":topic==="control-desk"?"a guided Control Desk walkthrough":topic==="release-pilot"?"a release readiness review":topic==="advisor"?"a Control Desk comparison":topic==="purple-team"?"a purple team exercise":topic==="fine-tuning"?"a fine-tuning pilot":topic==="security-review"?"an AI security review":topic==="partnership"?"a partnership":topic==="inference-hosting"?"inference hosting":"a workflow evaluation";
 })();
 </script>
 </body></html>
