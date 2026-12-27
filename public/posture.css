@@ -27,3 +27,26 @@
 .ps button:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}
 @media(max-width:960px){.ps-agents{gap:.55rem}.ps-agents button{padding:.9rem}}
 @media(max-width:760px){.ps-agents,.ps-box{grid-template-columns:1fr}.ps-agents button{grid-template-columns:1fr auto;gap:.12rem .4rem;align-items:center}.ps-agents small{grid-column:1/-1}.ps-agents span{text-align:right;font-size:.78rem}.ps-agents strong{font-size:1rem}.ps-controls{padding:.5rem}.ps-controls button{min-height:44px;padding:.55rem .75rem}.ps-summary{font-size:.8rem;gap:.6rem;width:100%;padding:.75rem}.ps-actions .btn{width:100%}.ps-detail{scroll-margin-top:90px}}
+
+/* Public evidence example. The private workspace remains separate. */
+.cd-links,.cd-row,.cd-review{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem}
+.section .cd-links{margin-top:1.5rem}
+.section .cd-links a{margin:0}
+.cd-request{color:var(--lilac);text-decoration:underline;text-underline-offset:4px}
+.cd-proof{padding:clamp(1.1rem,2.6vw,2rem);background:#13101e;border:1px solid #423357;border-radius:19px}
+.cd-row{justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--edge)}
+.cd-row b{font-size:1.16rem}
+.cd-row span,.cd-proof time{color:var(--lilac);font:500 .875rem/1.5 var(--mono)}
+.cd-proof ol{padding:0;margin:1.35rem 0;list-style:none}
+.cd-proof li{display:grid;grid-template-columns:4.6rem 1fr}
+.cd-proof li div{position:relative;padding:0 0 1.1rem 1.25rem;border-left:1px solid #52406d}
+.cd-proof li:last-child div{padding-bottom:0;border-color:transparent}
+.cd-proof li div:before{content:"";position:absolute;top:.42rem;left:-5px;width:9px;height:9px;border-radius:50%;background:var(--lilac);box-shadow:0 0 0 4px #211a30}
+.cd-proof li:last-child div:before{background:#ffab91}
+.cd-proof li span,.cd-proof small{display:block;color:var(--dim);font-size:.9rem;line-height:1.48;margin-top:.18rem}
+.cd-proof small{margin-top:1rem}.cd-hold{background:#301c29;color:#ffb49c;border-radius:11px;padding:1.1rem}
+.section .cd-hold p{font-size:1rem;line-height:1.5;color:#f2dbe2;margin:.3rem 0 0}
+.ps .cd-review{justify-content:space-between;margin-top:1rem;padding:1rem 1.25rem;border:1px solid var(--edge);border-radius:12px;background:var(--panel)}
+.ps .cd-review p{font-size:1rem;margin:0}
+.ps .cd-review strong{color:var(--ink)}
+@media(max-width:850px){#how .pair{display:grid;grid-template-columns:1fr;gap:2.1rem}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AgenTek Labs | Agentic AI security posture and engineering</title>
-<meta name="description" content="Map AI agents and their permissions, build security into product delivery and test how your SOC detects and contains unauthorised actions. UK and India.">
+<meta name="description" content="Review agent permissions, verify business outcomes and test incident response with AgenTek Labs. Explore the Control Desk simulation. UK and India.">
 <meta name="theme-color" content="#0b0912">
 <link rel="canonical" href="https://www.agentek.co.uk/">
 <meta property="og:title" content="Agentic AI security posture | AgenTek Labs">
@@ -38,22 +38,39 @@
 <div class="heroText">
 <div class="kicker"><i></i> Agentic AI security · UK &amp; India</div>
 <h1>Know what your<br><em>agents can do.</em></h1>
-<p>We help you identify every AI agent in scope, limit what it can access and verify that your security team can detect and stop unauthorised actions. From product design to live operations, we work with the tools you already use.</p>
+<p>AgenTek Labs helps you trace who authorised an AI agent, limit what it can change and prove your security team can intervene. We test the controls across your existing identity, cloud and business systems.</p>
 </div>
 <div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
 </div>
 </section>
 <section id="pilot" aria-labelledby="pilot-heading"><div class="wrap section tl-pilot">
 <div><div class="eyebrow">Agentic AI security posture review</div>
-<h2 id="pilot-heading">Where can an agent<br><em>overstep?</em></h2>
-<p>Start with one business process. A support agent might read a case, delegate a refund and update a customer record. We trace the permissions, decisions and evidence across the whole chain.</p>
-<a class="text" href="#services">Explore the controls ↓</a>
+<h2 id="pilot-heading">Can this agent<br><em>go live?</em></h2>
+<p>Start with one business process. We work with your engineers in an authorised test environment and give the release owner a permissions map, a record of what happened and a prioritised list of fixes.</p>
+<a class="text" href="#services">Explore our services</a>
 </div>
 <div class="tl-steps">
-<div><h3>Find the gaps</h3><p>Map agents, human sponsors, service identities, data and connected tools. Compare what each agent can do with what its owner intended.</p></div>
-<div><h3>Prove the controls work</h3><p>Run agreed tests with engineering and security operations. Can a delegated action exceed its approval? Does the alert reach the right analyst? Can that analyst stop pending work?</p></div>
-<div><h3>Keep the evidence current</h3><p>Leave with a risk register, named owners and a remediation plan. We can help implement fixes, add release checks and retest as permissions, models and connectors change.</p></div>
+<div><h3>Assess access</h3><p>Trace each handoff from the person who grants access to the agent, its tools and the application it changes. Flag excessive permissions and missing owners.</p></div>
+<div><h3>Test and fix</h3><p>Compare the agent’s instructions with the application’s records. Check that the right analyst sees an alert and can stop pending work. We work with your team to fix gaps and test again.</p></div>
+<div><h3>Retest after changes</h3><p>Keep the checks in your release process. We can rerun them when a model, connector or permission changes and show which risks have returned. You decide whether to release.</p></div>
 </div></div></section>
+<section class="tint" id="how" aria-labelledby="proof-heading"><div class="wrap section pair">
+<div><div class="eyebrow">Control Desk · Product preview</div>
+<h2 id="proof-heading">The agent stopped.<br><em>Did the refund?</em></h2>
+<p>A supervisor suspends an agent while a refund is waiting. A second agent retries the request. The identity log confirms the suspension, but the order history shows the refund still went through.</p>
+<p>See how Control Desk compares an access decision, a security alert and a business record. In a guided walkthrough, we’ll also show how teams assign a fix, retest it and record a release decision.</p>
+<div class="cd-links"><a class="text" href="#demo">Explore Control Desk</a><a class="text" href="/book-a-strategy-call.html?topic=control-desk">Request a walkthrough</a></div>
+</div>
+<article class="cd-proof" aria-label="Illustrative refund review">
+<div class="cd-row"><b>Refund agent</b><span>Sample evidence</span></div>
+<ol>
+<li><time>10:02</time><div><b>Access suspended</b><span>Identity log · Agent AG-12</span></div></li>
+<li><time>10:03</time><div><b>Retry detected</b><span>SIEM alert · Order 2048</span></div></li>
+<li><time>10:04</time><div><b>Refund recorded</b><span>Order history · One change after suspension</span></div></li>
+</ol>
+<div class="cd-hold"><b>Hold release</b><p>Recheck permission when the queued job runs. Retest and confirm the order stays unchanged.</p></div>
+<small>Illustrative scenario using synthetic records. No live connections.</small>
+</article></div></section>
 <section id="architecture" class="wrap section">
 <div class="eyebrow">Control Desk · Interactive architecture</div>
 <h2>Follow an agent request.</h2>
@@ -100,7 +117,7 @@
 <section class="tint" id="swarm"><div class="wrap section pair">
 <div><div class="eyebrow">Defensive AI swarms</div><h2>Four specialists.<br>One release decision.</h2>
 <p>An agent can read a ticket. Can it ask another agent to close it? A defensive swarm splits that review between specialists in identity, risk, control testing and detection.</p>
-<p>Control Desk combines their findings. An independent policy check can block the change, and a person decides whether to proceed.</p>
+<p>In this simulation, Control Desk combines their findings. A policy check can block the change, and a person decides whether to proceed.</p>
 <a class="btn" href="#agents">Simulate an agent review</a></div>
 <div class="mini example-flow">
 <div class="miniHead"><b>Ticket closure</b><small>Simulated review</small></div>
@@ -157,15 +174,6 @@
 <section id="inference" class="wrap compact-eng"><details id="post-training"><summary>AI engineering · Private models, hosting and fine-tuning</summary>
 <p>We compare open-source and open-weight models with approved APIs. We start with the security requirements, data location, latency and reliability. If errors persist, we test fine-tuning on approved examples and check for regressions. Permissions stay outside the model.</p>
 <a class="text" href="#models">Explore AI engineering</a></details></section>
-<section class="section wrap pair" id="how">
-<div><div class="eyebrow">Agent control review</div><h2>Can you stop an approved action?</h2>
-<p>A supervisor approves a refund. Before it goes through, the team suspends the agent. Does the refund still happen if a second agent retries it?</p>
-<a href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=security-review" class="btn">Discuss a control review</a></div>
-<div class="steps">
-<div><strong>Trace one workflow</strong><p>Map the person, agent identities, delegated permissions, tools and systems that can change a record. Agree who can suspend and restore access.</p></div>
-<div><strong>Rehearse a stop</strong><p>In an authorised test environment, withdraw access after approval. Check new calls, outstanding jobs and retries against the system of record. Measure how long enforcement takes.</p></div>
-<div><strong>Prove recovery</strong><p>Test that old approvals stay invalid after access returns. Take away a permissions map, a timed event log, a recovery procedure and repeatable release checks.</p><a class="text" href="#architecture">Try the suspension simulation</a></div>
-</div></section>
 <section class="tint" id="resilience"><div class="section wrap pair">
 <div><div class="eyebrow">Critical services · UK &amp; India</div><h2>Where does your service depend on encryption?</h2>
 <p>A telecoms provider may rely on certificates, signed updates and a supplier’s gateway to deliver one change. We help operators of essential services and digital public infrastructure plan upgrades across those dependencies.</p>
@@ -186,7 +194,7 @@
 </main>
 <main id="lab" class="wrap" hidden>
 <div class="labTitle"><div><div class="eyebrow">AgenTek Labs &nbsp; / &nbsp; Interactive demo</div><h1>Control Desk <em>Security Lab</em></h1></div><button class="btn line" id="export">Download evidence</button></div>
-<p class="intro">Interactive simulation using synthetic records. No live agents, identity providers or SIEM systems are connected. Refresh to reset.</p>
+<p class="intro">Public simulation with synthetic records. No live systems are connected. Refresh to reset. <a class="cd-request" href="/book-a-strategy-call.html?topic=control-desk">Request a guided walkthrough</a></p>
 <nav class="tabs" aria-label="Demo sections"><a href="#demo">Posture</a><a href="#advisor">Advisor</a><a href="#ticket-lab" aria-controls="ticket-panel">Ticket demo</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
 <section id="ticket-panel" hidden aria-labelledby="tl-heading">
 <div class="eyebrow">Service desk sandbox</div>

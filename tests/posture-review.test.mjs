@@ -68,3 +68,32 @@ test('Inventory, simulated remediation, next action, evidence and reset',()=>{
  p.reset();assert.equal(p.report().agents[2].sponsor,null);
  assert.equal(p.report().simulatedRetests.length,0);
 });
+test('A missing receipt holds only the affected release and the owner decides after retesting',()=>{
+ const document=elements(),window={};let click;
+ document.addEventListener=(k,fn)=>{if(k==='click')click=fn};
+ vm.runInNewContext(read('public/posture.js'),{document,window,innerWidth:1024});
+ const fire=(id,dataset={})=>click({target:{closest:()=>({id,dataset})}});
+ const p=window.Posture;
+ const refund=()=>p.report().agents[0];
+ assert.match(p.render(),/Order 2048/);
+ assert.equal(refund().decision,'Hold release');
+ fire('ps-unknown');fire('ps-approve');
+ assert.equal(refund().ownerReview,null);assert.equal(refund().controls[5].current,'Unknown');
+ for(const index of [5,1,3]){fire('',{psCheck:String(index)});fire('ps-fix')}
+ assert.equal(refund().decision,'Owner review');assert.match(p.render(),/Simulate approval/);
+ fire('ps-approve');assert.equal(refund().decision,'Approved in simulation');
+ assert.equal(p.report().agents[1].decision,'Hold release');
+ assert.equal(p.report().simulatedRetests[0].outcome,'Unknown');
+ p.reset();assert.equal(refund().ownerReview,null);
+});
+test('Public CTA routes to a guided walkthrough with no private prototype link',()=>{
+ const home=read('index.html'),form=read('public/book-a-strategy-call.html');
+ assert.doesNotMatch(home,/chatgpt\.site|Chandra|£/i);
+ assert.equal(home.split('topic=control-desk').length-1,2);
+ const script=form.split('<script>').at(-1).split('</script>')[0];
+ const document=elements();document.querySelectorAll=()=>[{},{},{}];
+ document.getElementById('contact-workflow').value='';
+ vm.runInNewContext(script,{URLSearchParams,document,location:{search:'?topic=control-desk'}});
+ assert.match(document.getElementById('contact-workflow').value,/guided Control Desk walkthrough/);
+ assert.match(document.getElementById('strategy-call-form').dataset.enquiryForm,/walkthrough/);
+});
