@@ -50,7 +50,7 @@
     <p><strong>${owner}</strong> &nbsp; ${v?'Recheck when the workflow or permissions change.':fix}</p>
     ${v&&a.initial[focus]!==true?'<p class="ps-Pass">Simulated retest passed. The original finding is in the report.</p>':''}
     <div class="ps-actions">${!v?'<button class="btn" id="ps-fix">Simulate fix &amp; retest</button><button class="text" id="ps-unknown">Simulate missing evidence</button>':''}
-    ${all.some(x=>x!==true)?'<button class="text" id="ps-next">Next open check →</button>':'<span>All simulated checks passed.</span>'}</div></div></div>
+    ${all.some(x=>x!==true)?'<button class="text" id="ps-next">'+(set.some(x=>!x)?'Next open check':'Next agent with gaps')+'</button>':'<span>All simulated checks passed.</span>'}</div></div></div>
     <div class="cd-review" aria-live="polite"><p><strong>${a.name} · ${gate(agent)}</strong><br>${!set.every(Boolean)?'Resolve gaps and missing evidence before sign-off.':decisions[agent]?'Simulated owner decision recorded in the evidence report.':'All six checks passed. The owner decides whether to release.'}</p>
     ${set.every(Boolean)&&!decisions[agent]?'<div class="actions"><button class="btn line" id="ps-defer">Defer</button><button class="btn" id="ps-approve">Simulate approval</button></div>':''}</div>
     <div class="ps-links"><span>${events.length} simulated retest${events.length===1?'':'s'} · Each check counts once. These counts describe the sample only.</span><a class="text" href="#ticket-lab">Test a queued ticket →</a></div></section>`;
@@ -76,8 +76,19 @@
       flags[agent][focus]=outcome;
       events.push({time:new Date().toISOString(),agent:agents[agent].id,control:controls[focus][0],previous:label(prev),before:evidence(agent,focus,prev),after:evidence(agent,focus,outcome),outcome:label(outcome),action:outcome?controls[focus][3]:'Retest without a receipt'});
     }else if(b.id==='ps-next'){
-      const flat=flags.flat(),start=agent*6+focus;
-      for(let k=1;k<=flat.length;k++){const i=(start+k)%flat.length;if(!flat[i]){agent=Math.floor(i/6);focus=i%6;break}}
+      const current=flags[agent];
+      if(current.some(x=>!x)){
+        for(let k=1;k<=current.length;k++){
+          const j=(focus+k)%current.length;
+          if(!current[j]){focus=j;break}
+        }
+      }else{
+        for(let k=1;k<flags.length;k++){
+          const i=(agent+k)%flags.length;
+          const j=flags[i].findIndex(v=>!v);
+          if(j>=0){agent=i;focus=j;break}
+        }
+      }
     }else return;
     document.getElementById('outlet').innerHTML=render();
     document.querySelector(selector||'[data-ps-check="'+focus+'"]').focus({preventScroll:true});

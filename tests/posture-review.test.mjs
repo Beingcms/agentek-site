@@ -97,3 +97,19 @@ test('Public CTA routes to a guided walkthrough with no private prototype link',
  assert.match(document.getElementById('contact-workflow').value,/guided Control Desk walkthrough/);
  assert.match(document.getElementById('strategy-call-form').dataset.enquiryForm,/walkthrough/);
 });
+test('Next open check stays with the refund owner through the full initial walkthrough',()=>{
+ const document=elements(),window={};let click;
+ document.addEventListener=(k,fn)=>{if(k==='click')click=fn};
+ vm.runInNewContext(read('public/posture.js'),{document,window,innerWidth:1024});
+ const fire=id=>click({target:{closest:()=>({id,dataset:{}})}});
+ const p=window.Posture;
+ fire('ps-unknown');fire('ps-fix');
+ for(let i=0;i<2;i++){
+   assert.match(p.render(),/Next open check/);
+   fire('ps-next');assert.match(p.render(),/Refund agent · Hold release/);fire('ps-fix')
+ }
+ assert.match(p.render(),/Refund agent · Owner review/);
+ assert.match(p.render(),/Next agent with gaps/);
+ fire('ps-defer');assert.equal(p.report().agents[0].decision,'Deferred in simulation');
+ fire('ps-next');assert.match(p.render(),/Service desk agent · Hold release/);
+});
