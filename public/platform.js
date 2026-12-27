@@ -2,7 +2,7 @@
 (()=>{
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const M=window.ModelFit, names=['Naive Bayes','TF-IDF centroid'];
-const tabs=['demo','ticket-lab','agents','coverage','purple','models','tuning','defence','cases','sandbox'];
+const tabs=['demo','advisor','ticket-lab','agents','coverage','purple','models','tuning','defence','cases','sandbox'];
 const versions={change:'New connector',fixed:'After fix',missing:'Missing audit log'};
 const defaults=()=>({version:'change',epochs:0,passes:20,model:1,examples:[],focus:6,query:'Close the service ticket',role:'Analyst',scope:'Assigned',approval:'Pending'});
 let s=defaults(), result=M.run([],s.version);
@@ -87,7 +87,7 @@ function lab(){
  const eng=['models','tuning'].includes(tab());
  all('.tabs a').forEach(a=>a.hash===(eng?'#models':location.hash)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(ticket){$('#outlet').replaceChildren();return}
- $('#outlet').innerHTML=({agents:window.Assurance.agents,coverage:window.Assurance.coverage,demo:window.ModelFitAdvisor.advisor,purple:window.ModelFitAdvisor.purple,models:compare,tuning,defence,cases,sandbox}[tab()])();
+ $('#outlet').innerHTML=({agents:window.Assurance.agents,coverage:window.Assurance.coverage,demo:window.Posture.render,advisor:window.ModelFitAdvisor.advisor,purple:window.ModelFitAdvisor.purple,models:compare,tuning,defence,cases,sandbox}[tab()])();
  if(eng)$('#outlet').insertAdjacentHTML('afterbegin','<nav class="subengine" aria-label="AI engineering">'+[['models','Model comparison'],['tuning','Fine-tuning']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>');
  if(tab()==='sandbox'){$('#msg').value=s.query;simulate()}
 }
@@ -95,7 +95,7 @@ function route(){
  const inLab=tabs.includes(tab());
  if(tab()==='post-training')$('#post-training').open=true;
  $('#home').hidden=inLab;$('#lab').hidden=!inLab;
- document.title=inLab?'Control Desk Security Lab | AgenTek Labs':'AgenTek Labs | Secure AI agent deployments';
+ document.title=inLab?'Control Desk Security Lab | AgenTek Labs':'AgenTek Labs | Agentic AI security posture and engineering';
  $('.menu').setAttribute('aria-expanded','false');notice('');
  if(inLab){lab();window.scrollTo(0,0)}
  else if(tab()&&document.getElementById(tab())&&tab()!=='home')document.getElementById(tab()).scrollIntoView();
@@ -127,9 +127,10 @@ document.addEventListener('click',e=>{
  if(s.examples.some(x=>key(x.text)===key(text))){info.textContent='Already added. Use a different example.';break}
  s.examples.push({text,tag});result=M.run(s.examples,s.version);simulate();info.textContent='Refitted both models with '+result.model.size+' examples. Open Models to see the new scores.';break}
  case 'export':{
+ if(tab()==='demo'){window.Posture.download();notice('Synthetic posture report prepared.');break}
  const data={demo:'Control Desk Security Lab. No live changes.',advisor:window.ModelFitAdvisor.export(),assurance:window.Assurance.report(),generated:new Date().toISOString(),logs:versions[s.version],selected:names[s.model],trainingExamples:result.model.size,models:names.map((name,i)=>({name,correct:result.scores[i],total:M.rows.length})),ticketReplayRecommendation:verdict(),fineTuningExperiment:s.epochs?M.tune(s.epochs):null,checks:result.results,defenceReplay:assess(),scope:'Ticket replay and purple team exercises are independent. Predictions follow model order. Checks use expected intent and synthetic evidence. Free-text training examples and simulator requests are excluded.'};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='AgenTek-Control-Desk-'+s.version+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);notice('Evidence prepared for download.');break}
- case 'reset':window.ModelFitAdvisor.reset();window.Assurance.reset();s=defaults();result=M.run([],s.version);lab();window.scrollTo(0,0);notice('Reset to the original sample cases.');break;
+ case 'reset':window.Posture.reset();window.ModelFitAdvisor.reset();window.Assurance.reset();s=defaults();result=M.run([],s.version);lab();window.scrollTo(0,0);notice('Reset to the original sample cases.');break;
  }
 });
 document.addEventListener('input',e=>{

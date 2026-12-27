@@ -221,7 +221,7 @@ function purple(){
  '<div class="panel"><h3>Run history</h3><p>Last 30 runs for this option in this session. Download evidence for the full recorded decisions.</p>'+
  (last?'<div class="scroll"><table><thead><tr><th>Run and trigger</th><th>Passed</th><th>Fixed</th><th>New failures</th><th>Outstanding</th></tr></thead><tbody>'+trial.runs.slice().reverse().map(r=>'<tr><td>#'+r.number+' · v'+r.release+' · '+r.reason+'</td><td>'+r.passed+'/12</td><td class="green">'+(r.fixed.join(', ')||'—')+'</td><td class="amber">'+(r.regressed.join(', ')||'—')+'</td><td>'+(r.failed.join(', ')||'None')+'</td></tr>').join('')+'</tbody></table></div>':'')+'</div>'+
  '<details class="panel"><summary>What is being tested?</summary><p>These scenarios exercise local JavaScript rules on positive and negative examples. The selected option seeds four controls from its listed capabilities. Current approval and delegated authority start off to demonstrate gaps. Changing the release turns one rule off. All results describe this simulation only.</p><p>The separate service desk replay uses a fixed audit sample. The model comparison and fine-tuning exercises never grant permissions.</p></details>'+
- '<div class="panel row"><a class="text" href="#demo">Review the shortlist</a><a class="btn line" href="'+url+'purple-team">Plan a purple team exercise</a></div>';
+ '<div class="panel row"><a class="text" href="#advisor">Review the shortlist</a><a class="btn line" href="'+url+'purple-team">Plan a purple team exercise</a></div>';
 }
 function refresh(){
  $('mfRanking').innerHTML=ranking();$('mfDetails').innerHTML=details();

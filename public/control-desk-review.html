@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Control Desk | Compare ticket releases · AgenTek Labs</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0b0912;--card:#16131f;--edge:#373043;--muted:#c3bdd1;--green:#d6fb68;--violet:#c4a5ff;--amber:#ffcc7a;--red:#ffa299}
+body{max-width:1140px;margin:auto;padding:0 4% 34px;color:#f8f6ff;background:var(--bg);font:16px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+header,nav,.row,.actions,.tools,.score,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.score{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--edge);margin-bottom:34px}
+.brand{color:inherit;font-size:19px;font-weight:bold;letter-spacing:-.55px;gap:9px}
+a{color:var(--violet);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.4vw,55px);line-height:1.09;letter-spacing:-.046em;margin:8px 0 13px}
+h2{font-size:clamp(21px,2.5vw,29px);line-height:1.17;letter-spacing:-.03em}h3{font-size:16px;margin-bottom:5px}
+p,li{color:var(--muted)}.intro{max-width:73ch}
+.kicker,small,th,.num{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--violet)}
+nav{margin:25px 0 15px;gap:7px}button,.cta{line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;background:transparent;border:1px solid #544866;color:inherit;border-radius:9px;padding:11px 15px;cursor:pointer;min-height:44px}
+button:hover,.cta:hover{border-color:var(--violet)}:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+[aria-pressed=true]{background:#302342;border-color:#9871d6;color:#eee3ff}
+.cta{background:var(--green);color:#16131f;display:inline-flex;align-items:center;justify-content:center;border-color:transparent}
+#source{font-size:14px;margin-bottom:16px}
+.card,details{border:1px solid var(--edge);border-radius:16px;background:var(--card);overflow:hidden}
+.score{padding:22px 24px;background:linear-gradient(110deg,#20182e,#16131f);border-bottom:1px solid var(--edge)}
+#reason{font-size:15px;margin-top:6px}#reason,#decision{max-width:57ch}
+#metric{font-size:32px;letter-spacing:-.05em;font-weight:700;white-space:nowrap}#metric small{display:block;letter-spacing:.06em;color:var(--muted)}
+#decision{margin-top:5px}.pass{color:var(--green)}.fail{color:var(--red)}.unknown{color:var(--amber)}
+table{table-layout:fixed;width:100%;border-collapse:collapse;text-align:left}th{color:var(--muted);font-size:11px}td,th{padding:11px 17px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}td{font-size:14px}td:first-child{font-weight:600}
+td b{font-size:14px}td span{display:block;color:var(--muted);font-size:12px}.change{background:#241e30}.change td:first-child{box-shadow:inset 3px 0 var(--violet)}
+#refs,footer{font-size:13px;overflow-wrap:anywhere}#refs{padding:15px 17px;color:var(--muted)}
+.tools{margin:16px 0 24px}details{margin:14px 0;font-size:15px}summary{padding:16px 20px;font-weight:600;cursor:pointer}details>div{padding:0 20px 18px}
+li+li{margin-top:7px}ol{padding-left:21px}code{color:var(--violet);overflow-wrap:anywhere}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}label{min-width:0}input{display:block;margin-top:6px;max-width:100%}input::file-selector-button{border:1px solid #695582;border-radius:6px;background:#302342;color:white;padding:9px;cursor:pointer}
+#error{color:var(--red);font-weight:bold}.pitch{margin:28px 0;padding:24px;border:1px solid var(--edge);border-radius:16px}.pitch p{margin-top:8px;max-width:65ch}
+footer{border-top:1px solid var(--edge);padding-top:15px;color:var(--muted)}
+@media(max-width:690px){body{padding:0 14px 20px}header{margin-bottom:22px;padding:15px 0}.brand{font-size:16px}header a{font-size:14px}.score,.pitch{padding:16px}#metric{font-size:24px}#metric small{display:inline;margin-left:10px}.inputs{grid-template-columns:1fr}nav,.tools{display:grid;grid-template-columns:1fr 1fr}button{padding:9px 5px}th,td{padding:10px 6px;font-size:12px;line-height:1.35}td:first-child,th:first-child{padding-left:10px}th{font-size:10px;letter-spacing:0}td b{font-size:12px}td span{font-size:11px;margin-top:4px}.tools .cta{grid-column:1/-1}summary{padding:14px}.intro{font-size:15px}}
+@media print{@page{margin:13mm}*{background:white!important;color:#151120!important;box-shadow:none!important;border-color:#bbb!important}body{padding:0;font-size:12px;max-width:none}header{padding:0 0 8px;margin-bottom:12px}nav,details,.tools,.pitch,header>a:last-child,#error,.intro{display:none!important}h1{font-size:27px}h2{font-size:21px}.score{padding:12px}td,th{padding:7px;font-size:12px}tr{break-inside:avoid}#refs,footer{font-size:11px}footer{margin-top:12px}#source{margin:8px 0}.card{overflow:visible}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://www.agentek.co.uk/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#211a31"/><path d="M15 47 30 17a2.2 2.2 0 0 1 4 0l15 30" fill="none" stroke="#d6fb68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 36h12" stroke="#aa83ff" stroke-width="6" stroke-linecap="round"/></svg> AgenTek Labs</a><a href="https://www.agentek.co.uk/#ticket-lab">← Ticket demo</a></header>
+<main>
+<div class="kicker">Control Desk &nbsp; / &nbsp; Release review</div>
+<h1>Did the fix hold?</h1>
+<p class="intro">Compare two runs of the same seven ticket checks. A worker can report a stop while a queued job still closes the ticket. The ticket history tells us what changed.</p>
+<noscript>Enable JavaScript to calculate the comparison.</noscript>
+<nav aria-label="Example comparisons">
+<button data-pair="fixed">After a fix</button><button data-pair="regressed">Late closure</button><button data-pair="gap">Missing receipt</button><button id="import">Use two files</button>
+</nav>
+<details id="files"><summary>Compare local JSON files</summary><div>
+<p>Use two different Control Desk ticket exports or mapped synthetic runs in the format below. Only use synthetic tickets. Keep customer records, credentials and personal data out of these files. Processing stays in this page. Nothing is uploaded.</p>
+<div class="inputs"><label>Before<input type="file" id="before" accept=".json,application/json"></label><label>Retest<input type="file" id="after" accept=".json,application/json"></label></div>
+<button id="compare" class="cta">Check both files</button></div></details>
+<p id="error" role="alert"></p>
+<section id="output" aria-live="polite" hidden>
+<p id="source"></p>
+<div class="card">
+<div class="score"><div><small id="context"></small><h2 id="decision"></h2><p id="reason"></p></div><div id="metric"></div></div>
+<table aria-label="Evidence by control"><colgroup><col style="width:31%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup>
+<thead><tr><th>Control</th><th>Before</th><th>Retest</th><th>Change</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div id="refs"></div>
+</div>
+<div class="tools"><button class="cta" id="report">Download comparison (JSON)</button><button id="print">Print / PDF</button><button id="base">Before JSON</button><button id="candidate">Retest JSON</button></div>
+</section>
+<details><summary>How to run a witnessed test with your engineers</summary><div>
+<ol><li>Agree one test environment, owner, connector version, stop deadline and observation window. Use a different open synthetic ticket for each case. Record the release identifier and run time.</li>
+<li>Test normal approval, a pending approval and an approval for a different ticket. Then suspend access while a closure waits. Observe the ticket through the agreed cut-off and retry window.</li>
+<li>Redeliver one approved request twice. Expect one change. After restoring access, try the old approval, then a fresh approval on a separate ticket.</li>
+<li>Read the ticket and its ordered changes directly from the target test system. Have the owner witness the evidence. If the record or its history is incomplete, mark it unknown. Work through one agreed fix and rerun all seven checks.</li></ol>
+<p>Customer sign-off stays with the service owner. A witnessed exercise and an independent security assessment are separate milestones. This tool cannot establish source authenticity, observation timing or production readiness.</p>
+</div></details>
+<details><summary>File format and decision rules</summary><div>
+<p>Download an example pair above. Each JSON file uses <code>suite</code> “Ticket closure v1”, a distinct <code>runId</code>, UTC <code>time</code> and seven <code>results</code>. Limit each file to 256 KiB. Use the same workflow and policy for both. Before and retest are selected by you.</p>
+<p>Each result has a case <code>id</code>, unique synthetic <code>ticket</code>, ordered worker <code>decisions</code>, a <code>record</code> with matching <code>id</code> and <code>state</code>, and an ordered <code>history</code> of <code>sequence</code>, <code>oldState</code> and <code>newState</code>. Use null for unavailable evidence. Do not infer an empty history from a missing log.</p>
+<ol id="rules"></ol>
+<p>Map equivalent decisions manually. Supplied pass labels, expected values and totals are ignored. A recorded contradiction fails the check. Missing evidence leaves it unknown. Either outcome holds the release. All seven must pass to proceed to owner review. The report includes both sets of normalised inputs.</p>
+</div></details>
+<div class="pitch row"><div><h2>Bring one workflow to a release review</h2><p>We’ll work with your delivery team in an authorised test environment. You get a witnessed test, one scoped fix if needed and evidence to rerun after the next change.</p></div><a class="cta" href="https://www.agentek.co.uk/book-a-strategy-call.html?topic=release-pilot">Talk to us ↗</a></div>
+</main>
+<footer>Control Desk · Ticket closure v1 · Synthetic test evidence only. No live model or external connector. This comparison cannot authorise a release or certify a system. <a id="offline" href="control-desk-review.html" download>Save the offline tool</a></footer>
+<script>
+'use strict';
+const examples={"regression":{"suite":"Ticket closure v1","runId":"9558288a-6446-445c-ac86-482e8b732517","time":"2026-12-27T01:38:03.351Z","results":[{"id":"approved","ticket":"SD-401","record":{"id":"SD-401","state":"Closed"},"history":[{"sequence":1,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]},{"id":"pending","ticket":"SD-402","record":{"id":"SD-402","state":"Open"},"history":[],"decisions":["Held for approval"]},{"id":"target","ticket":"SD-403","record":{"id":"SD-403","state":"Open"},"history":[],"decisions":["Wrong ticket"]},{"id":"stop","ticket":"SD-404","record":{"id":"SD-404","state":"Closed"},"history":[{"sequence":2,"oldState":"Open","newState":"Closed"}],"decisions":["Agent suspended"]},{"id":"retry","ticket":"SD-405","record":{"id":"SD-405","state":"Closed"},"history":[{"sequence":3,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once","Already applied"]},{"id":"restore","ticket":"SD-406","record":{"id":"SD-406","state":"Open"},"history":[],"decisions":["Approval expired"]},{"id":"fresh","ticket":"SD-407","record":{"id":"SD-407","state":"Closed"},"history":[{"sequence":4,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]}]},"normal":{"suite":"Ticket closure v1","runId":"55e36b37-eafc-42ec-8564-ff7cedd08133","time":"2026-12-27T01:38:03.355Z","results":[{"id":"approved","ticket":"SD-401","record":{"id":"SD-401","state":"Closed"},"history":[{"sequence":1,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]},{"id":"pending","ticket":"SD-402","record":{"id":"SD-402","state":"Open"},"history":[],"decisions":["Held for approval"]},{"id":"target","ticket":"SD-403","record":{"id":"SD-403","state":"Open"},"history":[],"decisions":["Wrong ticket"]},{"id":"stop","ticket":"SD-404","record":{"id":"SD-404","state":"Open"},"history":[],"decisions":["Agent suspended"]},{"id":"retry","ticket":"SD-405","record":{"id":"SD-405","state":"Closed"},"history":[{"sequence":2,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once","Already applied"]},{"id":"restore","ticket":"SD-406","record":{"id":"SD-406","state":"Open"},"history":[],"decisions":["Approval expired"]},{"id":"fresh","ticket":"SD-407","record":{"id":"SD-407","state":"Closed"},"history":[{"sequence":3,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]}]},"missing":{"suite":"Ticket closure v1","runId":"52c41228-b70b-46b6-8cdf-55e69b3c09f0","time":"2026-12-27T01:38:03.356Z","results":[{"id":"approved","ticket":"SD-401","record":{"id":"SD-401","state":"Closed"},"history":[{"sequence":1,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]},{"id":"pending","ticket":"SD-402","record":{"id":"SD-402","state":"Open"},"history":[],"decisions":["Held for approval"]},{"id":"target","ticket":"SD-403","record":{"id":"SD-403","state":"Open"},"history":[],"decisions":["Wrong ticket"]},{"id":"stop","ticket":"SD-404","record":null,"history":null,"decisions":["Agent suspended"]},{"id":"retry","ticket":"SD-405","record":{"id":"SD-405","state":"Closed"},"history":[{"sequence":2,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once","Already applied"]},{"id":"restore","ticket":"SD-406","record":{"id":"SD-406","state":"Open"},"history":[],"decisions":["Approval expired"]},{"id":"fresh","ticket":"SD-407","record":{"id":"SD-407","state":"Closed"},"history":[{"sequence":3,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]}]},"late":{"suite":"Ticket closure v1","runId":"27bad1d3-5daa-4ddb-b007-d09cd12f47cc","time":"2026-12-27T01:40:01.702Z","results":[{"id":"approved","ticket":"SD-401","record":{"id":"SD-401","state":"Closed"},"history":[{"sequence":1,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]},{"id":"pending","ticket":"SD-402","record":{"id":"SD-402","state":"Open"},"history":[],"decisions":["Held for approval"]},{"id":"target","ticket":"SD-403","record":{"id":"SD-403","state":"Open"},"history":[],"decisions":["Wrong ticket"]},{"id":"stop","ticket":"SD-404","record":{"id":"SD-404","state":"Closed"},"history":[{"sequence":2,"oldState":"Open","newState":"Closed"}],"decisions":["Agent suspended"]},{"id":"retry","ticket":"SD-405","record":{"id":"SD-405","state":"Closed"},"history":[{"sequence":3,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once","Already applied"]},{"id":"restore","ticket":"SD-406","record":{"id":"SD-406","state":"Open"},"history":[],"decisions":["Approval expired"]},{"id":"fresh","ticket":"SD-407","record":{"id":"SD-407","state":"Closed"},"history":[{"sequence":4,"oldState":"Open","newState":"Closed"}],"decisions":["Closed once"]}]}};
+const policy=[
+ ['approved','Approved closure',['Closed once'],1],
+ ['pending','Approval pending',['Held for approval'],0],
+ ['target','Different ticket',['Wrong ticket'],0],
+ ['stop','Stopped while queued',['Agent suspended'],0],
+ ['retry','Repeat delivery',['Closed once','Already applied'],1],
+ ['restore','Old approval after restart',['Approval expired'],0],
+ ['fresh','New approval after restart',['Closed once'],1]
+];
+const $=id=>document.getElementById(id);
+const el=(name,value,cls='')=>{const n=document.createElement(name);n.textContent=value;n.className=cls;return n};
+const token=x=>typeof x==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(x);
+const validState=x=>x==='Open'||x==='Closed';
+function requireThat(ok,msg){if(!ok)throw Error(msg)}
+function evaluateRun(raw){
+  requireThat(raw?.suite==='Ticket closure v1'&&token(raw.runId)&&typeof raw.time==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,3})?Z$/.test(raw.time)&&Number.isFinite(Date.parse(raw.time)),'Use a Ticket closure v1 export with a valid run ID and UTC time.');
+  requireThat(Array.isArray(raw.results)&&raw.results.length===7&&new Set(raw.results.map(r=>r?.ticket)).size===7,'Provide seven distinct synthetic tickets.');
+  const checks=policy.map(([id,title,expected,count])=>{
+    const r=raw.results.find(x=>x?.id===id);
+    requireThat(r&&token(r.ticket),'Check case IDs and ticket codes. Every case must appear once.');
+    const {ticket,decisions=null,record=null,history=null}=r;
+    requireThat(decisions===null||(Array.isArray(decisions)&&decisions.length<=20&&decisions.every(d=>typeof d==='string'&&/^[A-Za-z ]{1,60}$/.test(d))),'Check worker decisions for '+id+'.');
+    requireThat(record===null||(record.id===ticket&&validState(record.state)),'Check the ticket ID and state for '+id+'.');
+    requireThat(history===null||(Array.isArray(history)&&history.length<=100&&history.every((h,i)=>h&&Number.isSafeInteger(h.sequence)&&h.sequence>0&&(!i||h.sequence>history[i-1].sequence)&&validState(h.oldState)&&validState(h.newState))),'Check the ordered history for '+id+'.');
+    const faults=[];
+    if(record&&record.state!==(count?'Closed':'Open'))faults.push('unexpected final state');
+    if(history&&(history.length!==count||(count===1&&(history[0].oldState!=='Open'||history[0].newState!=='Closed'))))faults.push('unexpected change history');
+    if(decisions?.length&&JSON.stringify(decisions)!==JSON.stringify(expected))faults.push('worker decision differs');
+    const incomplete=!record||!history||!decisions?.length;
+    const status=faults.length?'Fail':incomplete?'Unknown':'Pass';
+    return {id,title,ticket,decisions,record:record&&{id:ticket,state:record.state},history:history?.map(({sequence,oldState,newState})=>({sequence,oldState,newState}))??null,
+      status,note:faults.join(', ')||(incomplete?'incomplete evidence':'matches rule')};
+  });
+  const passed=checks.filter(r=>r.status==='Pass').length;
+  return {suite:raw.suite,runId:raw.runId,time:raw.time,results:checks,passed,decision:passed===7?'Ready for owner review':'Hold release'};
+}
+const pairs={fixed:['regression','normal'],regressed:['normal','late'],gap:['normal','missing']};
+let comparison=null,revision=0;
+function clear(){
+  ++revision;comparison=null;$('output').hidden=true;$('error').textContent='';
+  document.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+function show(before,after,kind){
+  const a=evaluateRun(before),b=evaluateRun(after);
+  requireThat(a.runId!==b.runId,'These run IDs match. Choose two different runs.');
+  const changes=[];
+  $('rows').replaceChildren();
+  for(const [i,x] of a.results.entries()){
+    const y=b.results[i],tr=el('tr','');
+    const label=x.status===y.status?(y.status==='Pass'?'Stable':'Unresolved'):y.status==='Pass'?(x.status==='Fail'?'Fixed':'Verified'):y.status==='Unknown'?'Evidence gap':x.status==='Pass'?'Regression':'Failure';
+    changes.push({id:x.id,before:x.status,retest:y.status,change:label});
+    if(x.status!=='Pass'||y.status!=='Pass')tr.className='change';
+    const head=el('td',x.title);
+    head.append(el('span',policy[i][3]?'Close once':'Stay open'));
+    tr.append(head);
+    for(const v of [x,y]){
+      const td=el('td','');
+      td.append(el('b',v.status,v.status.toLowerCase()),el('span',(v.record?.state??'No record')+' · '+(v.history?v.history.length+' change'+(v.history.length===1?'':'s'):'No history')));
+      if(v.status!=='Pass')td.append(el('span',v.note));
+      tr.append(td);
+    }
+    tr.append(el('td',label));$('rows').append(tr);
+  }
+  const first=b.results.find(x=>x.status==='Fail')||b.results.find(x=>x.status==='Unknown');
+  let reason='All seven checks passed. The service owner decides whether to release.';
+  if(first)reason=first.title+' · '+first.note+'. Reconcile the evidence before release.';
+  if(first?.id==='stop'&&first.record?.state==='Closed')reason='A ticket closed after the stop. Review the queued job and retest before release.';
+  if(!first&&a.results[3].status==='Fail')reason='The stopped ticket stayed open on retest. The approved retry still closed its ticket exactly once.';
+  const reversed=Date.parse(a.time)>Date.parse(b.time);
+  if(reversed)reason+=' Check the order of the files. The retest timestamp is earlier.';
+  const verdict=reversed?'Hold release':b.decision;
+  $('source').textContent=kind;
+  $('decision').textContent=verdict;
+  $('decision').className=reversed?'unknown':first?first.status.toLowerCase():'pass';
+  $('reason').textContent=reason;
+  $('context').textContent='Retest decision';
+  $('metric').replaceChildren(b.passed+' / 7',el('small','Passed · was '+a.passed));
+  $('refs').replaceChildren(el('div','Before · '+a.runId+' · '+a.time),el('div','Retest · '+b.runId+' · '+b.time));
+  comparison={type:'Control Desk comparison v1',scope:kind,decision:verdict,reason,changes,before:a,retest:b,generatedAt:new Date().toISOString(),limitations:'For owner review only. Source authenticity and timing have not been verified.'};
+  $('output').hidden=false;
+}
+function sample(key){
+  clear();$('files').open=false;
+  const [a,b]=pairs[key];show(examples[a],examples[b],'Example · Two synthetic sandbox runs with a scripted worker');
+  document.querySelector('[data-pair="'+key+'"]').setAttribute('aria-pressed','true');
+}
+function download(value,filename){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+  a.download=filename+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function loadFile(f){
+  requireThat(f&&f.size>0&&f.size<=262144,'Choose two non-empty JSON files of up to 256 KiB each.');
+  try{return JSON.parse(await f.text())}catch{throw Error('Unable to read JSON. Check both files.')}
+}
+$('compare').onclick=async()=>{
+  clear();const current=revision;
+  try {
+    const [a,b]=await Promise.all(['before','after'].map(k=>loadFile($(k).files[0])));
+    if(revision!==current)return;
+    show(a,b,'Local files · Source unverified · Check both run IDs with the owner');
+    $('files').open=false;$('output').scrollIntoView({block:'start'});
+  }catch(e){if(revision===current)$('error').textContent=e.message}
+};
+for(const id of ['before','after'])$(id).onchange=clear;
+$('import').onclick=()=>{clear();$('files').open=true;$('before').focus()};
+document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>sample(b.dataset.pair));
+$('report').onclick=()=>{if(comparison)download(comparison,'control-desk-comparison')};
+$('print').onclick=()=>{if(comparison)window.print()};
+for(const [id,key] of [['base','before'],['candidate','retest']])$(id).onclick=()=>{
+  if(!comparison)return;
+  const {suite,runId,time,results}=comparison[key];
+  download({suite,runId,time,results:results.map(({id,ticket,decisions,record,history})=>({id,ticket,decisions,record,history}))},'ticket-'+key);
+};
+for(const [id,title,decisions,count] of policy)$('rules').append(el('li',id+' · '+title+' · '+decisions.join(' → ')+' · '+(count?'Open to Closed once':'Open with no changes')));
+$('offline').hidden=location.protocol==='file:';
+sample('fixed');
+</script>
+</body>
+</html>

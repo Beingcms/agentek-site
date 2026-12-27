@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgenTek Labs | AI agent security and release reviews</title>
-<meta name="description" content="Test whether AI agents stop when access changes. AgenTek Labs helps UK teams verify approvals, queued actions and retries against the records their agents change.">
+<title>AgenTek Labs | Agentic AI security posture and engineering</title>
+<meta name="description" content="Map AI agents and their permissions, build security into product delivery and test how your SOC detects and contains unauthorised actions. UK and India.">
 <meta name="theme-color" content="#0b0912">
 <link rel="canonical" href="https://www.agentek.co.uk/">
-<meta property="og:title" content="Can you stop an AI agent? | AgenTek Labs">
-<meta property="og:description" content="What happens to a queued action when access is revoked? See how an AI Agent Release Review checks the outcome and gives your team tests to run again.">
+<meta property="og:title" content="Agentic AI security posture | AgenTek Labs">
+<meta property="og:description" content="Know which agents can act, what they can reach and whether your security team can intervene. Explore the Control Desk simulation.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.agentek.co.uk/">
 <link rel="icon" type="image/png" href="https://www.agentek.co.uk/favicon-32.png">
 <link rel="stylesheet" href="/shield.css">
@@ -20,6 +20,8 @@
 <script defer src="/modelfit-engine.js"></script>
 <script defer src="/advisor.js"></script>
 <script defer src="/assurance.js"></script>
+<link rel="stylesheet" href="/posture.css">
+<script defer src="/posture.js"></script>
 <script defer src="/platform.js"></script>
 <script defer src="/swarm.js"></script>
 </head>
@@ -34,23 +36,23 @@
 <section class="hero">
 <div class="wrap heroInner">
 <div class="heroText">
-<div class="kicker"><i></i> AI-native cybersecurity · UK &amp; India</div>
-<h1>Can you stop<br><em>an AI agent?</em></h1>
-<p>A manager approves a ticket closure. The agent loses access while the job waits. Does the ticket still close? We test what happens, verify the ticket history and give your team checks to run before every release.</p>
+<div class="kicker"><i></i> Agentic AI security · UK &amp; India</div>
+<h1>Know what your<br><em>agents can do.</em></h1>
+<p>We help you identify every AI agent in scope, limit what it can access and verify that your security team can detect and stop unauthorised actions. From product design to live operations, we work with the tools you already use.</p>
 </div>
 <div class="art" aria-hidden="true"><canvas id="field"></canvas></div>
 </div>
 </section>
 <section id="pilot" aria-labelledby="pilot-heading"><div class="wrap section tl-pilot">
-<div><div class="eyebrow">AI Agent Release Review</div>
-<h2 id="pilot-heading">One workflow.<br><em>One release decision.</em></h2>
-<p>For UK service desk teams and delivery partners preparing to go live. Choose one action and one connector. We agree what counts as a pass and test with synthetic records in an authorised test environment.</p>
-<a class="btn" href="/book-a-strategy-call.html?topic=release-pilot">Discuss a release review</a>
+<div><div class="eyebrow">Agentic AI security posture review</div>
+<h2 id="pilot-heading">Where can an agent<br><em>overstep?</em></h2>
+<p>Start with one business process. A support agent might read a case, delegate a refund and update a customer record. We trace the permissions, decisions and evidence across the whole chain.</p>
+<a class="text" href="#services">Explore the controls ↓</a>
 </div>
 <div class="tl-steps">
-<div><h3>Map who can act</h3><p>Trace who can request, approve and stop the action. Agree what should happen to queued work when permissions change.</p></div>
-<div><h3>Verify the outcome</h3><p>Check that an approved request closes the right ticket once, even after a retry. Suspend access and look for late changes. If the record cannot be verified, flag the outcome as unknown.</p></div>
-<div><h3>Fix and retest</h3><p>We work through a fix with your engineers and rerun the check. You get a permissions map, test results and open risks. Your team decides whether to release.</p></div>
+<div><h3>Find the gaps</h3><p>Map agents, human sponsors, service identities, data and connected tools. Compare what each agent can do with what its owner intended.</p></div>
+<div><h3>Prove the controls work</h3><p>Run agreed tests with engineering and security operations. Can a delegated action exceed its approval? Does the alert reach the right analyst? Can that analyst stop pending work?</p></div>
+<div><h3>Keep the evidence current</h3><p>Leave with a risk register, named owners and a remediation plan. We can help implement fixes, add release checks and retest as permissions, models and connectors change.</p></div>
 </div></div></section>
 <section id="architecture" class="wrap section">
 <div class="eyebrow">Control Desk · Interactive architecture</div>
@@ -85,14 +87,15 @@
 <noscript>Enable JavaScript to explore the diagram. Each request goes from a verified identity to an agent, through a policy check and into an application that checks the record again.</noscript>
 </section>
 <section id="services" class="wrap section">
-<div class="eyebrow">Security engineering</div><h2>What changes after launch?</h2><p class="arch-intro">A new connector, model or permission can change what an agent does. We help you rerun the checks after each change and extend them to other actions, from updating a customer record to issuing a refund.</p>
+<div class="eyebrow">Consulting &amp; hands-on engineering</div><h2>From design to incident response.</h2>
+<p class="arch-intro">Bring your architecture, identity, product and security operations teams together around one workflow. Choose a focused assessment, hands-on implementation or ongoing control testing across your agent portfolio.</p>
 <div class="solution-list">
-<article id="control"><span>01</span><div><h3>Security architecture</h3><p>Map agents, tools, models and trust boundaries. Get a threat model, a data flow diagram and a prioritised plan for closing gaps.</p></div></article>
-<article><span>02</span><div><h3>Agent identity &amp; Zero Trust</h3><p>Give every agent a verifiable identity and an owner. Limit API and Model Context Protocol (MCP) permissions to the task. Test whether withdrawing access stops the next tool call.</p></div></article>
-<article><span>03</span><div><h3>Security operations engineering</h3><p>Connect agent traces to your security operations centre (SOC). Compare approved defensive AI models on sample alerts, data handling and operator oversight. Analysts decide on containment.</p></div></article>
-<article><span>04</span><div><h3>Continuous purple teaming</h3><p>Turn authorised red and blue team exercises into repeatable tests. Run them in CI/CD after a model, policy or connector change and flag regressions.</p><a class="text" href="#purple">Run a simulated exercise</a></div></article>
-<article><span>05</span><div><h3>Control Desk Advisor</h3><p>Compare new security tools with what you already use. Shortlist options by coverage, overlap, deployment constraints and engineering effort.</p><a class="text" href="#demo">Compare security options</a></div></article>
-<article><span>06</span><div><h3>AI governance &amp; assurance</h3><p>Assign each control to a team. Record failed checks, fixes and retests. For critical services, map encryption dependencies and plan how to replace them.</p><a class="text" href="#coverage">Inspect control evidence</a> · <a class="text" href="#resilience">Review critical services</a></div></article>
+<article id="control"><span>01</span><div><h3>Agent inventory &amp; architecture</h3><p>Reconcile platform inventories with deployed agents, service accounts and tool connections. Map agent-to-agent delegation, data flows and trust boundaries. Identify missing owners, unapproved tools and paths to sensitive data.</p></div></article>
+<article><span>02</span><div><h3>Identity &amp; access management</h3><p>Separate user delegation from an agent’s own privileges. Scope API and Model Context Protocol (MCP) access, review credentials and require approval for sensitive actions. Test revocation across queued and delegated work.</p><a class="text" href="#architecture">Trace an agent request</a></div></article>
+<article><span>03</span><div><h3>Secure product development lifecycle (PDLC)</h3><p>Agree misuse cases and risk owners at design. Review code, models, prompts and connector dependencies during build. Add regression tests to CI/CD, record exceptions before release and revoke identities when agents retire.</p><a class="text" href="#frameworks">See how we use OWASP, NIST and CVE data</a></div></article>
+<article><span>04</span><div><h3>SIEM detection &amp; incident response</h3><p>Connect identity events, tool calls and application records in your security information and event management (SIEM) platform. Test whether your SOC can trace a delegated action, contain it and verify recovery. We work with your existing stack, including Microsoft Sentinel or Splunk.</p></div></article>
+<article><span>05</span><div><h3>Continuous purple teaming</h3><p>Run authorised exercises with product engineers and defenders in a test environment. Capture missed alerts and failed controls, assign fixes and repeat the exercise after each material change.</p><a class="text" href="#purple">Run a simulated exercise</a></div></article>
+<article><span>06</span><div><h3>Release assurance &amp; ongoing governance</h3><p>Use an AI Agent Release Review to check one consequential action before launch. Compare the intended decision with the business record. Track unresolved risks, acceptance owners and retest dates across releases.</p><a class="text" href="#demo">Explore the Control Desk posture review</a></div></article>
 </div></section>
 <section class="tint" id="swarm"><div class="wrap section pair">
 <div><div class="eyebrow">Defensive AI swarms</div><h2>Four specialists.<br>One release decision.</h2>
@@ -112,7 +115,7 @@
 <h2>Build, buy or use what you already have?</h2>
 <p>Start with what your security tools already cover. Compare new options against the gaps, your team’s capacity and where your data can run.</p>
 <p>See why each option made the shortlist, then test the controls behind it. A high score alone cannot clear a release.</p>
-<a class="text" href="#demo">See the decision brief</a></div>
+<a class="text" href="#advisor">See the decision brief</a></div>
 <div class="mini">
 <div class="miniHead"><span><b>Control Desk</b> / Security shortlist</span><small>Illustration</small></div>
 <div class="label">Retail group · 65 engineering days available</div><h3>Private deployment required</h3>
@@ -183,8 +186,8 @@
 </main>
 <main id="lab" class="wrap" hidden>
 <div class="labTitle"><div><div class="eyebrow">AgenTek Labs &nbsp; / &nbsp; Interactive demo</div><h1>Control Desk <em>Security Lab</em></h1></div><button class="btn line" id="export">Download evidence</button></div>
-<p class="intro">Explore security decisions with synthetic events and illustrative supplier data. The exercises reset on refresh.</p>
-<nav class="tabs" aria-label="Demo sections"><a href="#demo">Advisor</a><a href="#ticket-lab" aria-controls="ticket-panel">Ticket demo</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
+<p class="intro">Interactive simulation using synthetic records. No live agents, identity providers or SIEM systems are connected. Refresh to reset.</p>
+<nav class="tabs" aria-label="Demo sections"><a href="#demo">Posture</a><a href="#advisor">Advisor</a><a href="#ticket-lab" aria-controls="ticket-panel">Ticket demo</a><a href="#agents">Agent swarm</a><a href="#coverage">Coverage</a><a href="#purple">Purple team</a><a href="#defence">Defence replay</a><a href="#cases">Release checks</a><a href="#sandbox">Try a request</a><a href="#models">Engineering</a></nav>
 <section id="ticket-panel" hidden aria-labelledby="tl-heading">
 <div class="eyebrow">Service desk sandbox</div>
 <h2 id="tl-heading">Did the ticket actually close?</h2>
@@ -206,6 +209,11 @@
 </div>
 </div>
 <p class="tl-note">Each run uses a fresh server-side SQLite database, synthetic tickets and a scripted worker. The late closure adds a deliberate test write. The missing receipt hides the final readback. No live AI model or customer system is connected.</p>
+<div class="tl-bar tl-shell">
+<div><h3>Did the fix hold?</h3><p>Compare two runs side by side. Use the examples or load two synthetic ticket exports locally.</p></div>
+<a class="btn" href="/control-desk-review.html">Compare runs →</a>
+<a class="text" href="/control-desk-review.html" download>Save offline tool ↓</a>
+</div>
 <a class="text" href="#purple">Explore continuous purple teaming</a>
 </section>
 <div id="outlet"></div><div id="notice" role="status" aria-live="polite"></div>
